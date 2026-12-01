@@ -33,7 +33,11 @@ const numHtml = (v, pad) => {
   return pad ? `${e}<span class="pad2" style="display:block;">&nbsp;</span>` : e;
 };
 const pad2 = n => String(n).padStart(2, '0');
-const nowrap = v => (isPh(v) ? '' : 'white-space:nowrap;');
+// Un valore di più parole e lungo (es. «2 in due giorni») può andare a capo; altrimenti resta su una riga.
+const LONG_MULTI = v => /\s/.test(String(v || '').trim()) && String(v).length > 9;
+const nowrap = v => (isPh(v) || LONG_MULTI(v) ? '' : 'white-space:nowrap;');
+// Corpo del numero della sintesi: più corto il valore, più grande (non esce mai dalla colonna da 196px).
+const sumSize = v => { const n = String(v || '').length; return n <= 7 ? 34 : n <= 10 ? 28 : 22; };
 const label = (size, color, extra = '') =>
   `font-family:${FM};font-size:${size}px;letter-spacing:.14em;text-transform:uppercase;color:${color};${extra}`;
 
@@ -67,7 +71,7 @@ function hero(c, img) {
     return `${mso}<div class="sum-col${i ? '' : ' sum-c1'}" style="display:inline-block;width:100%;max-width:196px;vertical-align:top;">
 <table ${T} width="100%"><tr><td class="sum-in${i ? ' sum-in2' : ''}" valign="top" style="padding:0 16px 16px 0;">
 <div class="sum-row">
-<p class="sum-n ff-n num lk" style="margin:0 0 10px;font-family:${FN};font-size:34px;line-height:38px;font-weight:700;color:${C.blue700};${nowrap(r.number)}word-break:break-word;${NUM}">${numHtml(r.number, c.summary.some(x => WRAPS.test(x.number)))}</p>
+<p class="sum-n ff-n num lk" style="margin:0 0 10px;font-family:${FN};font-size:${sumSize(r.number)}px;line-height:38px;font-weight:700;color:${C.blue700};${nowrap(r.number)}word-break:break-word;${NUM}">${numHtml(r.number, c.summary.some(x => WRAPS.test(x.number)))}</p>
 <div class="sum-t">
 <p class="ff-m gl" style="margin:0 0 8px;${label(11, C.goldLight)}line-height:16px;font-weight:600;">${pad2(r.section_n)} &middot; ${esc(r.label)}</p>
 <p class="ff-t t" style="margin:0;font-family:${FT};font-size:14.5px;line-height:1.5;color:${C.text};">${t(r.thesis)} <a href="#s${r.section_n}" class="lk" style="display:inline-block;padding:12px 0;margin:-12px 0;color:${C.blue};font-weight:600;text-decoration:none;white-space:nowrap;">${arrow(cfg.copy.readMore)}</a></p>
