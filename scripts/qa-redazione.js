@@ -388,6 +388,15 @@ process.argv.slice(2).forEach(file => {
   t('trattini: il template (HTML e testo semplice) non contiene trattini lunghi', !dash(visibleMail) && !dash(built.text) && !/&[mn]dash;/.test(built.html), (built.text.match(/.{0,20}[\u2014\u2013].{0,20}/) || [''])[0]);
 }
 
+{ // pagina edizione: impronta del testo e titolo della scheda senza trattini lunghi
+  const { buildEditionHtml } = require('./generate-edition-pages.js');
+  const { contentHash } = require('../api/_lib/content-hash');
+  const ed = Object.assign(clone(base), { num: '031', date: '2026-12-01' });
+  const html = buildEditionHtml(ed, {});
+  t('pagina edizione: porta l\'impronta del testo (per rigenerarla se il testo cambia)', html.includes(`<meta name="va-content-hash" content="${contentHash(ed)}">`));
+  t('pagina edizione: il titolo della scheda non ha trattini lunghi', !/<title>[^<]*[\u2014\u2013]/.test(html));
+}
+
 console.log(rows.join('\n'));
 console.log(`\n${pass} ok, ${fail} falliti`);
 process.exit(fail ? 1 : 0);
