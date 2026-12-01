@@ -175,6 +175,7 @@ function slug(num) {
 
 // Edizioni escluse dalle vetrine (immagine dedicata, numero della settimana, Terminale): scripts/edizioni-escluse.js.
 const { isExcluded } = require('./edizioni-escluse.js');
+const { contentHash } = require('../api/_lib/content-hash');
 const ogFile = num => path.join(ROOT, 'og', slug(num) + '.png');
 function ogImageFor(ed) {
   if (isExcluded(ed.num) || !fs.existsSync(ogFile(ed.num))) return null;
@@ -308,7 +309,8 @@ function buildEditionHtml(ed, nav = {}) {
 <meta charset="UTF-8">
 <link rel="preload" href="/fonts/playfair-display-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(ed.title)} — Valore Atteso #${esc(ed.num)}</title>
+<title>${esc(ed.title)} · Valore Atteso #${esc(ed.num)}</title>
+<meta name="va-content-hash" content="${contentHash(ed)}">
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">

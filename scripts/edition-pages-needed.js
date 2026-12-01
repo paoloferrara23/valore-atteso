@@ -1,11 +1,12 @@
 // scripts/edition-pages-needed.js
 // Controllo leggero per il workflow edition-pages, usato dal cron ogni 30 minuti:
 // serve rigenerare solo se un'edizione pubblicata non ha ancora la sua pagina /edizione-N
-// o non compare in /archivio. Scrive run=true|false in $GITHUB_OUTPUT (e lo stampa).
+// o non compare in /archivio, o se il testo dell'edizione è cambiato dopo l'ultima generazione. Scrive run=true|false in $GITHUB_OUTPUT (e lo stampa).
 // Rete di sicurezza per quando l'avvio dalla Control Room (token GitHub) non funziona.
 const fs = require('fs');
 const path = require('path');
 const { fetchEditions, slug } = require('./generate-edition-pages.js');
+const { contentHash } = require('../api/_lib/content-hash');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -14,6 +15,13 @@ async function needed() {
   if (!editions.length) return { run: false, why: 'nessuna edizione pubblicata' };
   const missing = editions.filter(e => !fs.existsSync(path.join(ROOT, slug(e.num) + '.html')));
   if (missing.length) return { run: true, why: 'pagina mancante: ' + missing.map(e => '#' + e.num).join(', ') };
+  // Il testo è cambiato dopo l'ultima generazione? Ogni pagina porta l'impronta del testo da cui è nata.
+  const stale = editions.filter(e => {
+    const html = fs.readFileSync(path.join(ROOT, slug(e.num) + '.html'), 'utf8');
+    const m = html.match(/<meta name="va-content-hash" content="([0-9a-f]+)"/);
+    return !m || m[1] !== contentHash(e);
+  });
+  if (stale.length) return { run: true, why: 'testo cambiato: ' + stale.map(e => '#' + e.num).join(', ') };
   const latest = editions.reduce((a, b) => (parseInt(b.num, 10) > parseInt(a.num, 10) ? b : a));
   let archivio = '';
   try { archivio = fs.readFileSync(path.join(ROOT, 'archivio.html'), 'utf8'); } catch (_) {}
