@@ -48,7 +48,7 @@ module.exports = {
     kicker: 'Questa settimana',
     summaryTitle: 'In sintesi · 3 numeri',
     readMore: 'Leggi ↓',
-    reading: '— La nostra lettura',
+    reading: 'La nostra lettura',
     watchTitle: 'Cosa guardare nelle prossime settimane',
     shareHeadline: e => `Un collega lavora su un club? Inoltragli il #${e}.`,
     shareSubline: 'Il modo più semplice per far crescere Valore Atteso è passarlo a chi lavora sui numeri.',

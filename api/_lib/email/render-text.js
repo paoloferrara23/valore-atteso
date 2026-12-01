@@ -5,7 +5,7 @@ const { vaUrl, editionPath, shareUrl, privacyUrl, unsubscribeUrl } = require('./
 const { formatDate } = require('./render-html');
 
 const pad2 = n => String(n).padStart(2, '0');
-const RULE = '—';
+const RULE = '-----';
 
 function renderText(c) {
   const e = c.edition;
@@ -28,7 +28,7 @@ function renderText(c) {
     }
     if (s.kpi.length || m.type !== 'none') L.push('');
     s.body.forEach(p => L.push(p, ''));
-    L.push(cfg.copy.reading.replace(/^—\s*/, '').toUpperCase(), s.reading);
+    L.push(cfg.copy.reading.toUpperCase(), s.reading);
   });
 
   if (c.watch.length) {
