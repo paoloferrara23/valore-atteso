@@ -452,6 +452,11 @@ function emailRenderChecks(html, text) {
   const anchors = [...h.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map(m => m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
   if (anchors.some(a => /^fonti?\b/i.test(a))) push('ed_mail_link_fonti', 'Link «Fonti» nell\'email: non ammesso');
   if (/(^|\n)\s*Fonti?:/i.test(String(text || '')) || />\s*Fonti?\s*:\s*</i.test(h)) push('ed_mail_blocco_fonti', 'Blocco «Fonti» nell\'email: non ammesso');
+  // Mai trattini lunghi (— e –) nel testo della newsletter: vale per ogni campo e per il testo del template.
+  const dashes = c => (String(c).match(/[\u2014\u2013]|&mdash;|&ndash;|&#8212;|&#8211;|&#x2014;|&#x2013;/gi) || []).length;
+  const nHtml = dashes(h.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' '));
+  const nText = dashes(text || '');
+  if (nHtml || nText) push('ed_mail_trattino_lungo', `Trattino lungo (— o –) nell'email: ${Math.max(nHtml, nText)} occorrenza/e. Riformula con virgole, due punti, punti o parentesi`);
   const m = OUTLET_RE.exec(visible);
   if (m) push('ed_mail_testata', `Nome di testata o social nell'email («${m[0]}»)`);
   return checks;

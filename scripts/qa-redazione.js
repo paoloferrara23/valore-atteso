@@ -370,6 +370,24 @@ process.argv.slice(2).forEach(file => {
   t('fact-check: impronta di sezione stabile e sensibile al testo', sectionHash(s1) === sectionHash(clone(s1)) && sectionHash(s1) !== sectionHash(s2));
 }
 
+{ // trattini lunghi: mai, in nessun campo e nemmeno nel testo fisso del template
+  const dash = c => /[\u2014\u2013]/.test(c);
+  const pf = ed => contentPreflight(ed, {}).checks;
+  const e1 = clone(base); e1.sections[0].body = e1.sections[0].body.replace('. ', ' \u2014 ', 1);
+  t('trattini: il trattino lungo (—) nel corpo è BLOCCATO', pf(e1).some(c => c.code === 'em_dash' && c.type === 'error'));
+  const e2 = clone(base); e2.sections[1].verdict = 'Il saldo resta positivo \u2013 ma di poco, e il margine resta sottile.';
+  t('trattini: il trattino medio (–) nel verdetto è BLOCCATO', pf(e2).some(c => c.code === 'en_dash' && c.type === 'error'));
+  const e3 = clone(base); e3.title = 'Valdorra incassa \u2014 e resta in utile';
+  t('trattini: il trattino lungo nel titolo è BLOCCATO', pf(e3).some(c => c.code === 'dash_testata' && c.type === 'error'));
+  const e4 = clone(base); e4.sections[2].kpis[0].sub = 'da \u20142025';
+  t('trattini: il trattino lungo in un KPI è BLOCCATO', pf(e4).some(c => c.code === 'dash_kpi_fonti' && c.type === 'error'));
+  const mail = emailRenderChecks('<html><body>Ciao \u2014 mondo</body></html>', 'ciao');
+  t('trattini: nell\'email un trattino lungo è BLOCCATO (ed_mail_trattino_lungo)', mail.some(c => c.code === 'ed_mail_trattino_lungo'));
+  const built = build(contractFromRow(Object.assign(clone(base), { num: '031' }), { editionPage: false }), { mode: 'test' });
+  const visibleMail = built.html.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
+  t('trattini: il template (HTML e testo semplice) non contiene trattini lunghi', !dash(visibleMail) && !dash(built.text) && !/&[mn]dash;/.test(built.html), (built.text.match(/.{0,20}[\u2014\u2013].{0,20}/) || [''])[0]);
+}
+
 console.log(rows.join('\n'));
 console.log(`\n${pass} ok, ${fail} falliti`);
 process.exit(fail ? 1 : 0);

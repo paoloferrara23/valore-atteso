@@ -21,8 +21,9 @@ const PLACEHOLDER_BRACKET = /\[[^\]]*?(da verificare|verificare|dato|todo|tbd|in
 const PLACEHOLDER_TOKEN = /\b(TODO|TBD|FIXME|XXX)\b|\?\?\?/;
 
 // Trattini: em-dash — (U+2014) vietato da regola editoriale; en-dash – (U+2013) sconsigliato.
-const EM_DASH = /—/;
-const EN_DASH = /–/;
+const EM_DASH = /\u2014/;
+const EN_DASH = /\u2013/;
+const ANY_DASH = /[\u2014\u2013]/;
 
 // Fonti chiaramente non ammesse (blog di tifosi, forum, aggregatori di rumor).
 // NB: Calcio e Finanza e Transfermarkt NON sono qui: sono fonti ammesse.
@@ -79,6 +80,11 @@ function contentPreflight(edition, opts = {}) {
     push('error', 'missing_title', 'Titolo edizione mancante o troppo corto');
   }
 
+  // ── 0a. TRATTINI LUNGHI in titolo, sottotitolo e apertura (vietati ovunque nel testo)
+  ['title', 'subtitle', 'opener'].forEach(k => {
+    if (edition && ANY_DASH.test(String(edition[k] || ''))) push('error', 'dash_testata', `${k === 'title' ? 'Titolo' : k === 'subtitle' ? 'Sottotitolo' : 'Apertura'}: contiene un trattino lungo (— o –)`);
+  });
+
   // ── 0b. NUMERO DI SEZIONI ─────────────────────────────────────────────────
   if (sections.length < 3) {
     push('error', 'missing_sections', `Solo ${sections.length} sezioni su 3 (Bilancio / Deal / Metrica)`);
@@ -111,7 +117,12 @@ function contentPreflight(edition, opts = {}) {
       push('error', 'em_dash', `${label}: contiene un trattino lungo "—" (vietato)`, i);
     }
     if (EN_DASH.test(scanText)) {
-      push('warning', 'en_dash', `${label}: contiene un trattino medio "–" — usa un trattino corto o riformula`, i);
+      push('error', 'en_dash', `${label}: contiene un trattino medio "–" (vietato come il lungo): usa un trattino corto o riformula`, i);
+    }
+    // Anche KPI e fonti (compaiono sulla pagina dell'edizione): niente trattini lunghi.
+    const otherText = [...kpis.map(k => [k && k.label, k && k.value, k && k.sub].join(' ')), ...sources].join('\n');
+    if (ANY_DASH.test(otherText)) {
+      push('error', 'dash_kpi_fonti', `${label}: trattino lungo (— o –) in KPI o fonti`, i);
     }
 
     // 4. KPI
