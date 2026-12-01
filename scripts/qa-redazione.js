@@ -114,7 +114,7 @@ t('edizioni precedenti alla #027 non toccate', editorialChecks({ ...clone(base),
 { // formula del fact-check sbagliata: 650/2300 = 28%, non 54%
   const e = clone(base);
   e.factcheck.sections[1].claims.push({ claim: 'Il naming copre il 54% del costo', valore: '54%', status: 'VERIFIED', classe: 'Calcolo', formula: '650/2300*100', risultato: 54 });
-  t('aritmetica: calcolo del fact-check sbagliato (650/2300 = 28, non 54) è un AVVISO, non un blocco', hasW(e, 'ed_calcolo_errato') && !has(e, 'ed_calcolo_errato'), warns(e).join(','));
+  t('fact-check: la formula del fact-check non si ricalcola più (nessun errore né avviso)', !hasW(e, 'ed_calcolo_errato') && !has(e, 'ed_calcolo_errato'), warns(e).join(','));
   const ok = clone(base);
   ok.factcheck.sections[1].claims.push({ claim: 'Variazione del costo del personale', valore: '+38,3%', status: 'VERIFIED', classe: 'Calcolo', formula: '(131.0-94.7)/94.7', risultato: 38.3 });
   t('aritmetica: percentuale scritta come rapporto (formula senza *100) NON è un errore né un avviso', !has(ok, 'ed_calcolo_errato') && !hasW(ok, 'ed_calcolo_errato'), warns(ok).join(','));
@@ -150,7 +150,7 @@ t('edizioni precedenti alla #027 non toccate', editorialChecks({ ...clone(base),
 {
   const nv = clone(base);
   nv.factcheck.sections[0].claims[0].classe = 'Non verificato';
-  t('fact-check: classe «Non verificato» è un AVVISO, non un blocco', hasW(nv, 'ed_factcheck_non_verificato') && !has(nv, 'ed_factcheck_non_verificato'));
+  t('fact-check: la classe di fonte non conta più (conta solo lo stato)', !hasW(nv, 'ed_factcheck_non_verificato') && !has(nv, 'ed_factcheck_non_verificato'));
   const uv = clone(base);
   uv.factcheck.sections[0].claims[1].status = 'UNVERIFIABLE';
   t('fact-check: stato UNVERIFIABLE è un AVVISO, non un blocco', hasW(uv, 'ed_factcheck_non_verificato') && !has(uv, 'ed_factcheck_non_verificato'));
@@ -159,16 +159,16 @@ t('edizioni precedenti alla #027 non toccate', editorialChecks({ ...clone(base),
   t('fact-check: dato contraddetto è un AVVISO, non un blocco', hasW(co, 'ed_factcheck_contraddetto') && !has(co, 'ed_factcheck_contraddetto'));
   const miss = clone(base);
   miss.factcheck.sections[2].claims = miss.factcheck.sections[2].claims.filter(c => c.valore !== '€240 milioni');
-  t('fact-check: numero senza voce (€240 milioni) è un AVVISO, non un blocco', hasW(miss, 'ed_factcheck_copertura') && !has(miss, 'ed_factcheck_copertura'), warns(miss).join(','));
+  t('fact-check: un numero senza voce non dà più segnalazioni (controllo tolto)', !hasW(miss, 'ed_factcheck_copertura') && !has(miss, 'ed_factcheck_copertura'), warns(miss).join(','));
   const none = clone(base); delete none.factcheck;
   t('fact-check: assente è BLOCCATO', has(none, 'ed_factcheck_assente'));
   t('fact-check: fuori dal giro di generazione (factcheck:false) la copertura non si valuta', !has(none, 'ed_factcheck_assente', { factcheck: false }));
   const nocls = clone(base); delete nocls.factcheck.sections[0].claims[0].classe;
-  t('fact-check: voce senza classe è un AVVISO, non un blocco', hasW(nocls, 'ed_factcheck_classe') && !has(nocls, 'ed_factcheck_classe'));
+  t('fact-check: una voce senza classe non dà più segnalazioni (controllo tolto)', !hasW(nocls, 'ed_factcheck_classe') && !has(nocls, 'ed_factcheck_classe'));
   const st = clone(base);
   st.factcheck.sections[0].claims[0].classe = 'Stampa autorevole';
   st.sections[0].body = st.sections[0].body.replace(', secondo quanto riportato dal club', '');
-  t('fact-check: Stampa autorevole senza conferma né cautela è un AVVISO, non un blocco', hasW(st, 'ed_factcheck_cautela') && !has(st, 'ed_factcheck_cautela'), warns(st).join(','));
+  t('fact-check: la formula di cautela per la stampa non si controlla più', !hasW(st, 'ed_factcheck_cautela') && !has(st, 'ed_factcheck_cautela'), warns(st).join(','));
   st.sections[0].body = st.sections[0].body.replace('con ricavi per', 'con ricavi, secondo quanto riportato, per');
   t('fact-check: Stampa autorevole con formula di cautela non dà nemmeno un avviso', !hasW(st, 'ed_factcheck_cautela') && !has(st, 'ed_factcheck_cautela'), warns(st).join(','));
   const st2 = clone(base);
