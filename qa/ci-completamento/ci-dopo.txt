@@ -1,12 +1,12 @@
 ## stato
-dati verificati · serie a 2024/25
-15 club · serie a · 2024/25
+dati verificati · bilanci 2024/25
+21 club · serie a 2026/27 · bilanci 2024/25
 valore atteso · club intelligence
-classifica · serie a 2024/25
+classifica · serie a 2026/27 · bilanci 2024/25
 ● verificato
 ## club in navigazione
 classifica
-club · 2024/25
+club · bilanci 2024/25
 im
 inter
 j
@@ -37,13 +37,25 @@ sa
 sassuolo
 he
 hellas verona
+ca
+cagliari
+co
+como
+fr
+frosinone
+le
+lecce
+mo
+monza
+ve
+venezia
 ## home: testata e insight
 ◆ by valore atteso · club intelligence
 la salute finanziaria del calcio, leggibile in 30 secondi.
 trasformiamo i bilanci depositati, centinaia di pagine di numeri, in profili chiari e comparabili. gli stessi dati verificati che alimentano la newsletter valore atteso, ora interattivi: confronta, esplora, capisci.
 bilanci ufficiali depositati
 ogni numero tracciabile
-15 club · serie a 2024/25
+21 club · serie a 2026/27, bilanci 2024/25
 esplora la classifica ↓
 ogni club è cliccabile nella classifica
 confronta due club →
@@ -68,6 +80,12 @@ ricavi totali · meglio se alto
 13° | to torinosep. | €122,5m
 14° | he hellas veronasep. | €101,6m
 15° | sa sassuolosep. | €70,7m
+16° | ca cagliari | n/d
+17° | co como | n/d
+18° | fr frosinone | n/d
+19° | le lecce | n/d
+20° | mo monza | n/d
+21° | ve venezia | n/d
 ## classifica net_result
 risultato netto · meglio se alto
 ◆ come leggerla — utile o perdita dell'esercizio. nel calcio la perdita è la norma: conta la tendenza nel tempo e chi la copre (soci o plusvalenze). verde = utile, rosso = perdita.
@@ -86,6 +104,12 @@ risultato netto · meglio se alto
 13° | sa sassuolosep. | −€38,8m
 14° | as as roma | −€53,9m
 15° | j juventus | −€58,1m
+16° | ca cagliari | n/d
+17° | co como | n/d
+18° | fr frosinone | n/d
+19° | le lecce | n/d
+20° | mo monza | n/d
+21° | ve venezia | n/d
 ## classifica net_debt
 posizione finanziaria netta · cassa netta in verde
 ◆ come leggerla — quanto il club dipende dai finanziamenti. cassa netta (verde, +€) = più liquidità che debiti; debito netto (rosso, −€) = esposizione finanziaria da servire.
@@ -104,6 +128,12 @@ posizione finanziaria netta · cassa netta in verde
 13° | ge genoa | n/d
 14° | pa parma | n/d
 15° | ud udinesesep. | n/d
+16° | ca cagliari | n/d
+17° | co como | n/d
+18° | fr frosinone | n/d
+19° | le lecce | n/d
+20° | mo monza | n/d
+21° | ve venezia | n/d
 ## classifica wage_ratio
 costo personale / ricavi · meglio se basso
 ◆ come leggerla — sostenibilità del monte ingaggi. riferimento uefa per la squad cost rule: sotto il 70% dei ricavi. più è basso, più margine ha il club per investire e restare in regola.
@@ -122,6 +152,12 @@ costo personale / ricavi · meglio se basso
 13° | as as roma | 56,5%
 14° | la lazio | 67,2%
 15° | sa sassuolosep. | 83,6%
+16° | ca cagliari | n/d
+17° | co como | n/d
+18° | fr frosinone | n/d
+19° | le lecce | n/d
+20° | mo monza | n/d
+21° | ve venezia | n/d
 ## classifica player_trading
 plusvalenze da cessioni · meglio se alto
 ◆ come leggerla — ricavi dalla vendita dei cartellini. utili ma volatili: chi ne dipende troppo ha un modello fragile, perché non si ripetono ogni anno.
@@ -140,6 +176,12 @@ plusvalenze da cessioni · meglio se alto
 13° | ge genoa | €20,8m
 14° | la lazio | €11,5m
 15° | sa sassuolosep. | €2,4m
+16° | ca cagliari | n/d
+17° | co como | n/d
+18° | fr frosinone | n/d
+19° | le lecce | n/d
+20° | mo monza | n/d
+21° | ve venezia | n/d
 ## classifica equity
 patrimonio netto · meglio se alto
 ◆ come leggerla — il cuscinetto di capitale che assorbe le perdite. se scende o va in negativo servono ricapitalizzazioni dei soci per continuare a operare.
@@ -158,6 +200,12 @@ patrimonio netto · meglio se alto
 13° | im inter | −€12,3m
 14° | la lazio | −€16,8m
 15° | as as roma | −€316,6m
+16° | ca cagliari | n/d
+17° | co como | n/d
+18° | fr frosinone | n/d
+19° | le lecce | n/d
+20° | mo monza | n/d
+21° | ve venezia | n/d
 ## club inter · panoramica
 im
 f.c. internazionale milano
@@ -1162,7 +1210,7 @@ wage/revenue, debito ed equity rispetto alle soglie.
 deal & bond
 →
 bond, sponsor, proprietà: le operazioni dell’esercizio.
-◆ dati verificati. fonte: bilancio consolidato di gruppo atalanta al 30/06/2025 (deposito 30 giu 2025). estratti dal database valore atteso, stessa logica di tracciabilità della newsletter. bilancio consolidato di gruppo al 30/06/2025 (stagione 2024/25), primo anno di champions league. ricavi da 243,7m a 320,8m (+32%), trainati dai diritti tv 129,3m (di cui 67,1m dalla champions, 53,7m serie a) e da plusvalenze record 100,9m. utile netto 37,9m dopo 20,7m di imposte. ebitda 135,7m (42,3%). patrimonio netto 248,2m, indebitamento finanziario netto contenuto (debiti bancari 54,8m contro 43,7m di liquidità, leva 0,04x il patrimonio). costo del lavoro 123,2m, ammortamenti e svalutazioni 76,6m. a differenza del napoli, l'atalanta ha una pfn a debito ma minima, e chiude in forte utile grazie al player trading.
+◆ dati verificati. fonte: bilancio consolidato di gruppo atalanta al 30/06/2025 (deposito 30 giu 2025). estratti dal database valore atteso, stessa logica di tracciabilità della newsletter. bilancio consolidato di gruppo al 30/06/2025 (stagione 2024/25), primo anno di champions league. ricavi da 243,7m a 320,8m (+32%), trainati dai diritti tv 129,3m (di cui 67,1m dalla champions, 53,7m serie a) e da plusvalenze record 100,9m. utile netto 37,9m dopo 20,7m di imposte. ebitda 135,7m (42,3%). patrimonio netto 248,2m, indebitamento finanziario netto contenuto (debiti bancari 54,8m contro 43,7m di liquidità, leva 0,04x il patrimonio). costo del lavoro 123,2m, ammortamenti e svalutazioni 76,6m. a differenza del napoli, l'atalanta ha una pfn a debito ma minima, e chiude in forte utile grazie al player trading. | fonte in banca dati: progetto di bilancio consolidato, stato «da verificare»
 ## club atalanta · conto
 at
 atalanta bergamasca calcio s.p.a.
@@ -1212,7 +1260,7 @@ ebit
 +€59,1m · 18,4%
 reddito netto
 +€37,9m · 11,8%
-◆ dati verificati. fonte: bilancio consolidato di gruppo atalanta al 30/06/2025 (deposito 30 giu 2025). estratti dal database valore atteso, stessa logica di tracciabilità della newsletter. bilancio consolidato di gruppo al 30/06/2025 (stagione 2024/25), primo anno di champions league. ricavi da 243,7m a 320,8m (+32%), trainati dai diritti tv 129,3m (di cui 67,1m dalla champions, 53,7m serie a) e da plusvalenze record 100,9m. utile netto 37,9m dopo 20,7m di imposte. ebitda 135,7m (42,3%). patrimonio netto 248,2m, indebitamento finanziario netto contenuto (debiti bancari 54,8m contro 43,7m di liquidità, leva 0,04x il patrimonio). costo del lavoro 123,2m, ammortamenti e svalutazioni 76,6m. a differenza del napoli, l'atalanta ha una pfn a debito ma minima, e chiude in forte utile grazie al player trading.
+◆ dati verificati. fonte: bilancio consolidato di gruppo atalanta al 30/06/2025 (deposito 30 giu 2025). estratti dal database valore atteso, stessa logica di tracciabilità della newsletter. bilancio consolidato di gruppo al 30/06/2025 (stagione 2024/25), primo anno di champions league. ricavi da 243,7m a 320,8m (+32%), trainati dai diritti tv 129,3m (di cui 67,1m dalla champions, 53,7m serie a) e da plusvalenze record 100,9m. utile netto 37,9m dopo 20,7m di imposte. ebitda 135,7m (42,3%). patrimonio netto 248,2m, indebitamento finanziario netto contenuto (debiti bancari 54,8m contro 43,7m di liquidità, leva 0,04x il patrimonio). costo del lavoro 123,2m, ammortamenti e svalutazioni 76,6m. a differenza del napoli, l'atalanta ha una pfn a debito ma minima, e chiude in forte utile grazie al player trading. | fonte in banca dati: progetto di bilancio consolidato, stato «da verificare»
 ## club atalanta · sostenibilita
 at
 atalanta bergamasca calcio s.p.a.
@@ -1256,7 +1304,7 @@ risultato netto
 autofinanziamento
 costo del personale al 38,4% dei ricavi, sotto la soglia di sostenibilità. l’esercizio chiude in utile (+€37,9m): genera autofinanziamento.
 ◆ nota metodologica. lo squad cost ratio uefa completo (costo rosa + ammortamenti cartellini + commissioni agenti ÷ ricavi, limite 70% dal 2025/26) richiede voci non sempre esposte nei bilanci caricati. qui mostriamo il rapporto costo del personale / ricavi, voce verificata e comparabile. indicatore di liquidità (figc): attività correnti (liquidità + crediti entro 12 mesi) ÷ passività correnti (debiti entro 12 mesi), soglia minima 0,7 (2024/25) e 0,8 (2025/26). pfn: +€ = cassa netta, −€ = indebitamento netto.
-◆ dati verificati. fonte: bilancio consolidato di gruppo atalanta al 30/06/2025 (deposito 30 giu 2025). estratti dal database valore atteso, stessa logica di tracciabilità della newsletter. bilancio consolidato di gruppo al 30/06/2025 (stagione 2024/25), primo anno di champions league. ricavi da 243,7m a 320,8m (+32%), trainati dai diritti tv 129,3m (di cui 67,1m dalla champions, 53,7m serie a) e da plusvalenze record 100,9m. utile netto 37,9m dopo 20,7m di imposte. ebitda 135,7m (42,3%). patrimonio netto 248,2m, indebitamento finanziario netto contenuto (debiti bancari 54,8m contro 43,7m di liquidità, leva 0,04x il patrimonio). costo del lavoro 123,2m, ammortamenti e svalutazioni 76,6m. a differenza del napoli, l'atalanta ha una pfn a debito ma minima, e chiude in forte utile grazie al player trading.
+◆ dati verificati. fonte: bilancio consolidato di gruppo atalanta al 30/06/2025 (deposito 30 giu 2025). estratti dal database valore atteso, stessa logica di tracciabilità della newsletter. bilancio consolidato di gruppo al 30/06/2025 (stagione 2024/25), primo anno di champions league. ricavi da 243,7m a 320,8m (+32%), trainati dai diritti tv 129,3m (di cui 67,1m dalla champions, 53,7m serie a) e da plusvalenze record 100,9m. utile netto 37,9m dopo 20,7m di imposte. ebitda 135,7m (42,3%). patrimonio netto 248,2m, indebitamento finanziario netto contenuto (debiti bancari 54,8m contro 43,7m di liquidità, leva 0,04x il patrimonio). costo del lavoro 123,2m, ammortamenti e svalutazioni 76,6m. a differenza del napoli, l'atalanta ha una pfn a debito ma minima, e chiude in forte utile grazie al player trading. | fonte in banca dati: progetto di bilancio consolidato, stato «da verificare»
 ## club atalanta · deal
 at
 atalanta bergamasca calcio s.p.a.
@@ -1279,7 +1327,7 @@ patrimonio netto
 stadio
 gewiss stadium · 24.950
 patrimonio netto positivo; sostenibilità legata a gestione operativa e player trading.
-◆ dati verificati. fonte: bilancio consolidato di gruppo atalanta al 30/06/2025 (deposito 30 giu 2025). estratti dal database valore atteso, stessa logica di tracciabilità della newsletter. bilancio consolidato di gruppo al 30/06/2025 (stagione 2024/25), primo anno di champions league. ricavi da 243,7m a 320,8m (+32%), trainati dai diritti tv 129,3m (di cui 67,1m dalla champions, 53,7m serie a) e da plusvalenze record 100,9m. utile netto 37,9m dopo 20,7m di imposte. ebitda 135,7m (42,3%). patrimonio netto 248,2m, indebitamento finanziario netto contenuto (debiti bancari 54,8m contro 43,7m di liquidità, leva 0,04x il patrimonio). costo del lavoro 123,2m, ammortamenti e svalutazioni 76,6m. a differenza del napoli, l'atalanta ha una pfn a debito ma minima, e chiude in forte utile grazie al player trading.
+◆ dati verificati. fonte: bilancio consolidato di gruppo atalanta al 30/06/2025 (deposito 30 giu 2025). estratti dal database valore atteso, stessa logica di tracciabilità della newsletter. bilancio consolidato di gruppo al 30/06/2025 (stagione 2024/25), primo anno di champions league. ricavi da 243,7m a 320,8m (+32%), trainati dai diritti tv 129,3m (di cui 67,1m dalla champions, 53,7m serie a) e da plusvalenze record 100,9m. utile netto 37,9m dopo 20,7m di imposte. ebitda 135,7m (42,3%). patrimonio netto 248,2m, indebitamento finanziario netto contenuto (debiti bancari 54,8m contro 43,7m di liquidità, leva 0,04x il patrimonio). costo del lavoro 123,2m, ammortamenti e svalutazioni 76,6m. a differenza del napoli, l'atalanta ha una pfn a debito ma minima, e chiude in forte utile grazie al player trading. | fonte in banca dati: progetto di bilancio consolidato, stato «da verificare»
 ## club lazio · panoramica
 la
 s.s. lazio s.p.a.
@@ -1537,7 +1585,7 @@ oneri diversi di gestione −€9,7m
 accantonamenti −€1,4m
 ebitda +€28,4m
 ebitda % 22,2%
-ammortamenti −€53,3m
+ammortamenti −€45,6m
 svalutazioni €0,0m
 ebit −€26,2m
 % su valore produzione -20,5%
@@ -1712,7 +1760,7 @@ oneri diversi di gestione −€7,5m
 accantonamenti −€3,1m
 ebitda +€27,8m
 ebitda % 22,1%
-ammortamenti −€24,5m
+ammortamenti −€21,9m
 svalutazioni −€0,1m
 ebit +€0,1m
 % su valore produzione 0,1%
@@ -1886,7 +1934,7 @@ oneri diversi di gestione −€25,9m
 accantonamenti −€0,8m
 ebitda +€37,6m
 ebitda % 18,9%
-ammortamenti −€52,7m
+ammortamenti −€40,9m
 svalutazioni −€1,7m
 ebit −€17,6m
 % su valore produzione -8,9%
@@ -2236,7 +2284,7 @@ oneri diversi di gestione −€43,2m
 accantonamenti €0,0m
 ebitda +€63,5m
 ebitda % 28,3%
-ammortamenti −€36,9m
+ammortamenti −€40,7m
 svalutazioni −€9m
 ebit +€22,6m
 % su valore produzione 10,1%
@@ -2410,7 +2458,7 @@ oneri diversi di gestione −€14,5m
 accantonamenti €0,0m
 ebitda +€62,8m
 ebitda % 44,3%
-ammortamenti −€48,1m
+ammortamenti −€36,5m
 svalutazioni −€3,8m
 ebit +€11m
 % su valore produzione 7,8%
@@ -2582,7 +2630,7 @@ oneri diversi di gestione −€10m
 accantonamenti €0,0m
 ebitda −€21,4m
 ebitda % -30,3%
-ammortamenti −€26,6m
+ammortamenti −€25,9m
 svalutazioni €0,0m
 ebit −€47,9m
 % su valore produzione -67,8%
@@ -2672,7 +2720,6 @@ patrimonio netto positivo; sostenibilità legata a gestione operativa e player t
 he
 hellas verona football club s.p.a.
 serie a
-bentegodi (verona)
 bilancio separato
 ↩ classifica
 2024/25
@@ -2700,7 +2747,7 @@ stadio / gare
 gestione calciatori
 €31,6m
 altri ricavi
-€16,1m
+n/d
 struttura patrimoniale
 a fine esercizio
 debito, equity e leva sul trading.
@@ -2728,12 +2775,11 @@ deal & bond
 →
 bond, sponsor, proprietà: le operazioni dell’esercizio.
 ◆ perimetro del bilancio. hellas verona è sul bilancio separato (la sola società), mentre altri club in classifica sono sul consolidato di gruppo. i numeri non sono del tutto confrontabili: le differenze di perimetro possono spostare ricavi, costi e debito.
-◆ dati verificati. fonte: bilancio d'esercizio hellas verona football club s.p.a. al 30/06/2025 (oic) · perimetro: separato. estratti dal database valore atteso, stessa logica di tracciabilità della newsletter. perimetro: bilancio separato (consolidato non redatto: partecipazioni irrilevanti). i ricavi includono le plusvalenze da cessione diritti calciatori. ebitda e posizione finanziaria netta sono quelli indicati dal club nella relazione sulla gestione. | altri ricavi: calcolati per differenza (ricavi totali meno diritti tv, commerciali, gare e plusvalenze)
+◆ dati verificati. fonte: bilancio d'esercizio hellas verona football club s.p.a. al 30/06/2025 (oic) · perimetro: separato. estratti dal database valore atteso, stessa logica di tracciabilità della newsletter. perimetro: bilancio separato (consolidato non redatto: partecipazioni irrilevanti). i ricavi includono le plusvalenze da cessione diritti calciatori. ebitda e posizione finanziaria netta sono quelli indicati dal club nella relazione sulla gestione.
 ## club hellas-verona · conto
 he
 hellas verona football club s.p.a.
 serie a
-bentegodi (verona)
 bilancio separato
 ↩ classifica
 2024/25
@@ -2743,26 +2789,26 @@ diritti tv / audiovisivi €33,5m
 commerciali / sponsor €15m
 ricavi da gare / stadio €5,5m
 gestione diritti calciatori €31,6m
-altri ricavi €16,1m
+altri ricavi n/d
 valore della produzione +€101,6m
-% yoy −11,9%
-costo delle materie prime −€3,1m
-servizi −€16,8m
-per godimento di beni di terzi −€2,4m
+% yoy n/d
+costo delle materie prime n/d
+servizi n/d
+per godimento di beni di terzi n/d
 costo del personale −€43,3m
-oneri diversi di gestione −€15,1m
-accantonamenti €0,0m
+oneri diversi di gestione n/d
+accantonamenti n/d
 ebitda +€20,7m
 ebitda % 20,4%
-ammortamenti −€16,4m
-svalutazioni −€5,1m
+ammortamenti −€18,2m
+svalutazioni n/d
 ebit −€0,8m
 % su valore produzione -0,8%
-saldo gestione finanziaria −€1,7m
+saldo gestione finanziaria n/d
 saldo gestione straordinaria n/d
-ebt −€2,8m
-% su valore produzione -2,8%
-imposte −€1,9m
+ebt n/d
+% su valore produzione n/d
+imposte n/d
 reddito netto −€4,7m
 % su valore produzione -4,6%
 cascata dei margini
@@ -2776,12 +2822,12 @@ ebit
 −€0,8m · -0,8%
 reddito netto
 −€4,7m · -4,6%
-◆ dati verificati. fonte: bilancio d'esercizio hellas verona football club s.p.a. al 30/06/2025 (oic) · perimetro: separato. estratti dal database valore atteso, stessa logica di tracciabilità della newsletter. perimetro: bilancio separato (consolidato non redatto: partecipazioni irrilevanti). i ricavi includono le plusvalenze da cessione diritti calciatori. ebitda e posizione finanziaria netta sono quelli indicati dal club nella relazione sulla gestione. | altri ricavi: calcolati per differenza (ricavi totali meno diritti tv, commerciali, gare e plusvalenze)
+◆ dettaglio in arrivo. per hellas verona abbiamo finora i dati di sintesi del bilancio. la riclassifica completa, con tutte le voci di costo e le gestioni finanziaria e straordinaria, sarà popolata al caricamento del bilancio dettagliato. le voci mancanti sono marcate n/d.
+◆ dati verificati. fonte: bilancio d'esercizio hellas verona football club s.p.a. al 30/06/2025 (oic) · perimetro: separato. estratti dal database valore atteso, stessa logica di tracciabilità della newsletter. perimetro: bilancio separato (consolidato non redatto: partecipazioni irrilevanti). i ricavi includono le plusvalenze da cessione diritti calciatori. ebitda e posizione finanziaria netta sono quelli indicati dal club nella relazione sulla gestione.
 ## club hellas-verona · sostenibilita
 he
 hellas verona football club s.p.a.
 serie a
-bentegodi (verona)
 bilancio separato
 ↩ classifica
 2024/25
@@ -2818,12 +2864,11 @@ risultato netto
 assorbe equity
 costo del personale al 42,7% dei ricavi, sotto la soglia di sostenibilità. l’esercizio chiude in perdita (−€4,7m), in larga parte coperta dalle plusvalenze (€31,6m). patrimonio netto ancora negativo: equilibrio da ricostruire.
 ◆ nota metodologica. lo squad cost ratio uefa completo (costo rosa + ammortamenti cartellini + commissioni agenti ÷ ricavi, limite 70% dal 2025/26) richiede voci non sempre esposte nei bilanci caricati. qui mostriamo il rapporto costo del personale / ricavi, voce verificata e comparabile. indicatore di liquidità (figc): attività correnti (liquidità + crediti entro 12 mesi) ÷ passività correnti (debiti entro 12 mesi), soglia minima 0,7 (2024/25) e 0,8 (2025/26). pfn: +€ = cassa netta, −€ = indebitamento netto.
-◆ dati verificati. fonte: bilancio d'esercizio hellas verona football club s.p.a. al 30/06/2025 (oic) · perimetro: separato. estratti dal database valore atteso, stessa logica di tracciabilità della newsletter. perimetro: bilancio separato (consolidato non redatto: partecipazioni irrilevanti). i ricavi includono le plusvalenze da cessione diritti calciatori. ebitda e posizione finanziaria netta sono quelli indicati dal club nella relazione sulla gestione. | altri ricavi: calcolati per differenza (ricavi totali meno diritti tv, commerciali, gare e plusvalenze)
+◆ dati verificati. fonte: bilancio d'esercizio hellas verona football club s.p.a. al 30/06/2025 (oic) · perimetro: separato. estratti dal database valore atteso, stessa logica di tracciabilità della newsletter. perimetro: bilancio separato (consolidato non redatto: partecipazioni irrilevanti). i ricavi includono le plusvalenze da cessione diritti calciatori. ebitda e posizione finanziaria netta sono quelli indicati dal club nella relazione sulla gestione.
 ## club hellas-verona · deal
 he
 hellas verona football club s.p.a.
 serie a
-bentegodi (verona)
 bilancio separato
 ↩ classifica
 2024/25
@@ -2837,9 +2882,117 @@ posizione fin. netta
 patrimonio netto
 −€7m
 stadio
-bentegodi (verona)
+n/d
 patrimonio netto sottile/negativo: equilibrio dipendente da aumenti di capitale e plusvalenze; sostenibilità legata a gestione operativa e player trading.
-◆ dati verificati. fonte: bilancio d'esercizio hellas verona football club s.p.a. al 30/06/2025 (oic) · perimetro: separato. estratti dal database valore atteso, stessa logica di tracciabilità della newsletter. perimetro: bilancio separato (consolidato non redatto: partecipazioni irrilevanti). i ricavi includono le plusvalenze da cessione diritti calciatori. ebitda e posizione finanziaria netta sono quelli indicati dal club nella relazione sulla gestione. | altri ricavi: calcolati per differenza (ricavi totali meno diritti tv, commerciali, gare e plusvalenze)
+◆ dati verificati. fonte: bilancio d'esercizio hellas verona football club s.p.a. al 30/06/2025 (oic) · perimetro: separato. estratti dal database valore atteso, stessa logica di tracciabilità della newsletter. perimetro: bilancio separato (consolidato non redatto: partecipazioni irrilevanti). i ricavi includono le plusvalenze da cessione diritti calciatori. ebitda e posizione finanziaria netta sono quelli indicati dal club nella relazione sulla gestione.
+## club cagliari · panoramica
+ca
+cagliari
+serie a
+↩ classifica
+2024/25
+ca
+serie a · bilancio 2024/25
+cagliari
+ricavi
+n/d
+risultato netto
+n/d
+pos. fin. netta
+n/d
+wage / revenue
+n/d
+◆ nessun dato verificato. bilancio non ancora in banca dati. nessun numero è pubblicato: il club resta in classifica, in fondo, con dati n/d, finché il bilancio ufficiale non entra nella banca dati e viene verificato.
+## club como · panoramica
+co
+como
+serie a
+↩ classifica
+2024/25
+co
+serie a · bilancio 2024/25
+como
+ricavi
+n/d
+risultato netto
+n/d
+pos. fin. netta
+n/d
+wage / revenue
+n/d
+◆ nessun dato verificato. bilancio civilistico non disponibile; esiste solo un pro-forma di gruppo, non confrontabile. nessun numero è pubblicato: il club resta in classifica, in fondo, con dati n/d, finché il bilancio ufficiale non entra nella banca dati e viene verificato.
+## club frosinone · panoramica
+fr
+frosinone
+serie a
+↩ classifica
+2024/25
+fr
+serie a · bilancio 2024/25
+frosinone
+ricavi
+n/d
+risultato netto
+n/d
+pos. fin. netta
+n/d
+wage / revenue
+n/d
+◆ nessun dato verificato. bilancio non ancora in banca dati. nessun numero è pubblicato: il club resta in classifica, in fondo, con dati n/d, finché il bilancio ufficiale non entra nella banca dati e viene verificato.
+## club lecce · panoramica
+le
+lecce
+serie a
+↩ classifica
+2024/25
+le
+serie a · bilancio 2024/25
+lecce
+ricavi
+n/d
+risultato netto
+n/d
+pos. fin. netta
+n/d
+wage / revenue
+n/d
+◆ nessun dato verificato. bilancio non ancora in banca dati. nessun numero è pubblicato: il club resta in classifica, in fondo, con dati n/d, finché il bilancio ufficiale non entra nella banca dati e viene verificato.
+## club monza · panoramica
+mo
+monza
+serie a
+↩ classifica
+2024/25
+mo
+serie a · bilancio 2024/25
+monza
+ricavi
+n/d
+risultato netto
+n/d
+pos. fin. netta
+n/d
+wage / revenue
+n/d
+◆ nessun dato verificato. bilancio non ancora in banca dati. nessun numero è pubblicato: il club resta in classifica, in fondo, con dati n/d, finché il bilancio ufficiale non entra nella banca dati e viene verificato.
+## club venezia · panoramica
+ve
+venezia
+serie a
+↩ classifica
+2024/25
+ve
+serie a · bilancio 2024/25
+venezia
+ricavi
+n/d
+risultato netto
+n/d
+pos. fin. netta
+n/d
+wage / revenue
+n/d
+◆ nessun dato verificato. bilancio non ancora in banca dati. nessun numero è pubblicato: il club resta in classifica, in fondo, con dati n/d, finché il bilancio ufficiale non entra nella banca dati e viene verificato.
 ## errori console
 ## rete
 GET /club-intelligence
@@ -2852,6 +3005,6 @@ GET /fonts/ibm-plex-mono-400-latin.woff2
 GET /fonts/inter-400-600-latin.woff2
 GET /fonts/ibm-plex-mono-600-latin.woff2
 GET xxnmkiwnjpppfzrftvuv.supabase.co/rest/v1/clubs?select=*&order=sort_order.asc
-GET xxnmkiwnjpppfzrftvuv.supabase.co/rest/v1/club_financials?select=*&order=season.desc&verified=eq.true
+GET xxnmkiwnjpppfzrftvuv.supabase.co/rest/v1/club_financials?select=*&order=season.desc
 GET xxnmkiwnjpppfzrftvuv.supabase.co/rest/v1/club_deals?select=*&order=sort_order.asc
 GET /fonts/playfair-display-800-italic-latin.woff2
