@@ -1,0 +1,74 @@
+42c42
+< 5° | n napoli | €290,8m
+---
+> 5° | n napolisep. | €290,8m
+50c50
+< 4° | n napoli | −€21,4m
+---
+> 4° | n napolisep. | −€21,4m
+56c56
+< 1° | n napoli | +€137,0m
+---
+> 1° | n napolisep. | +€137,0m
+69c69
+< 5° | n napoli | 48,8%
+---
+> 5° | n napolisep. | 48,8%
+74c74
+< 1° | n napoli | €102,6m
+---
+> 1° | n napolisep. | €102,6m
+85c85
+< 3° | n napoli | +€190,2m
+---
+> 3° | n napolisep. | +€190,2m
+95a96
+> bilancio consolidato
+156a158
+> bilancio consolidato
+205a208
+> bilancio consolidato
+248a252
+> bilancio consolidato
+281a286
+> bilancio consolidato
+342a348
+> bilancio consolidato
+391a398
+> bilancio consolidato
+434a442
+> bilancio consolidato
+467a476
+> bilancio separato
+520a530
+> ◆ perimetro del bilancio. napoli è sul bilancio separato (la sola società), mentre altri club in classifica sono sul consolidato di gruppo. i numeri non sono del tutto confrontabili: le differenze di perimetro possono spostare ricavi, costi e debito.
+528a539
+> bilancio separato
+577a589
+> bilancio separato
+620a633
+> bilancio separato
+649a663
+> bilancio consolidato
+710a725
+> bilancio consolidato
+759a775
+> bilancio consolidato
+802a819
+> bilancio consolidato
+831a849
+> bilancio consolidato
+892a911
+> bilancio consolidato
+941a961
+> bilancio consolidato
+984a1005
+> bilancio consolidato
+1017a1039
+> bilancio consolidato
+1078a1101
+> bilancio consolidato
+1127a1151
+> bilancio consolidato
+1170a1195
+> bilancio consolidato
