@@ -470,6 +470,8 @@ function pfn(v){ if(v==null) return '<span class="nd">n/d</span>';
   if(v<0) return '<span style="color:var(--green)">+€'+num(Math.abs(v))+'M</span>';
   return '€0M'; }
 function intnum(v){ return Number(v).toLocaleString('it-IT'); }
+/* Schema IFRS con plusvalenze fuori dai ricavi (es. Lazio): pnl.plusvalenze_fuori_ricavi = true. */
+function plusFuori(f){ return !!(f && f.pnl && f.pnl.plusvalenze_fuori_ricavi); }
 /* Perimetro del bilancio (consolidato o separato): dal campo pnl.perimetro, altrimenti dal testo della fonte. */
 function perimetro(f){
   var p = f.pnl && f.pnl.perimetro; if(p==='consolidato' || p==='separato') return p;
@@ -640,7 +642,7 @@ function clubHead(c){
     '<div class="chead-id"><h2 class="chead-name">'+c.full+'</h2>'+
       '<div class="chead-meta"><span>'+c.league+'</span>'+
         (c.owner&&c.owner!=='n/d'?'<span>'+c.owner+'</span>':'')+
-        (c.stadium?'<span>'+c.stadium+' · '+intnum(c.capacity)+'</span>':'')+
+        (c.stadium?'<span>'+c.stadium+(c.capacity>0?' · '+intnum(c.capacity):'')+'</span>':'')+
         (c.founded?'<span>Fondata '+c.founded+'</span>':'')+
         (per?'<span class="chead-per'+(per==='separato'?' sep':'')+'">Bilancio '+per+'</span>':'')+'</div></div>'+
     '<div class="chead-right"><button class="vs-btn" data-go="home">↩ Classifica</button><div class="chead-season">'+c.fin.season+'</div></div>'+
@@ -848,13 +850,16 @@ function viewPanoramica(c){
   '<div class="row">'+
     '<div class="card">'+
       '<div class="card-h"><h3>Da dove arrivano i '+eur(f.revenue_total)+'</h3><span class="hint">€M</span></div>'+
-      '<div class="card-sub">Le voci del valore della produzione.</div>'+
+      '<div class="card-sub">'+(plusFuori(f)?'Le voci dei ricavi (schema IFRS): la somma arriva al totale senza le plusvalenze, che sono esposte fuori dai ricavi.':'Le voci del valore della produzione.')+'</div>'+
       '<div class="split">'+
         splitRow('Diritti TV / UEFA', f.broadcast, f.revenue_total)+
         splitRow('Commerciali / sponsor', f.commercial, f.revenue_total)+
         splitRow('Stadio / gare', f.matchday, f.revenue_total)+
-        splitRow('Gestione calciatori', f.player_trading, f.revenue_total)+
+        (plusFuori(f)?'':splitRow('Gestione calciatori', f.player_trading, f.revenue_total))+
         splitRow('Altri ricavi', f.revenue_other, f.revenue_total)+
+        (plusFuori(f)?
+          '<div class="split-row"><div class="k"><b>Totale ricavi</b></div><div class="bar"></div><div class="v"><b>'+eur(f.revenue_total)+'</b></div></div>'+
+          '<div class="split-row"><div class="k">Plusvalenze (fuori dai ricavi)</div><div class="bar"></div><div class="v">'+eur(f.player_trading)+'</div></div>':'')+
       '</div>'+
     '</div>'+
     '<div class="card">'+
@@ -896,7 +901,7 @@ function viewConto(c){
     ebitda=Math.round((vp-_costiOp)*10)/10;
   }
 
-  function mC(v){ return v==null?'<span class="nd">n/d</span>':(v===0?'€0,0M':'−€'+num(v)+'M'); }
+  function mC(v){ return v==null?'<span class="nd">n/d</span>':(v===0?'€0,0M':(v<0?'+€'+num(Math.abs(v))+'M':'−€'+num(v)+'M')); }
   function mR(v){ return v==null?'<span class="nd">n/d</span>':'€'+num(v)+'M'; }
   function mS(v){ return v==null?'<span class="nd">n/d</span>':eurSigned(v); }
   function pB(v){ return (v==null||vp==null||!vp)?'<span class="nd">n/d</span>':num(v/vp*100)+'%'; }
@@ -911,10 +916,11 @@ function viewConto(c){
     R('Diritti TV / audiovisivi', mR(f.broadcast))+
     R('Commerciali / sponsor', mR(f.commercial))+
     R('Ricavi da gare / stadio', mR(f.matchday))+
-    R('Gestione diritti calciatori', mR(f.player_trading))+
+    (plusFuori(f)?'':R('Gestione diritti calciatori', mR(f.player_trading)))+
     R('Altri ricavi', mR(f.revenue_other))+
-    RT('Valore della Produzione', mS(vp))+
+    RT(plusFuori(f)?'Ricavi (schema IFRS)':'Valore della Produzione', mS(vp))+
     RP('% YoY', pSign(yoy))+
+    (plusFuori(f)?RI('Plusvalenze (fuori dai ricavi)', mR(f.player_trading)):'')+
     R('Costo delle materie prime', mC(p.costo_materie))+
     R('Servizi', mC(p.costo_servizi))+
     R('Per godimento di beni di terzi', mC(p.affitti_noleggi))+
@@ -1008,11 +1014,11 @@ function viewSosten(c){
 
 function viewDeal(c){
   const f=c.fin;
-  const cards = c.deals.map(function(d){
+  const cards = c.deals.length ? c.deals.map(function(d){
     return '<div class="deal"><div class="dt">'+d.label+'</div>'+
       '<div class="dh">'+d.title+'</div><div class="dd">'+d.desc+'</div>'+
       '<div class="dv">'+d.value+'</div></div>';
-  }).join('');
+  }).join('') : '<div class="card"><div class="card-sub" style="margin:0">Nessuna operazione registrata per questo esercizio.</div></div>';
 
   let terms='';
   if(c.slug==='inter'){
@@ -1033,7 +1039,7 @@ function viewDeal(c){
     terms='<h2 class="sec-label">Struttura finanziaria · '+f.season+'</h2>'+
       '<div class="card"><div class="terms">'+
         cell('Proprietà', c.owner)+ cell('Posizione fin. netta', pfnTxt)+
-        cell('Patrimonio netto', eqTxt)+ cell('Stadio', c.stadium?c.stadium+' · '+intnum(c.capacity):'<span class="nd">n/d</span>')+
+        cell('Patrimonio netto', eqTxt)+ cell('Stadio', c.stadium?c.stadium+(c.capacity>0?' · '+intnum(c.capacity):''):'<span class="nd">n/d</span>')+
       '</div>'+
       '<div style="margin-top:14px;font-size:11.5px;color:var(--txt2);line-height:1.6">'+nota+'</div>'+
       '</div>';

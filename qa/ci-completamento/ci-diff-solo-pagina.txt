@@ -1,0 +1,60 @@
+733c733
+< stadio olimpico · 0
+---
+> stadio olimpico
+795c795
+< stadio olimpico · 0
+---
+> stadio olimpico
+845c845
+< stadio olimpico · 0
+---
+> stadio olimpico
+889c889
+< stadio olimpico · 0
+---
+> stadio olimpico
+911c911
+< stadio olimpico · 0
+---
+> stadio olimpico
+919c919
+< san siro (giuseppe meazza) · 0
+---
+> san siro (giuseppe meazza)
+981c981
+< san siro (giuseppe meazza) · 0
+---
+> san siro (giuseppe meazza)
+1031c1031
+< san siro (giuseppe meazza) · 0
+---
+> san siro (giuseppe meazza)
+1075c1075
+< san siro (giuseppe meazza) · 0
+---
+> san siro (giuseppe meazza)
+1101c1101
+< san siro (giuseppe meazza) · 0
+---
+> san siro (giuseppe meazza)
+1270a1271
+> nessuna operazione registrata per questo esercizio.
+1437a1439
+> nessuna operazione registrata per questo esercizio.
+1604a1607
+> nessuna operazione registrata per questo esercizio.
+1771a1775
+> nessuna operazione registrata per questo esercizio.
+1939a1944
+> nessuna operazione registrata per questo esercizio.
+2107a2113
+> nessuna operazione registrata per questo esercizio.
+2275a2282
+> nessuna operazione registrata per questo esercizio.
+2443a2451
+> nessuna operazione registrata per questo esercizio.
+2611a2620
+> nessuna operazione registrata per questo esercizio.
+2779a2789
+> nessuna operazione registrata per questo esercizio.
