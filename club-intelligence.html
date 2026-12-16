@@ -70,6 +70,10 @@
   .chead-meta{font-family:var(--mono);font-size:12px;color:var(--txt2);letter-spacing:.04em;margin-top:6px;display:flex;gap:4px 14px;flex-wrap:wrap;text-transform:uppercase}
   .chead-right{margin-left:auto;display:flex;align-items:center;gap:12px}
   .chead-season{font-family:var(--mono);font-size:13px;color:var(--gold);font-weight:600}
+  /* Perimetro del bilancio: etichetta nella testata del club e segno "sep." nella classifica (solo forma, nessun colore nuovo). */
+  .chead-per{border:1px solid currentColor;border-radius:999px;padding:0 9px}
+  .chead-per.sep{font-weight:700}
+  .pper{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:0 6px;margin-left:8px;opacity:.85;white-space:nowrap}
   .vs-btn{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--txt);border:1.5px solid var(--line2);border-radius:999px;padding:0 16px;white-space:nowrap;transition:border-color .15s}
   .vs-btn:hover{border-color:var(--txt)}
 
@@ -466,6 +470,22 @@ function pfn(v){ if(v==null) return '<span class="nd">n/d</span>';
   if(v<0) return '<span style="color:var(--green)">+€'+num(Math.abs(v))+'M</span>';
   return '€0M'; }
 function intnum(v){ return Number(v).toLocaleString('it-IT'); }
+/* Perimetro del bilancio (consolidato o separato): dal campo pnl.perimetro, altrimenti dal testo della fonte. */
+function perimetro(f){
+  var p = f.pnl && f.pnl.perimetro; if(p==='consolidato' || p==='separato') return p;
+  var s = f.source || '', m = /perimetro:\s*(consolidato|separato)/i.exec(s); if(m) return m[1].toLowerCase();
+  if(/consolidat/i.test(s)) return 'consolidato';
+  if(/separat|d.esercizio/i.test(s)) return 'separato';
+  return '';
+}
+function perimetriMisti(){
+  var seen={}; Object.keys(CLUBS).forEach(function(k){ var p=perimetro(CLUBS[k].fin); if(p) seen[p]=1; });
+  return !!(seen.consolidato && seen.separato);
+}
+function perimetroNota(c){
+  var p=perimetro(c.fin); if(p!=='separato' || !perimetriMisti()) return '';
+  return '<div class="footnote warn"><b>◆ Perimetro del bilancio.</b> '+c.name+' è sul <b>bilancio separato</b> (la sola società), mentre altri club in classifica sono sul <b>consolidato</b> di gruppo. I numeri non sono del tutto confrontabili: le differenze di perimetro possono spostare ricavi, costi e debito.</div>';
+}
 /* count-up span */
 function dataNum(value,opts){
   opts=opts||{}; var dec=opts.dec!=null?opts.dec:1;
@@ -614,10 +634,15 @@ function termHead(){
     '<div class="thead-r">● Verificato</div></div>';
 }
 function clubHead(c){
+  var per=perimetro(c.fin);
   return '<div class="chead">'+
     '<div class="chead-crest">'+crest(c,52)+'</div>'+
     '<div class="chead-id"><h2 class="chead-name">'+c.full+'</h2>'+
-      '<div class="chead-meta"><span>'+c.league+'</span><span>'+c.owner+'</span><span>'+c.stadium+' · '+intnum(c.capacity)+'</span><span>Fondata '+c.founded+'</span></div></div>'+
+      '<div class="chead-meta"><span>'+c.league+'</span>'+
+        (c.owner&&c.owner!=='n/d'?'<span>'+c.owner+'</span>':'')+
+        (c.stadium?'<span>'+c.stadium+' · '+intnum(c.capacity)+'</span>':'')+
+        (c.founded?'<span>Fondata '+c.founded+'</span>':'')+
+        (per?'<span class="chead-per'+(per==='separato'?' sep':'')+'">Bilancio '+per+'</span>':'')+'</div></div>'+
     '<div class="chead-right"><button class="vs-btn" data-go="home">↩ Classifica</button><div class="chead-season">'+c.fin.season+'</div></div>'+
   '</div>';
 }
@@ -687,7 +712,9 @@ function peersShellHTML(ks){
     '<div class="peers-head"><div class="chips" role="tablist" aria-label="Metrica della classifica">'+chips+'</div><div class="pmeta" id="metricNote"></div></div>'+
     '<div id="metricVerdict" style="font-family:var(--sans);font-size:13px;color:var(--txt2);line-height:1.55;margin:2px 0 16px;padding:11px 14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--inter-cyan);border-radius:8px"></div>'+
     '<div class="ptable" id="peersBody" role="tabpanel"></div>'+
-    '<div class="board-note"><b style="color:var(--inter-cyan)">▲ Tocca una metrica</b> per riordinare la classifica, o <b style="color:var(--inter-cyan)">un club</b> per la scheda completa. Dati da bilanci consolidati depositati, estratti nel database Valore Atteso.</div>';
+    '<div class="board-note"><b style="color:var(--inter-cyan)">▲ Tocca una metrica</b> per riordinare la classifica, o <b style="color:var(--inter-cyan)">un club</b> per la scheda completa. Dati da bilanci depositati, estratti nel database Valore Atteso.'+
+      (perimetriMisti()?'<br><b style="color:var(--inter-cyan)">sep.</b> = bilancio separato (la sola società); gli altri club sono sul bilancio consolidato di gruppo. Il perimetro è diverso, quindi i confronti non sono del tutto omogenei. Dove il dato non è disponibile compare <span class="nd">n/d</span> e il club resta in fondo alla classifica.':'')+
+    '</div>';
 }
 /* Icone monocromatiche (Fase 4) al posto delle emoji: aria-hidden, colore del testo. */
 function ico(name){
@@ -705,7 +732,7 @@ function ico(name){
 function insights(){
   return Object.keys(CLUBS).map(function(k){
     var c=CLUBS[k], f=c.fin;
-    if(f.net_debt!=null && f.net_debt<0) return {k:k,ic:ico('cash'),t:c.name+' · unica cassa netta positiva',v:'+€'+num(Math.abs(f.net_debt))+'M'};
+    if(f.net_debt!=null && f.net_debt<0) return {k:k,ic:ico('cash'),t:c.name+' · cassa netta positiva',v:'+€'+num(Math.abs(f.net_debt))+'M'};
     if(f.net_result!=null && f.net_result>0) return {k:k,ic:ico('up'),t:c.name+' · chiude in utile d’esercizio',v:'+€'+num(f.net_result)+'M'};
     if(f.net_result!=null && f.net_result<0) return {k:k,ic:ico('down'),t:c.name+' · perdita, plusvalenze a bilanciare',v:'−€'+num(Math.abs(f.net_result))+'M'};
     return {k:k,ic:ico('ball'),t:c.name+' · ricavi',v:'€'+num(f.revenue_total)+'M'};
@@ -747,7 +774,10 @@ function peerRows(mk){
   var ks = Object.keys(CLUBS).slice();
   ks.sort(function(a,b){
     var va=CLUBS[a].fin[m.key], vb=CLUBS[b].fin[m.key];
-    va=(va==null)?-Infinity:va; vb=(vb==null)?-Infinity:vb;
+    // Dato non disponibile: sempre in fondo, qualunque sia il verso della metrica.
+    if(va==null && vb==null) return 0;
+    if(va==null) return 1;
+    if(vb==null) return -1;
     var sa=(m.better==='high')?va:-va, sb=(m.better==='high')?vb:-vb;
     return sb-sa;
   });
@@ -762,7 +792,7 @@ function peerRows(mk){
     else fill='var(--gold2)';
     return '<button type="button" class="prow'+(i===0?' first':'')+'" data-row="'+k+'" data-club="'+k+'">'+
       '<span class="prank">'+(i+1)+'°</span>'+
-      '<span class="pclub">'+crest(c,28)+'<span>'+c.name+'</span></span>'+
+      '<span class="pclub">'+crest(c,28)+'<span>'+c.name+(perimetriMisti()&&perimetro(c.fin)==='separato'?'<span class="pper" title="Bilancio separato: la sola società, non il gruppo">sep.</span>':'')+'</span></span>'+
       '<span class="ptrack" aria-hidden="true"><span class="pfill" style="width:'+w.toFixed(1)+'%;background:'+fill+'"></span></span>'+
       '<span class="pval">'+dataNumMetric(m,v)+'</span>'+
     '</button>';
@@ -846,6 +876,7 @@ function viewPanoramica(c){
     jump('sostenibilita','Sostenibilità','Wage/revenue, debito ed equity rispetto alle soglie.')+
     jump('deal','Deal & Bond','Bond, sponsor, proprietà: le operazioni dell’esercizio.')+
   '</div>'+
+  perimetroNota(c)+
   srcLine(f);
 }
 
@@ -1002,7 +1033,7 @@ function viewDeal(c){
     terms='<h2 class="sec-label">Struttura finanziaria · '+f.season+'</h2>'+
       '<div class="card"><div class="terms">'+
         cell('Proprietà', c.owner)+ cell('Posizione fin. netta', pfnTxt)+
-        cell('Patrimonio netto', eqTxt)+ cell('Stadio', c.stadium+' · '+intnum(c.capacity))+
+        cell('Patrimonio netto', eqTxt)+ cell('Stadio', c.stadium?c.stadium+' · '+intnum(c.capacity):'<span class="nd">n/d</span>')+
       '</div>'+
       '<div style="margin-top:14px;font-size:11.5px;color:var(--txt2);line-height:1.6">'+nota+'</div>'+
       '</div>';
@@ -1015,9 +1046,9 @@ function viewDeal(c){
 
 /* ── component helpers ── */
 function splitRow(k,v,tot){
-  const w=(v/tot*100); return '<div class="split-row"><div class="k">'+k+'</div>'+
+  const w=(v==null||!tot)?0:Math.max(0,v/tot*100); return '<div class="split-row"><div class="k">'+k+'</div>'+
     '<div class="bar"><div class="fill" style="width:'+w.toFixed(0)+'%"></div></div>'+
-    '<div class="v">€'+num(v)+'M</div></div>';
+    '<div class="v">'+(v==null?'<span class="nd">n/d</span>':'€'+num(v)+'M')+'</div></div>';
 }
 function stat(l,v,d){ return '<div class="stat"><div class="sl">'+l+'</div><div class="sv">'+v+'</div><div class="sd">'+d+'</div></div>'; }
 function jump(v,t,d){ return '<button type="button" class="jump" data-tab="'+v+'"><span class="jt">'+t+'<span class="arr" aria-hidden="true">→</span></span><span class="jd">'+d+'</span></button>'; }
