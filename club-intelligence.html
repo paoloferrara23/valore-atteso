@@ -1184,8 +1184,8 @@ function leaguePick(){
 function seasonPick(){
   if(SEASONS.length<2) return '';
   return '<div class="nav-cap"><label for="season-sel">Stagione</label></div><div style="padding:0 12px 10px">'+
-    '<select id="season-sel" aria-label="Stagione del bilancio" style="width:100%;padding:8px 10px;font:inherit;border-radius:6px;border:1px solid rgba(128,128,128,.4);background:inherit;color:inherit">'+
-    SEASONS.map(function(se){ return '<option value="'+se+'"'+(se===SEASON?' selected':'')+'>'+se+(se===CURRENT_SEASON?' · in corso':'')+'</option>'; }).join('')+
+    '<select id="season-sel" aria-label="Stagione del bilancio" style="width:100%;padding:8px 10px;font:inherit;font-size:15px;font-weight:600;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:#00266E;color:#fff;color-scheme:dark">'+
+    SEASONS.map(function(se){ return '<option value="'+se+'" style="background:#00266E;color:#fff"'+(se===SEASON?' selected':'')+'>'+se+(se===CURRENT_SEASON?' · in corso':'')+'</option>'; }).join('')+
     '</select></div>';
 }
 function applySeason(){
