@@ -235,6 +235,29 @@ function createMcp(opts) {
     },
   );
 
+  // Riclassifica VA: sezioni e ordine delle voci, come nella banca dati.
+  const RICLASSIFICA = [
+    ['Ricavi', ['RIC_TV', 'RIC_COMM', 'RIC_GARE', 'ALTRI_RICAVI', 'RIC_TOT', 'PLUS_CALC', 'RIC_TOT_CON_PLUS']],
+    ['Costi operativi', ['COSTO_PERS', 'COSTI_MATERIE', 'COSTI_SERVIZI', 'COSTI_GODIMENTO_BENI_TERZI', 'ONERI_DIVERSI', 'ACCANTONAMENTI', 'SVALUTAZIONI', 'COSTI_PROD']],
+    ['Ammortamenti', ['AMM_DIR', 'AMM_TOT']],
+    ['Margini e risultato', ['EBITDA', 'EBITDA_VA', 'EBIT', 'PROVENTI_FIN', 'ONERI_FIN', 'RIS_ANTE_IMP', 'IMPOSTE', 'RIS_NETTO']],
+    ['Stato patrimoniale', ['DIR_CALC_NETTI', 'ATT_CORRENTI', 'PASS_CORRENTI', 'TOT_ATTIVO', 'PN']],
+    ['Indebitamento e liquidità', ['DISP_LIQ', 'DEB_FIN_LORDO', 'IND_FIN_NETTO', 'PFN_VA']],
+    ['Flussi di cassa', ['CF_OPER']],
+  ];
+  function riclassifica(items) {
+    const byCode = {}; items.forEach((i) => { (byCode[i.codice_voce] = byCode[i.codice_voce] || []).push(i); });
+    const used = new Set(); const out = [];
+    for (const [nome, codes] of RICLASSIFICA) {
+      const voci = [];
+      codes.forEach((c) => { if (byCode[c]) { voci.push(...byCode[c]); used.add(c); } });
+      if (voci.length) out.push({ sezione: nome, voci });
+    }
+    const resto = items.filter((i) => !used.has(i.codice_voce));
+    if (resto.length) out.push({ sezione: 'Altre voci', voci: resto });
+    return out;
+  }
+
   const IMPL = {
     async list_clubs() {
       const { clubs, fin } = await load();
@@ -290,7 +313,8 @@ function createMcp(opts) {
       return {
         club, stagione: season, disponibile: true,
         perimetri: [...new Set(visibili.map((r) => r.perimetro))],
-        voci: visibili.map(lineItem),
+        sezioni: riclassifica(visibili.map(lineItem)),
+        voci_totali: visibili.length,
         non_disponibili: nonDisp.map((r) => ({ codice_voce: r.codice_voce, voce: r.voce, perimetro: r.perimetro, motivo: r.motivo_non_disponibile || 'Non esposto nel documento' })),
         voci_escluse_perche_non_verificate: omesse,
         avvertenze: ['«calcolato VA» = valore ricostruito da Valore Atteso a partire da voci verificate, con il calcolo indicato nelle note.', NOTE_COMUNI],

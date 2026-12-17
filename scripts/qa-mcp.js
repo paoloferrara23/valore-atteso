@@ -157,11 +157,22 @@ async function sb(p) {
 
   await ok('get_line_items: solo verificato e calcolato VA, con fonte e pagina', async () => {
     const p = (await pcall('get_line_items', { club: 'Lazio', season: '2024-25' }, { paid: true })).result.structuredContent;
-    assert.deepStrictEqual(p.voci.map((v) => v.codice_voce), ['REVENUE']);
-    assert.strictEqual(p.voci[0].fonte.pagina, '10');
+    assert.strictEqual(p.voci_totali, 1);
+    assert.strictEqual(p.sezioni[0].voci[0].codice_voce, 'REVENUE');
+    assert.strictEqual(p.sezioni[0].voci[0].fonte.pagina, '10');
     assert.strictEqual(p.non_disponibili[0].motivo, 'Non esposto');
     assert.deepStrictEqual(p.voci_escluse_perche_non_verificate, { 'da verificare': 1, superato: 1 });
     assert.ok(!JSON.stringify(p).includes('"valore":5,'));
+  });
+
+  await ok('get_line_items: sezioni nell\'ordine della riclassifica', async () => {
+    const saved = VOCI.slice();
+    VOCI.push(V({ id_riga: 'L5', club: 'Lazio', esercizio: '2024/25', voce: 'Risultato netto', codice_voce: 'RIS_NETTO', valore: 1, stato_verifica: 'verificato' }), V({ id_riga: 'L6', club: 'Lazio', esercizio: '2024/25', voce: 'Ricavi TV', codice_voce: 'RIC_TV', valore: 50, stato_verifica: 'verificato' }), V({ id_riga: 'L7', club: 'Lazio', esercizio: '2024/25', voce: 'Strana', codice_voce: 'NUOVA', valore: 2, stato_verifica: 'verificato' }));
+    const p = (await pcall('get_line_items', { club: 'Lazio' }, { paid: true })).result.structuredContent;
+    VOCI.length = 0; VOCI.push(...saved);
+    assert.deepStrictEqual(p.sezioni.map((x) => x.sezione), ['Ricavi', 'Margini e risultato', 'Altre voci']);
+    assert.deepStrictEqual(p.sezioni[0].voci.map((v) => v.codice_voce), ['RIC_TV']);
+    assert.deepStrictEqual(p.sezioni[2].voci.map((v) => v.codice_voce).sort(), ['NUOVA', 'REVENUE']);
   });
 
   await ok('compare_line_items: avvertenze su perimetro, principi e calcolato VA', async () => {
