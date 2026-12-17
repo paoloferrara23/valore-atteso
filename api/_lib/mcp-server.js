@@ -338,9 +338,15 @@ function createMcp(opts) {
       if (!club) throw toolError('Club non trovato: ' + args.club);
       const season = normSeason(args.season);
       const rows = docs.filter((d) => d.club === club && (!season || d.esercizio === season));
+      // Prima i documenti con i dati (ESEF, relazione finanziaria, bilancio), poi revisione e verbali.
+      const prio = (d) => { const t = norm(d.tipo_documento); return /esef|xbrl/.test(t) ? 0 : /relazione finanziaria|rfa|bilancio/.test(t) ? 1 : /revisione/.test(t) ? 2 : 3; };
+      const sorted = rows.slice().sort((a, b) => prio(a) - prio(b) || String(b.esercizio).localeCompare(String(a.esercizio)));
       return {
-        club, stagione: season || 'tutte',
-        documenti: rows.map((d) => ({ id_documento: d.id_documento, stagione: d.esercizio, data_chiusura: d.data_chiusura, tipo: d.tipo_documento, perimetro: d.perimetro, principi_contabili: d.principi_contabili, emittente: d.societa_emittente, fonte: d.fonte, url: d.url, stato: d.stato_approvazione, note: d.note })),
+        club, stagione: season || 'tutte', documenti_totali: sorted.length,
+        documenti: sorted.map((d) => {
+          return { id_documento: d.id_documento, stagione: d.esercizio, data_chiusura: d.data_chiusura, tipo: d.tipo_documento, perimetro: d.perimetro, principi_contabili: d.principi_contabili, emittente: d.societa_emittente, fonte: d.fonte, url: d.url, stato: d.stato_approvazione, contiene_dati_di_bilancio: prio(d) <= 1, note: d.note };
+        }),
+        suggerimento: 'Per i valori usa get_line_items (voce, pagina e doppia lettura già inclusi) o compare_line_items; i documenti servono per verificare la fonte.',
       };
     },
 
