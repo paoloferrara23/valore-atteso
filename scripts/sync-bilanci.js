@@ -24,7 +24,9 @@ const HEADERS_FONTI = ['id_documento', 'club', 'esercizio', 'tipo_documento', 'p
 
 // ── Funzioni pure (testate in scripts/qa-sync-bilanci.js) ────────────────────
 
-function rowsToObjects(values, requiredHeaders, tab) {
+// stopAtBlank: la scheda Fonti ha sotto il catalogo dei documenti altri blocchi (per esempio «DEFINIZIONI DELLE VOCI»):
+// il catalogo finisce alla prima riga completamente vuota, il resto non è un elenco di documenti.
+function rowsToObjects(values, requiredHeaders, tab, stopAtBlank) {
   if (!Array.isArray(values) || values.length < 2) throw new Error('Scheda ' + tab + ': vuota o senza righe di dati');
   const headers = values[0].map((h) => String(h || '').trim());
   const missing = requiredHeaders.filter((h) => !headers.includes(h));
@@ -32,7 +34,7 @@ function rowsToObjects(values, requiredHeaders, tab) {
   const out = [];
   for (let i = 1; i < values.length; i++) {
     const r = values[i] || [];
-    if (!r.some((c) => c !== '' && c != null)) continue; // riga vuota
+    if (!r.some((c) => c !== '' && c != null)) { if (stopAtBlank) break; continue; } // riga vuota
     const o = { _riga: i + 1 };
     headers.forEach((h, j) => { if (h) o[h] = r[j] === undefined ? '' : r[j]; });
     out.push(o);
@@ -121,7 +123,7 @@ function buildPlan(valuesDati, valuesFonti) {
   const errors = [];
   const warnings = [];
   const dati = rowsToObjects(valuesDati, HEADERS_DATI, 'Dati');
-  const fonti = rowsToObjects(valuesFonti, HEADERS_FONTI, 'Fonti');
+  const fonti = rowsToObjects(valuesFonti, HEADERS_FONTI, 'Fonti', true);
   const voci = dati.map((o) => mapVoce(o, errors, warnings)).filter(Boolean);
   const documenti = fonti.map((o) => mapDocumento(o, errors)).filter(Boolean);
   const dupVoci = duplicates(voci.map((r) => r.id_riga));

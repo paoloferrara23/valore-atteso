@@ -75,6 +75,13 @@ ok('decimali con virgola come nel foglio', () => {
   assert.strictEqual(p.voci[1].valore, -34252);
 });
 
+ok('Fonti: il catalogo finisce alla prima riga vuota, i blocchi sotto sono ignorati', () => {
+  const extra = [[], ['DEFINIZIONI DELLE VOCI (dalla scheda «Voci e definizioni»)'], ['codice_voce', 'voce', 'definizione_va'], ['RIC_TOT', 'Ricavi totali', 'Totale A)']];
+  const p = s.buildPlan([HD, riga()], FONTI.concat(extra));
+  assert.deepStrictEqual(p.errors, []);
+  assert.strictEqual(p.documenti.length, 1);
+});
+
 ok('righe vuote ignorate', () => {
   const p = s.buildPlan([HD, riga(), HD.map(() => '')], FONTI);
   assert.strictEqual(p.voci.length, 1);
