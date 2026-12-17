@@ -39,6 +39,9 @@ const NOTE_COMUNI =
   'Esercizio: i club con esercizio solare (per esempio Parma, Sassuolo, Torino) sono riportati come stagione 2024-25 con bilancio al 31/12/2025. ' +
   'Elaborazione di Valore Atteso da documenti pubblici: non sostituisce il documento ufficiale, è fornita senza garanzie e non è consulenza finanziaria. Condizioni: valoreatteso.com/mcp.';
 
+// Gli strumenti riservati danno valori in euro (valore_euro), non in milioni.
+const NOTE_RISERVATI = NOTE_COMUNI.replace('Unità: milioni di euro.', 'Unità: euro nel campo valore_euro; il campo valore è nell\'unità del documento indicata in unita.');
+
 function norm(s) {
   return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 }
@@ -327,7 +330,7 @@ function createMcp(opts) {
         voci_totali: visibili.length,
         non_disponibili: nonDisp.map((r) => ({ codice_voce: r.codice_voce, voce: r.voce, perimetro: r.perimetro, motivo: r.motivo_non_disponibile || 'Non esposto nel documento' })),
         voci_escluse_perche_non_verificate: omesse,
-        avvertenze: ['«calcolato VA» = valore ricostruito da Valore Atteso a partire da voci verificate, con il calcolo indicato nelle note.', NOTE_COMUNI],
+        avvertenze: ['«calcolato VA» = valore ricostruito da Valore Atteso a partire da voci verificate, con il calcolo indicato nelle note.', NOTE_RISERVATI],
       };
     },
 
@@ -362,7 +365,7 @@ function createMcp(opts) {
       const nd = righe.filter((x) => x.valore === null || x.valore === undefined).map((x) => x.club);
       if (nd.length) avvertenze.push('Valore non disponibile o non verificato per: ' + nd.join(', ') + '.');
       if (missing.length) avvertenze.push('Club non riconosciuti: ' + missing.join(', ') + '.');
-      avvertenze.push(NOTE_COMUNI);
+      avvertenze.push(NOTE_RISERVATI);
       return { codice_voce: codice, stagione: season || null, classifica: righe, avvertenze };
     },
 
