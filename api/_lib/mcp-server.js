@@ -6,7 +6,7 @@
 'use strict';
 
 const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
-const SERVER_INFO = { name: 'valore-atteso', title: 'Valore Atteso: bilanci dei club italiani', version: '0.1.0' };
+const SERVER_INFO = { name: 'valore-atteso', title: 'Valore Atteso', version: '0.1.0' };
 const INSTRUCTIONS =
   'Bilanci ufficiali dei club di calcio italiani, in milioni di euro, letti dai documenti dei club. ' +
   'Ogni risposta riporta stagione, perimetro (consolidato o separato), fonte e data. ' +
