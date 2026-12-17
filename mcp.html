@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<link rel="preload" href="/fonts/playfair-display-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dati di bilancio dei club italiani per agenti AI (MCP) | Valore Atteso</title>
+<meta name="description" content="Server MCP di Valore Atteso: bilanci ufficiali dei club di calcio italiani, con documento e pagina di ogni voce, leggibili da Claude e da altri agenti AI.">
+<link rel="canonical" href="https://www.valoreatteso.com/mcp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Valore Atteso">
+<meta property="og:title" content="Dati di bilancio dei club italiani per agenti AI (MCP) | Valore Atteso">
+<meta property="og:description" content="Server MCP di Valore Atteso: bilanci ufficiali dei club di calcio italiani, con documento e pagina di ogni voce, leggibili da Claude e da altri agenti AI.">
+<meta property="og:url" content="https://www.valoreatteso.com/mcp">
+<meta property="og:image" content="https://www.valoreatteso.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Valore Atteso. Il calcio dei numeri, non dei goal.">
+<meta property="og:locale" content="it_IT">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png">
+<link rel="stylesheet" href="/va.css">
+<style>
+/* Come lavoriamo (fase 3): colonna 760 su crema, H1 50/32, sezioni con tag (pallino ink + etichetta). */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--hdr-h:60px;--pad:20px}
+@media(min-width:640px){:root{--hdr-h:64px;--pad:24px}}
+@media(min-width:1280px){:root{--hdr-h:72px}}
+body{background:var(--va-cream);color:var(--va-ink);font-family:var(--va-font-text);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.va-hdr .nav{height:var(--hdr-h);max-width:1200px;padding:0 var(--pad);gap:16px}
+.va-menu.mobile-menu{top:var(--hdr-h)}
+.va-hdr .va-logo img{height:28px}
+.va-hdr .nav-links{display:flex;gap:24px}
+.va-hdr .nav-links>:not(.nav-cta){display:none}
+.va-hdr .nav-cta{font-size:11px;padding:0 16px}
+.va-hdr .ham{display:flex;flex:none}
+@media(max-width:359px){.va-hdr .nav{gap:10px}.va-hdr .nav-cta{padding:0 12px;letter-spacing:.06em}}
+@media(min-width:640px){.va-hdr .nav-cta{font-size:12px;padding:0 18px}}
+@media(min-width:1280px){.va-hdr .va-logo img{height:34px}.va-hdr .nav-links{gap:28px}.va-hdr .nav-links>.nav-link,.va-hdr .nav-links>.nav-tool{display:inline-flex}.va-hdr .ham{display:none}}
+.wrap{max-width:760px;margin:0 auto;padding:48px var(--pad) 64px}
+.kicker{font-family:var(--va-font-mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--va-gold-text-light);margin-bottom:16px}
+h1{font-family:var(--va-font-display);font-weight:800;font-size:clamp(32px,calc(2vw + 24.5px),50px);line-height:1.06;letter-spacing:-.01em;margin-bottom:20px}
+.lead{font-size:clamp(17px,calc(.3vw + 16px),19px);line-height:1.55;color:var(--va-text);padding-bottom:28px;border-bottom:1px solid var(--va-line)}
+.sec{margin-top:40px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sec-head::after{content:'';flex:1;height:1px;background:var(--va-line)}
+.sec-num{width:30px;height:30px;border-radius:50%;background:var(--va-ink);color:var(--va-cream);display:flex;align-items:center;justify-content:center;font-family:var(--va-font-mono);font-size:13px;font-weight:600;flex-shrink:0}
+.sec-tag{font-family:var(--va-font-mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--va-gold-text-light)}
+h2{font-family:var(--va-font-display);font-weight:800;font-size:clamp(25px,calc(.8vw + 22px),32px);line-height:1.15;margin-bottom:12px}
+.sec p{font-size:17px;line-height:1.6;color:var(--va-text);margin-bottom:12px;max-width:70ch}
+@media(max-width:639px){.sec p{font-size:16px}}
+.sec a{color:var(--va-blue);text-underline-offset:3px}
+</style>
+</head>
+<body>
+<a class="va-skip" href="#contenuto">Vai al contenuto</a>
+<div class="nav-wrap va-hdr"><nav class="nav"><a class="logo va-logo" href="/"><img src="/brand/svg/orizzontale-ink.svg" alt="Valore Atteso" width="96" height="32"></a><div class="nav-links"><a class="nav-link" href="/#newsletter">Newsletter</a><a class="nav-link" href="/archivio">Archivio</a><a class="nav-tool" href="/club-intelligence" title="Strumento interattivo · i bilanci dei club, leggibili"><span class="tdot"></span>Club Intelligence</a><a class="nav-link" href="/glossario">Glossario</a><a class="nav-link" href="/#about">About</a><a class="nav-link" href="/sponsor">Sponsorizza</a><a class="nav-cta va-btn-primary" href="/#signup-top">Iscriviti gratis</a></div><button class="ham" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button></nav></div>
+<div class="mobile-menu va-menu" id="mobile-menu"><a href="/" onclick="closeMenu()">Home</a><a href="/#newsletter" onclick="closeMenu()">Newsletter</a><a href="/archivio" onclick="closeMenu()">Archivio</a><a class="mob-tool" href="/club-intelligence" onclick="closeMenu()"><span class="tdot"></span>Club Intelligence</a><a href="/glossario" onclick="closeMenu()">Glossario</a><a href="/sponsor" onclick="closeMenu()">Sponsorizza</a><a class="mob-cta va-btn-primary" href="/#signup-top" onclick="closeMenu()">Iscriviti gratis</a></div>
+
+<main id="contenuto">
+<div class="wrap">
+<div class="kicker">Valore Atteso · Per agenti AI</div>
+<h1>I bilanci dei club italiani, leggibili dalle AI</h1>
+<p class="lead">Valore Atteso mette a disposizione di Claude e di altri agenti AI i bilanci ufficiali dei club di calcio italiani, con il documento e la pagina da cui viene ogni numero. Un valore che non è stato verificato non viene mostrato, e un dato che manca non viene mai stimato.</p>
+
+<section class="sec" aria-labelledby="connetti">
+<div class="sec-head"><span class="sec-num">1</span><span class="sec-tag">Come collegarlo</span></div>
+<h2 id="connetti">Un indirizzo, nessuna installazione</h2>
+<p>Il servizio è un server MCP (Model Context Protocol). Indirizzo: <strong>https://www.valoreatteso.com/api/mcp</strong></p>
+<p>In Claude: Impostazioni, Connettori, Aggiungi connettore personalizzato, incolla l'indirizzo. Per gli strumenti gratuiti scegli «Nessun accesso». Per gli strumenti riservati scegli «Chiave API» e inserisci la tua chiave.</p>
+<p>Esempio di domanda: «Con i dati di Valore Atteso, confronta i ricavi di Lazio e Fiorentina nel 2024/25».</p>
+</section>
+
+<section class="sec" aria-labelledby="gratis">
+<div class="sec-head"><span class="sec-num">2</span><span class="sec-tag">Strumenti gratuiti</span></div>
+<h2 id="gratis">Quattro strumenti, senza chiave</h2>
+<p><strong>list_clubs</strong>: i club coperti e le stagioni con un bilancio verificato. <strong>explain_metric</strong>: cosa misura una voce come EBITDA o debito netto. <strong>get_financials</strong>: le voci principali di un club in una stagione. <strong>compare</strong>: classifica di più club su una voce, con avvisi quando consolidato e separato non sono confrontabili.</p>
+</section>
+
+<section class="sec" aria-labelledby="riservati">
+<div class="sec-head"><span class="sec-num">3</span><span class="sec-tag">Strumenti riservati</span></div>
+<h2 id="riservati">Il dettaglio con la prova</h2>
+<p><strong>get_line_items</strong>: tutte le voci di un club per stagione, raggruppate come nella nostra riclassifica (ricavi, costi operativi, ammortamenti, margini e risultato, stato patrimoniale, indebitamento e liquidità, flussi di cassa), ciascuna con documento, pagina, principi contabili e doppia lettura. <strong>compare_line_items</strong>: una voce confrontata tra club, con la fonte di ogni valore. <strong>get_sources</strong>: i documenti ufficiali da cui sono lette le voci, con i link.</p>
+<p>Questi strumenti richiedono una chiave. Per ottenerla, o per una prova, scrivi a <a href="mailto:info@valoreatteso.com">info@valoreatteso.com</a>.</p>
+</section>
+
+<section class="sec" aria-labelledby="regole">
+<div class="sec-head"><span class="sec-num">4</span><span class="sec-tag">Regole sui dati</span></div>
+<h2 id="regole">Cosa puoi aspettarti da ogni risposta</h2>
+<p>Ogni valore indica stagione, perimetro (consolidato o separato), unità e fonte. Escono solo valori verificati o ricostruiti da noi da voci verificate, e questi ultimi sono segnalati come «calcolato VA». Un valore assente significa dato non disponibile nel documento. Non confrontare consolidato e separato senza tenerne conto: gli strumenti lo segnalano.</p>
+<p>I dati hanno finalità informative e non costituiscono consulenza finanziaria, legale, fiscale o di investimento. Vedi il <a href="/disclaimer">disclaimer</a> e <a href="/come-lavoriamo">come lavoriamo</a>. Se trovi un errore, scrivici a <a href="mailto:info@valoreatteso.com">info@valoreatteso.com</a>.</p>
+</section>
+</div>
+</main>
+
+<footer class="va-ftr"><div class="footer"><a class="footer-logo va-mono" href="/"><img src="/brand/svg/monogramma-ink.svg" alt="Valore Atteso" width="64" height="44" loading="lazy"></a><div class="footer-links"><a href="/archivio">Archivio</a><a href="/club-intelligence">Club Intelligence</a><a href="/glossario">Glossario</a><a href="/about">Chi siamo</a><a href="/come-lavoriamo">Come lavoriamo</a><a href="mailto:info@valoreatteso.com">Contatti</a><a href="/privacy">Privacy</a><a href="/cookie-policy">Cookie</a><a href="#" onclick="openCookieSettings()">Gestisci cookie</a><a href="/disclaimer">Disclaimer</a></div></div><div class="legal-note">Valore Atteso è una newsletter editoriale indipendente dedicata al business del calcio e dello sport. Le informazioni pubblicate hanno finalità esclusivamente informative e divulgative e non costituiscono consulenza finanziaria, legale, fiscale o di investimento. Le analisi sono elaborate a partire da fonti pubbliche ritenute affidabili, senza garanzia di completezza o accuratezza. Marchi, denominazioni e stemmi dei club e delle leghe appartengono ai rispettivi titolari, citati a soli fini identificativi ed editoriali; gli stemmi nello strumento Club Intelligence sono rielaborazioni originali stilizzate. Valore Atteso non è affiliata, sponsorizzata né approvata da alcun club o lega. Vedi il <a href="/disclaimer" style="color:inherit;text-decoration:underline">disclaimer completo</a>.</div></footer>
+
+<script src="/va.js"></script>
+</body>
+</html>
