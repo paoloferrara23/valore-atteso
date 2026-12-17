@@ -165,6 +165,20 @@ async function sb(p) {
     assert.ok(!JSON.stringify(p).includes('"valore":5,'));
   });
 
+  await ok('get_line_items: un calcolato VA su voci non verificate non si mostra', async () => {
+    const saved = VOCI.slice();
+    VOCI.push(V({ id_riga: 'L8', club: 'Lazio', esercizio: '2024/25', voce: 'Altri ricavi', codice_voce: 'ALTRI_RICAVI', valore: 3, stato_verifica: 'calcolato VA', note: 'Formula: x. ATTENZIONE: input non tutti verificati (RIC_TOT).' }));
+    const p = (await pcall('get_line_items', { club: 'Lazio' }, { paid: true })).result.structuredContent;
+    VOCI.length = 0; VOCI.push(...saved);
+    assert.ok(!JSON.stringify(p.sezioni).includes('ALTRI_RICAVI'));
+    assert.strictEqual(p.voci_escluse_perche_non_verificate['calcolato VA su voci non verificate'], 1);
+  });
+
+  await ok('get_sources: nessuna nota interna, formato indicato', async () => {
+    const p = (await pcall('get_sources', { club: 'Lazio' }, { paid: true })).result.structuredContent;
+    assert.ok(p.documenti.every((d) => !('note' in d) && d.formato));
+  });
+
   await ok('get_line_items: sezioni nell\'ordine della riclassifica', async () => {
     const saved = VOCI.slice();
     VOCI.push(V({ id_riga: 'L5', club: 'Lazio', esercizio: '2024/25', voce: 'Risultato netto', codice_voce: 'RIS_NETTO', valore: 1, stato_verifica: 'verificato' }), V({ id_riga: 'L6', club: 'Lazio', esercizio: '2024/25', voce: 'Ricavi TV', codice_voce: 'RIC_TV', valore: 50, stato_verifica: 'verificato' }), V({ id_riga: 'L7', club: 'Lazio', esercizio: '2024/25', voce: 'Strana', codice_voce: 'NUOVA', valore: 2, stato_verifica: 'verificato' }));

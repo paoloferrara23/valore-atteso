@@ -114,6 +114,10 @@ function createMcp(opts) {
   // «2024-25» e «2024/25» sono la stessa stagione.
   const normSeason = (x) => (x ? String(x).trim().replace('-', '/') : null);
   const VISIBILI = ['verificato', 'calcolato VA'];
+  // Un valore «calcolato VA» che parte da voci non ancora verificate non si mostra:
+  // sarebbe un numero senza garanzia presentato come controllato.
+  const mostrabile = (r) => VISIBILI.includes(r.stato_verifica)
+    && !(r.stato_verifica === 'calcolato VA' && /input non tutti verificati/i.test(r.note || ''));
   function findPrivateClub(rows, q) {
     const n = norm(q);
     if (!n) return null;
@@ -307,10 +311,10 @@ function createMcp(opts) {
       if (args.perimetro) rows = rows.filter((r) => norm(r.perimetro).startsWith(norm(args.perimetro)));
       if (Array.isArray(args.codici) && args.codici.length) { const set = new Set(args.codici.map((c) => String(c).toUpperCase())); rows = rows.filter((r) => set.has(String(r.codice_voce).toUpperCase())); }
       if (!rows.length) return { club, stagione: season, disponibile: false, stagioni_presenti: seasons, motivo: 'Nessuna voce per questa combinazione.' };
-      const visibili = rows.filter((r) => VISIBILI.includes(r.stato_verifica));
+      const visibili = rows.filter(mostrabile);
       const nonDisp = rows.filter((r) => r.stato_verifica === 'non disponibile');
       const omesse = {};
-      rows.filter((r) => !VISIBILI.includes(r.stato_verifica) && r.stato_verifica !== 'non disponibile').forEach((r) => { omesse[r.stato_verifica] = (omesse[r.stato_verifica] || 0) + 1; });
+      rows.filter((r) => !mostrabile(r) && r.stato_verifica !== 'non disponibile').forEach((r) => { const k = r.stato_verifica === 'calcolato VA' ? 'calcolato VA su voci non verificate' : r.stato_verifica; omesse[k] = (omesse[k] || 0) + 1; });
       return {
         club, stagione: season, disponibile: true,
         perimetri: [...new Set(visibili.map((r) => r.perimetro))],
@@ -335,7 +339,7 @@ function createMcp(opts) {
       const righe = found.map((c) => {
         let rows = voci.filter((r) => r.club === c && r.esercizio === season && String(r.codice_voce).toUpperCase() === codice);
         if (args.perimetro) rows = rows.filter((r) => norm(r.perimetro).startsWith(norm(args.perimetro)));
-        const r = rows.find((x) => VISIBILI.includes(x.stato_verifica));
+        const r = rows.find(mostrabile);
         if (!r) {
           const nd = rows.find((x) => x.stato_verifica === 'non disponibile');
           return { club: c, valore: null, motivo: nd ? (nd.motivo_non_disponibile || 'Non esposto nel documento') : 'Nessun valore verificato' };
@@ -369,7 +373,7 @@ function createMcp(opts) {
       return {
         club, stagione: season || 'tutte', documenti_totali: sorted.length,
         documenti: sorted.map((d) => {
-          return { id_documento: d.id_documento, stagione: d.esercizio, data_chiusura: d.data_chiusura, tipo: d.tipo_documento, perimetro: d.perimetro, principi_contabili: d.principi_contabili, emittente: d.societa_emittente, fonte: d.fonte, url: d.url, stato: d.stato_approvazione, contiene_dati_di_bilancio: prio(d) <= 1, note: d.note };
+          return { id_documento: d.id_documento, stagione: d.esercizio, data_chiusura: d.data_chiusura, tipo: d.tipo_documento, perimetro: d.perimetro, principi_contabili: d.principi_contabili, emittente: d.societa_emittente, fonte: d.fonte, url: d.url, stato: d.stato_approvazione, formato: /scansion|solo immagine|immagine/i.test(d.note || '') ? 'scansione (testo estratto con OCR e riletto)' : 'testuale', contiene_dati_di_bilancio: prio(d) <= 1 };
         }),
         suggerimento: 'Per i valori usa get_line_items (voce, pagina e doppia lettura già inclusi) o compare_line_items; i documenti servono per verificare la fonte.',
       };
