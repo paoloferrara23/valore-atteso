@@ -62,6 +62,8 @@ function values(row) {
 function createMcp(opts) {
   const o = opts || {};
   const ttlMs = o.ttlMs === undefined ? 60000 : o.ttlMs;
+  // Pagamento a chiamata (x402, solo rete di prova): spento se mancano le variabili X402_*.
+  const x402 = o.x402 || require('./x402').createX402();
   let cache = null;
 
   // sb(path) -> array di righe, come la chiave pubblica del sito. Sostituibile nei test.
@@ -424,6 +426,7 @@ function createMcp(opts) {
   function rpcError(code, message) { const e = new Error(message); e.rpcCode = code; return e; }
   function toolError(message) { const e = new Error(message); e.toolError = true; return e; }
 
+  function paymentError(id, pr) { return reply(id, { content: [{ type: 'text', text: JSON.stringify(pr) }], structuredContent: pr, isError: true }); }
   function reply(id, result) { return { jsonrpc: '2.0', id, result }; }
   function fail(id, code, message) { return { jsonrpc: '2.0', id: id === undefined ? null : id, error: { code, message } }; }
 
@@ -447,12 +450,26 @@ function createMcp(opts) {
           const p = msg.params || {};
           const impl = IMPL[p.name];
           if (!impl) return fail(msg.id, -32602, 'Strumento sconosciuto: ' + p.name);
-          if (PAID.has(p.name) && !(ctx && ctx.paid)) {
+          let pay = null; // pagamento a chiamata (x402), solo se non c'è una chiave API
+          if (PAID.has(p.name) && !(ctx && ctx.paid) && x402 && x402.enabled) {
+            const payload = p._meta && p._meta['x402/payment'];
+            if (!payload) return paymentError(msg.id, x402.paymentRequired(p.name));
+            const v = await x402.verify(payload, p.name);
+            if (!v.ok) return paymentError(msg.id, x402.paymentRequired(p.name, v.reason));
+            pay = payload;
+          } else if (PAID.has(p.name) && !(ctx && ctx.paid)) {
             return reply(msg.id, { content: [{ type: 'text', text: 'Strumento riservato ai clienti con chiave API. Per ottenere una chiave scrivi a info@valoreatteso.com. Gli strumenti list_clubs, explain_metric, get_financials e compare sono liberi.' }], isError: true });
           }
           try {
             const out = await impl(p.arguments || {});
-            return reply(msg.id, { content: [{ type: 'text', text: JSON.stringify(out, null, 2) }], structuredContent: out, isError: false });
+            const res = { content: [{ type: 'text', text: JSON.stringify(out, null, 2) }], structuredContent: out, isError: false };
+            if (pay) {
+              // si incassa solo dopo che lo strumento ha risposto; se l'incasso fallisce non si consegna il dato
+              const st = await x402.settle(pay);
+              if (!st.ok) return paymentError(msg.id, x402.paymentRequired(p.name, st.reason));
+              res._meta = { 'x402/payment-response': st.response };
+            }
+            return reply(msg.id, res);
           } catch (e) {
             if (e && e.rpcCode) return fail(msg.id, e.rpcCode, e.message);
             const text = e && e.toolError ? e.message : 'Errore interno: dati temporaneamente non disponibili.';
