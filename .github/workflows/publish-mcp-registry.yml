@@ -1,0 +1,23 @@
+name: Pubblica sul registro MCP
+
+# Si avvia a mano da Actions. Usa l'identita GitHub del repository (OIDC): nessun segreto da configurare.
+# Il nome del server nel registro deve iniziare con io.github.paoloferrara23/ (vedi mcp-registry/server.json).
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - name: Installa mcp-publisher
+        run: |
+          curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
+      - name: Accedi al registro
+        run: ./mcp-publisher login github-oidc
+      - name: Pubblica
+        working-directory: mcp-registry
+        run: ../mcp-publisher publish

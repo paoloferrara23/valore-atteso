@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.paoloferrara23/valore-atteso",
+  "title": "Valore Atteso",
+  "description": "Bilanci ufficiali dei club di calcio italiani, riclassificati, con documento e pagina di ogni voce.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.valoreatteso.com/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.valoreatteso.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Facoltativo: Bearer seguito dalla chiave API, per gli strumenti riservati. Senza chiave funzionano i 4 strumenti gratuiti.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
