@@ -358,6 +358,7 @@
    Ogni numero ha fonte tracciabile nel campo `source`.
    ════════════════════════════════════════════════════════════ */
 let LIVE = false;
+let SEASON = '2024/25', SEASONS = [], RAW = null;
 let CLUBS = {
   inter: {
     slug:'inter', name:'Inter', full:'F.C. Internazionale Milano', short:'IM',
@@ -575,14 +576,14 @@ function render(){
     '<button type="button" class="nav-item vs'+(mode==='home'?' active':'')+'" data-go="home"'+(mode==='home'?' aria-current="true"':'')+'>'+
       '<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="20" x2="4" y2="11"/><line x1="10" y1="20" x2="10" y2="4"/><line x1="16" y1="20" x2="16" y2="8"/><line x1="20" y1="20" x2="20" y2="14"/></svg>'+
       'Classifica</button>'+
-    '<div class="nav-cap">Club · bilanci 2024/25</div>'+
+    seasonPick()+'<div class="nav-cap">Club · bilanci '+SEASON+'</div>'+
     ks.map(function(k){ const cl=CLUBS[k];
       var on=(mode==='club'&&k===cur);
       return '<button type="button" class="nav-item'+(on?' active':'')+'" data-club="'+k+'"'+(on?' aria-current="true"':'')+'>'+crest(cl,22)+'<span>'+cl.name+'</span></button>';
     }).join('');
 
-  el('foot').innerHTML='<div class="foot-line"><span class="live-dot"></span>'+(LIVE?'Dati verificati · bilanci 2024/25':'SNAPSHOT VERIFICATO')+'</div>'+
-    '<div class="foot-sub">'+ks.length+' club · Serie A 2026/27 · bilanci 2024/25</div>';
+  el('foot').innerHTML='<div class="foot-line"><span class="live-dot"></span>'+(LIVE?'Dati verificati · bilanci '+SEASON:'SNAPSHOT VERIFICATO')+'</div>'+
+    '<div class="foot-sub">'+ks.length+' club · Serie A 2026/27 · bilanci '+SEASON+'</div>';
 
   if(mode==='home'){
     setTheme();
@@ -625,6 +626,7 @@ function bind(){
     };
   });
   document.querySelectorAll('[data-metric]').forEach(function(x){ x.onclick=function(){ metric=x.dataset.metric; paintPeers(true); }; });
+  document.querySelectorAll('[data-season]').forEach(function(b){ b.onclick=function(){ SEASON=b.dataset.season; applySeason(); render(); }; });
   document.querySelectorAll('[data-scroll]').forEach(function(x){ x.onclick=function(){ var t=el(x.dataset.scroll); if(t) t.scrollIntoView({behavior:prefersReduced?'auto':'smooth',block:'start'}); }; });
 }
 function scrollTop(){ window.scrollTo({top:0,behavior:prefersReduced?'auto':'smooth'}); }
@@ -633,7 +635,7 @@ function refocus(sel){ var t=document.querySelector(sel); if(t) t.focus({prevent
 /* ── header bars ── */
 function termHead(){
   return '<div class="thead"><div class="thead-l"><span class="live-dot"></span> Valore Atteso · Club Intelligence</div>'+
-    '<div class="thead-c">Classifica · Serie A 2026/27 · bilanci 2024/25</div>'+
+    '<div class="thead-c">Classifica · Serie A 2026/27 · bilanci '+SEASON+'</div>'+
     '<div class="thead-r">● Verificato</div></div>';
 }
 function clubHead(c){
@@ -690,7 +692,7 @@ function heroHTML(ks){
     '<div class="hero-trust">'+
       '<span class="trust">'+ico('doc')+'<span><b>Bilanci ufficiali</b> depositati</span></span>'+
       '<span class="trust">'+ico('search')+'<span>Ogni numero <b>tracciabile</b></span></span>'+
-      '<span class="trust">'+ico('scale')+'<span><b>'+ks.length+' club</b> · Serie A 2026/27, bilanci 2024/25</span></span>'+
+      '<span class="trust">'+ico('scale')+'<span><b>'+ks.length+' club</b> · Serie A 2026/27, bilanci '+SEASON+'</span></span>'+
     '</div>'+
     '<div class="hero-cta">'+
       '<button class="btn-primary" data-scroll="peersAnchor">Esplora la classifica ↓</button>'+
@@ -1157,6 +1159,31 @@ function buildClub(cl, fin, deals){
     })
   };
 }
+function normSeason(x){ return String(x||'').replace('-','/'); }
+function seasonPick(){
+  if(SEASONS.length<2) return '';
+  return '<div class="nav-cap">Stagione</div><div role="group" aria-label="Stagione del bilancio" style="display:flex;gap:6px;padding:0 12px 10px;flex-wrap:wrap">'+
+    SEASONS.map(function(se){ var on=(se===SEASON);
+      return '<button type="button" class="nav-item season-btn'+(on?' active':'')+'" data-season="'+se+'" aria-pressed="'+on+'" style="width:auto;padding:6px 10px"><span>'+se+'</span></button>';
+    }).join('')+'</div>';
+}
+function applySeason(){
+  if(!RAW) return;
+  const out = {};
+  RAW.clubs.forEach(function(cl){
+    const rows = (RAW.fins||[]).filter(function(x){ return x.club_id===cl.id; });
+    const dl  = (RAW.deals||[]).filter(function(x){ return x.club_id===cl.id; });
+    const fin = rows.find(function(x){ return x.verified===true && normSeason(x.season)===SEASON; });
+    if(fin){ out[cl.slug] = buildClub(cl, fin, dl); return; }
+    // Nessun bilancio verificato per questa stagione: il club compare con n/d, mai con numeri di un'altra stagione.
+    const nd = rows.find(function(x){ return normSeason(x.season)===SEASON; }) || {};
+    const c = buildClub(cl, {season:SEASON, source:nd.source||'', notes:nd.notes||('Bilancio '+SEASON+' non ancora in banca dati')}, dl);
+    c.nodata = true;
+    out[cl.slug] = c;
+  });
+  CLUBS = out;
+  if(!CLUBS[cur]) cur = Object.keys(CLUBS)[0];
+}
 async function loadLive(){
   try{
     const [clubs, fins, deals] = await Promise.all([
@@ -1165,22 +1192,15 @@ async function loadLive(){
       sb('club_deals?select=*&order=sort_order.asc')
     ]);
     if(!Array.isArray(clubs) || !clubs.length) return;
-    const out = {};
-    clubs.forEach(function(cl){
-      const rows = (fins||[]).filter(function(x){ return x.club_id===cl.id; });
-      const fin = rows.find(function(x){ return x.verified===true; });
-      const dl  = (deals||[]).filter(function(x){ return x.club_id===cl.id; });
-      if(fin){ out[cl.slug] = buildClub(cl, fin, dl); return; }
-      // Nessun bilancio verificato: il club compare comunque, con n/d. Da una riga non verificata si legge SOLO la nota, mai i numeri.
-      const nd = rows[0] || {};
-      const c = buildClub(cl, {season:nd.season||'2024-25', source:nd.source||'', notes:nd.notes||'Bilancio non ancora in banca dati'}, dl);
-      c.nodata = true;
-      out[cl.slug] = c;
-    });
-    if(!Object.keys(out).length) return;
-    CLUBS = out;
+    RAW = {clubs:clubs, fins:fins||[], deals:deals||[]};
+    // Stagioni con almeno un bilancio verificato; di default quella con più club coperti (a parità, la più recente).
+    const cnt = {};
+    RAW.fins.forEach(function(x){ if(x.verified===true){ var k=normSeason(x.season); cnt[k]=(cnt[k]||0)+1; } });
+    SEASONS = Object.keys(cnt).sort().reverse();
+    if(!SEASONS.length) return;
+    SEASON = SEASONS.slice().sort(function(a,b){ return (cnt[b]-cnt[a]) || (a<b?1:-1); })[0];
+    applySeason();
     LIVE = true;
-    if(!CLUBS[cur]) cur = Object.keys(CLUBS)[0];
     render();
   }catch(e){
     console.warn('Club Intelligence: fetch live non riuscito, uso snapshot verificato.', e);
