@@ -140,7 +140,7 @@ async function sb(p) {
     V({ id_riga: 'L4', club: 'Lazio', esercizio: '2024/25', voce: 'Altro', codice_voce: 'OTHER', valore: 9, stato_verifica: 'superato' }),
     V({ id_riga: 'F1', club: 'Fiorentina', esercizio: '2024/25', voce: 'Ricavi', codice_voce: 'REVENUE', valore: 90, valore_euro: 90000, stato_verifica: 'calcolato VA' }),
   ];
-  const DOCS = [{ id_documento: 'D1', club: 'Lazio', esercizio: '2024/25', data_chiusura: '2025-06-30', tipo_documento: 'Bilancio', perimetro: 'consolidato', principi_contabili: 'IFRS', societa_emittente: 'S.S. Lazio', fonte: 'Sito club', url: 'https://x.it/b.pdf', stato_approvazione: 'approvato', note: null }];
+  const DOCS = [{ id_documento: 'D0', club: 'Lazio', esercizio: '2024/25', data_chiusura: '2025-06-30', tipo_documento: 'Verbale assemblea', perimetro: 'consolidato', principi_contabili: 'IFRS', societa_emittente: 'S.S. Lazio', fonte: 'x', url: 'https://x.it/v.pdf', stato_approvazione: 'approvato', note: null }, { id_documento: 'D2', club: 'Lazio', esercizio: '2024/25', data_chiusura: '2025-06-30', tipo_documento: 'ESEF (inline XBRL)', perimetro: 'consolidato', principi_contabili: 'IFRS', societa_emittente: 'S.S. Lazio', fonte: 'x', url: 'https://x.it/e.xhtml', stato_approvazione: 'approvato', note: null }, { id_documento: 'D1', club: 'Lazio', esercizio: '2024/25', data_chiusura: '2025-06-30', tipo_documento: 'Bilancio', perimetro: 'consolidato', principi_contabili: 'IFRS', societa_emittente: 'S.S. Lazio', fonte: 'Sito club', url: 'https://x.it/b.pdf', stato_approvazione: 'approvato', note: null }];
   const sbPrivate = async (p) => (p.startsWith('bilanci_voci?') ? VOCI : p.startsWith('bilanci_documenti?') ? DOCS : (() => { throw new Error('percorso inatteso ' + p); })());
   const pm = createMcp({ sb, sbPrivate, ttlMs: 0 });
   const pcall = (name, args, ctx) => pm.handleMessage({ jsonrpc: '2.0', id: 7, method: 'tools/call', params: { name, arguments: args } }, ctx);
@@ -173,7 +173,10 @@ async function sb(p) {
 
   await ok('get_sources: documenti con link pubblico, nessun link Drive', async () => {
     const p = (await pcall('get_sources', { club: 'Lazio' }, { paid: true })).result.structuredContent;
-    assert.strictEqual(p.documenti.length, 1);
+    assert.strictEqual(p.documenti.length, 3);
+    assert.strictEqual(p.documenti[0].id_documento, 'D2');
+    assert.strictEqual(p.documenti[0].contiene_dati_di_bilancio, true);
+    assert.strictEqual(p.documenti[2].contiene_dati_di_bilancio, false);
     assert.ok(!JSON.stringify(p).includes('drive.google'));
   });
 
