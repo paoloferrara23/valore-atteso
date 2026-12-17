@@ -1,23 +1,57 @@
 name: Pubblica sul registro MCP
 
-# Si avvia a mano da Actions. Usa l'identita GitHub del repository (OIDC): nessun segreto da configurare.
-# Il nome del server nel registro deve iniziare con io.github.paoloferrara23/ (vedi mcp-registry/server.json).
+# Avvio manuale da Actions. Il nome del server nel registro e com.valoreatteso/valore-atteso:
+# per dimostrare che il dominio valoreatteso.com e nostro, il workflow genera ogni volta una coppia di chiavi,
+# pubblica la parte pubblica in /.well-known/mcp-registry-auth (commit su main), attende che il sito la serva
+# e solo allora accede al registro con la parte privata, che resta in memoria e non viene salvata.
 on:
   workflow_dispatch:
+
+concurrency:
+  group: publish-mcp-registry
+  cancel-in-progress: false
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      id-token: write
-      contents: read
+      contents: write
     steps:
       - uses: actions/checkout@v5
+
       - name: Installa mcp-publisher
         run: |
           curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
-      - name: Accedi al registro
-        run: ./mcp-publisher login github-oidc
+
+      - name: Genera la chiave e pubblica la prova sul sito
+        run: |
+          openssl genpkey -algorithm Ed25519 -out "$RUNNER_TEMP/key.pem"
+          PRIVATE_KEY="$(openssl pkey -in "$RUNNER_TEMP/key.pem" -noout -text | grep -A3 "priv:" | tail -n +2 | tr -d ' :\n')"
+          echo "::add-mask::$PRIVATE_KEY"
+          echo "PRIVATE_KEY=$PRIVATE_KEY" >> "$GITHUB_ENV"
+          PUBLIC_KEY="$(openssl pkey -in "$RUNNER_TEMP/key.pem" -pubout -outform DER | tail -c 32 | base64)"
+          mkdir -p .well-known
+          echo "v=MCPv1; k=ed25519; p=${PUBLIC_KEY}" > .well-known/mcp-registry-auth
+          echo "EXPECTED=v=MCPv1; k=ed25519; p=${PUBLIC_KEY}" >> "$GITHUB_ENV"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .well-known/mcp-registry-auth
+          git commit -m "Prova di dominio per il registro MCP"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Attendi che il sito serva la prova
+        run: |
+          for i in $(seq 1 40); do
+            GOT="$(curl -sL --max-time 20 https://valoreatteso.com/.well-known/mcp-registry-auth || true)"
+            if [ "$GOT" = "$EXPECTED" ]; then echo "Prova online"; exit 0; fi
+            echo "Non ancora online (tentativo $i)"; sleep 15
+          done
+          echo "La prova non e comparsa sul sito entro 10 minuti"; exit 1
+
+      - name: Accedi al registro con il dominio
+        run: ./mcp-publisher login http --domain valoreatteso.com --private-key "$PRIVATE_KEY"
+
       - name: Pubblica
         working-directory: mcp-registry
         run: ../mcp-publisher publish
