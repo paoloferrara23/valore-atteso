@@ -360,6 +360,7 @@
 let LIVE = false;
 let SEASON = '2024/25', SEASONS = [], RAW = null, LEAGUE = 'Serie A', LEAGUE_EMPTY = false;
 const LEAGUES = ['Serie A','Serie B','Serie C'];
+const ALL_SEASONS = ['2026/27','2025/26','2024/25'], CURRENT_SEASON = '2026/27';
 let CLUBS = {
   inter: {
     slug:'inter', name:'Inter', full:'F.C. Internazionale Milano', short:'IM',
@@ -1182,9 +1183,10 @@ function leaguePick(){
 }
 function seasonPick(){
   if(SEASONS.length<2) return '';
+  
   return '<div class="nav-cap">Stagione</div><div role="group" aria-label="Stagione del bilancio" style="display:flex;gap:6px;padding:0 12px 10px;flex-wrap:wrap">'+
     SEASONS.map(function(se){ var on=(se===SEASON);
-      return '<button type="button" class="nav-item season-btn'+(on?' active':'')+'" data-season="'+se+'" aria-pressed="'+on+'" style="width:auto;padding:6px 10px"><span>'+se+'</span></button>';
+      return '<button type="button" class="nav-item season-btn'+(on?' active':'')+'" data-season="'+se+'" aria-pressed="'+on+'" style="width:auto;padding:6px 10px"><span>'+se+(se===CURRENT_SEASON?' · in corso':'')+'</span></button>';
     }).join('')+'</div>';
 }
 function applySeason(){
@@ -1203,7 +1205,7 @@ function applySeason(){
     // Nessun bilancio verificato per questa stagione: il club compare con n/d, mai con numeri di un'altra stagione.
     const nd = rows.find(function(x){ return normSeason(x.season)===SEASON; }) || {};
     const avail = rows.filter(function(x){ return x.verified===true; }).map(function(x){ return normSeason(x.season); }).filter(function(v,i,a){ return a.indexOf(v)===i; });
-    const c = buildClub(cl, {season:SEASON, source:nd.source||'', notes:(nd.notes && !/^bilancio non ancora in banca dati$/i.test(nd.notes) ? nd.notes : ('Bilancio '+SEASON+' non ancora in banca dati.'+(avail.length?' Disponibile per '+avail.join(' e ')+': scegli la stagione nel menu a sinistra.':'')))}, dl);
+    const c = buildClub(cl, {season:SEASON, source:nd.source||'', notes:(SEASON===CURRENT_SEASON ? 'Stagione in corso: il bilancio sarà in banca dati dopo la chiusura e l\'approvazione dell\'esercizio' : nd.notes && !/^bilancio non ancora in banca dati$/i.test(nd.notes) ? nd.notes : ('Bilancio '+SEASON+' non ancora in banca dati.'+(avail.length?' Disponibile per '+avail.join(' e ')+': scegli la stagione nel menu a sinistra.':'')))}, dl);
     c.nodata = true; c.league = LEAGUE;
     out[cl.slug] = c;
   });
@@ -1222,9 +1224,10 @@ async function loadLive(){
     // Stagioni con almeno un bilancio verificato; di default quella con più club coperti (a parità, la più recente).
     const cnt = {};
     RAW.fins.forEach(function(x){ if(x.verified===true){ var k=normSeason(x.season); cnt[k]=(cnt[k]||0)+1; } });
-    SEASONS = Object.keys(cnt).sort().reverse();
-    if(!SEASONS.length) return;
-    SEASON = SEASONS.slice().sort(function(a,b){ return (cnt[b]-cnt[a]) || (a<b?1:-1); })[0];
+    const withData = Object.keys(cnt);
+    if(!withData.length) return;
+    SEASONS = ALL_SEASONS.concat(withData.filter(function(x){ return ALL_SEASONS.indexOf(x)<0; })).sort().reverse();
+    SEASON = withData.slice().sort(function(a,b){ return (cnt[b]-cnt[a]) || (a<b?1:-1); })[0];
     applySeason();
     LIVE = true;
     render();
