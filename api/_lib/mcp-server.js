@@ -82,6 +82,61 @@ function createMcp(opts) {
     return data;
   }
 
+  // Dati riservati: tabelle chiuse al pubblico (bilanci_voci, bilanci_documenti), solo con la chiave di servizio.
+  const sbPrivate = o.sbPrivate || (async (path) => {
+    const url = process.env.SUPABASE_URL;
+    const key = require('./admin-auth').serviceKey();
+    if (!url || !key) throw new Error('chiave di servizio mancante');
+    const rows = [];
+    for (let from = 0; ; from += 1000) {
+      const r = await fetch(url.replace(/\/$/, '') + '/rest/v1/' + path, { headers: { apikey: key, Authorization: 'Bearer ' + key, Range: from + '-' + (from + 999), 'Range-Unit': 'items' } });
+      if (!r.ok) throw new Error('Supabase ' + r.status);
+      const page = await r.json();
+      rows.push(...page);
+      if (page.length < 1000) break;
+    }
+    return rows;
+  });
+  let pcache = null;
+  async function loadPrivate() {
+    if (pcache && Date.now() - pcache.at < ttlMs) return pcache.data;
+    const vcols = 'id_riga,club,esercizio,voce,codice_voce,valore,unita,valore_euro,perimetro,principi_contabili,documento_origine,id_documento,url,pagina_documento,data_prima_lettura,lettore_1,valore_seconda_lettura,data_seconda_lettura,lettore_2,stato_verifica,stato_dettaglio,motivo_non_disponibile,note_principi_contabili,note';
+    const dcols = 'id_documento,club,esercizio,data_chiusura,tipo_documento,perimetro,principi_contabili,societa_emittente,fonte,url,stato_approvazione,note';
+    const [voci, docs] = await Promise.all([
+      sbPrivate('bilanci_voci?select=' + vcols + '&order=id_riga.asc'),
+      sbPrivate('bilanci_documenti?select=' + dcols + '&order=id_documento.asc'),
+    ]);
+    const data = { voci: voci || [], docs: docs || [] };
+    pcache = { at: Date.now(), data };
+    return data;
+  }
+  // «2024-25» e «2024/25» sono la stessa stagione.
+  const normSeason = (x) => (x ? String(x).trim().replace('-', '/') : null);
+  const VISIBILI = ['verificato', 'calcolato VA'];
+  function findPrivateClub(rows, q) {
+    const n = norm(q);
+    if (!n) return null;
+    const names = [...new Set(rows.map((r) => r.club))];
+    return names.find((c) => norm(c) === n) || names.find((c) => norm(c).includes(n) || n.includes(norm(c))) || null;
+  }
+  function seasonsOfPrivate(rows, club) {
+    return [...new Set(rows.filter((r) => r.club === club).map((r) => r.esercizio))].sort().reverse();
+  }
+  function lineItem(r) {
+    return {
+      codice_voce: r.codice_voce, voce: r.voce,
+      valore: r.valore, unita: r.unita, valore_euro: r.valore_euro,
+      perimetro: r.perimetro, principi_contabili: r.principi_contabili,
+      stato_verifica: r.stato_verifica,
+      fonte: { documento: r.documento_origine, id_documento: r.id_documento, url: r.url, pagina: r.pagina_documento },
+      letture: {
+        prima: { lettore: r.lettore_1, data: r.data_prima_lettura },
+        seconda: { lettore: r.lettore_2, data: r.data_seconda_lettura, valore: r.valore_seconda_lettura },
+      },
+      note: r.note, note_principi_contabili: r.note_principi_contabili,
+    };
+  }
+
   function findClub(clubs, q) {
     const n = norm(q);
     if (!n) return null;
@@ -135,6 +190,51 @@ function createMcp(opts) {
     },
   ];
 
+  const PAID = new Set(['get_line_items', 'compare_line_items', 'get_sources']);
+  const RISERVATO = ' [Riservato ai clienti con chiave API]';
+  TOOLS.push(
+    {
+      name: 'get_line_items',
+      title: 'Voci di bilancio con fonte e pagina' + RISERVATO,
+      description: 'Tutte le voci disponibili di un club per una stagione (fino a 20), ciascuna con valore, unità, perimetro, principi contabili, documento, pagina, stato di verifica e doppia lettura. Esclude le voci non verificate. Riservato ai clienti con chiave API.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          club: { type: 'string', description: 'Nome del club, per esempio "Lazio".' },
+          season: { type: 'string', description: 'Stagione, per esempio "2024/25". Se omessa, l\'ultima.' },
+          perimetro: { type: 'string', description: 'Facoltativo: "consolidato" o "separato".' },
+          codici: { type: 'array', items: { type: 'string' }, description: 'Facoltativo: solo questi codici voce, per esempio ["RIC_TOT","EBITDA"].' },
+        },
+        required: ['club'], additionalProperties: false,
+      },
+    },
+    {
+      name: 'compare_line_items',
+      title: 'Confronto di una voce tra club, con fonti' + RISERVATO,
+      description: 'Confronta una voce (per codice) tra due o più club nella stessa stagione, con perimetro, principi contabili, documento e pagina per ogni valore, e avvisi su confronti non omogenei. Riservato ai clienti con chiave API.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          clubs: { type: 'array', items: { type: 'string' }, minItems: 2, maxItems: 10 },
+          codice_voce: { type: 'string', description: 'Codice della voce, per esempio "RIC_TOT".' },
+          season: { type: 'string', description: 'Stagione, per esempio "2024/25". Se omessa, la più recente comune.' },
+          perimetro: { type: 'string', description: 'Facoltativo: "consolidato" o "separato".' },
+        },
+        required: ['clubs', 'codice_voce'], additionalProperties: false,
+      },
+    },
+    {
+      name: 'get_sources',
+      title: 'Documenti ufficiali di un club' + RISERVATO,
+      description: 'Elenca i documenti ufficiali (bilanci e relazioni) da cui sono lette le voci di un club: tipo, perimetro, principi contabili, emittente e link pubblico. Riservato ai clienti con chiave API.',
+      inputSchema: {
+        type: 'object',
+        properties: { club: { type: 'string' }, season: { type: 'string', description: 'Facoltativo, per esempio "2024/25".' } },
+        required: ['club'], additionalProperties: false,
+      },
+    },
+  );
+
   const IMPL = {
     async list_clubs() {
       const { clubs, fin } = await load();
@@ -170,6 +270,77 @@ function createMcp(opts) {
         unita: 'milioni di euro', perimetro: perimetroOf(row),
         valori: values(row), fonte: row.source || null, data_fonte: row.source_date || null, note: row.notes || null,
         avvertenze: [NOTE_COMUNI],
+      };
+    },
+
+    async get_line_items(args) {
+      const { voci } = await loadPrivate();
+      const club = findPrivateClub(voci, args.club);
+      if (!club) throw toolError('Club non trovato: ' + args.club);
+      const seasons = seasonsOfPrivate(voci, club);
+      const season = normSeason(args.season) || seasons[0];
+      let rows = voci.filter((r) => r.club === club && r.esercizio === season);
+      if (args.perimetro) rows = rows.filter((r) => norm(r.perimetro).startsWith(norm(args.perimetro)));
+      if (Array.isArray(args.codici) && args.codici.length) { const set = new Set(args.codici.map((c) => String(c).toUpperCase())); rows = rows.filter((r) => set.has(String(r.codice_voce).toUpperCase())); }
+      if (!rows.length) return { club, stagione: season, disponibile: false, stagioni_presenti: seasons, motivo: 'Nessuna voce per questa combinazione.' };
+      const visibili = rows.filter((r) => VISIBILI.includes(r.stato_verifica));
+      const nonDisp = rows.filter((r) => r.stato_verifica === 'non disponibile');
+      const omesse = {};
+      rows.filter((r) => !VISIBILI.includes(r.stato_verifica) && r.stato_verifica !== 'non disponibile').forEach((r) => { omesse[r.stato_verifica] = (omesse[r.stato_verifica] || 0) + 1; });
+      return {
+        club, stagione: season, disponibile: true,
+        perimetri: [...new Set(visibili.map((r) => r.perimetro))],
+        voci: visibili.map(lineItem),
+        non_disponibili: nonDisp.map((r) => ({ codice_voce: r.codice_voce, voce: r.voce, perimetro: r.perimetro, motivo: r.motivo_non_disponibile || 'Non esposto nel documento' })),
+        voci_escluse_perche_non_verificate: omesse,
+        avvertenze: ['«calcolato VA» = valore ricostruito da Valore Atteso a partire da voci verificate, con il calcolo indicato nelle note.', NOTE_COMUNI],
+      };
+    },
+
+    async compare_line_items(args) {
+      const { voci } = await loadPrivate();
+      const wanted = Array.isArray(args.clubs) ? args.clubs : [];
+      if (wanted.length < 2 || wanted.length > 10) throw rpcError(-32602, 'Servono da 2 a 10 club.');
+      const codice = String(args.codice_voce || '').toUpperCase();
+      if (!codice) throw rpcError(-32602, 'codice_voce mancante');
+      const found = []; const missing = [];
+      for (const q of wanted) { const c = findPrivateClub(voci, q); if (c && !found.includes(c)) found.push(c); else if (!c) missing.push(q); }
+      if (found.length < 2) throw toolError('Servono almeno due club riconosciuti. Non trovati: ' + missing.join(', '));
+      const season = normSeason(args.season) || found.flatMap((c) => seasonsOfPrivate(voci, c)).sort().reverse()[0];
+      const righe = found.map((c) => {
+        let rows = voci.filter((r) => r.club === c && r.esercizio === season && String(r.codice_voce).toUpperCase() === codice);
+        if (args.perimetro) rows = rows.filter((r) => norm(r.perimetro).startsWith(norm(args.perimetro)));
+        const r = rows.find((x) => VISIBILI.includes(x.stato_verifica));
+        if (!r) {
+          const nd = rows.find((x) => x.stato_verifica === 'non disponibile');
+          return { club: c, valore: null, motivo: nd ? (nd.motivo_non_disponibile || 'Non esposto nel documento') : 'Nessun valore verificato' };
+        }
+        return Object.assign({ club: c }, lineItem(r));
+      });
+      righe.sort((a, b) => (a.valore === null || a.valore === undefined) - (b.valore === null || b.valore === undefined) || ((b.valore_euro != null ? b.valore_euro : b.valore) || 0) - ((a.valore_euro != null ? a.valore_euro : a.valore) || 0));
+      const conValore = righe.filter((x) => x.valore !== null && x.valore !== undefined);
+      const avvertenze = [];
+      const set = (k) => new Set(conValore.map((x) => x[k] || 'non indicato'));
+      if (set('perimetro').size > 1) avvertenze.push('Perimetri diversi (' + [...set('perimetro')].join(', ') + '): confronto non omogeneo.');
+      if (set('principi_contabili').size > 1) avvertenze.push('Principi contabili diversi (' + [...set('principi_contabili')].join(', ') + '): le voci possono non essere comparabili (per esempio plusvalenze e ricavi).');
+      if (set('unita').size > 1) avvertenze.push('Unità diverse (' + [...set('unita')].join(', ') + '): usa valore_euro quando presente.');
+      if (conValore.some((x) => x.stato_verifica === 'calcolato VA')) avvertenze.push('Almeno un valore è «calcolato VA»: ricostruito da Valore Atteso, vedi note.');
+      const nd = righe.filter((x) => x.valore === null || x.valore === undefined).map((x) => x.club);
+      if (nd.length) avvertenze.push('Valore non disponibile o non verificato per: ' + nd.join(', ') + '.');
+      if (missing.length) avvertenze.push('Club non riconosciuti: ' + missing.join(', ') + '.');
+      avvertenze.push(NOTE_COMUNI);
+      return { codice_voce: codice, stagione: season || null, classifica: righe, avvertenze };
+    },
+
+    async get_sources(args) {
+      const { voci, docs } = await loadPrivate();
+      const club = findPrivateClub(docs.concat(voci), args.club);
+      if (!club) throw toolError('Club non trovato: ' + args.club);
+      const season = normSeason(args.season);
+      const rows = docs.filter((d) => d.club === club && (!season || d.esercizio === season));
+      return {
+        club, stagione: season || 'tutte',
+        documenti: rows.map((d) => ({ id_documento: d.id_documento, stagione: d.esercizio, data_chiusura: d.data_chiusura, tipo: d.tipo_documento, perimetro: d.perimetro, principi_contabili: d.principi_contabili, emittente: d.societa_emittente, fonte: d.fonte, url: d.url, stato: d.stato_approvazione, note: d.note })),
       };
     },
 
@@ -211,7 +382,7 @@ function createMcp(opts) {
   function fail(id, code, message) { return { jsonrpc: '2.0', id: id === undefined ? null : id, error: { code, message } }; }
 
   // Gestisce un messaggio JSON-RPC. Ritorna la risposta, oppure null per le notifiche.
-  async function handleMessage(msg) {
+  async function handleMessage(msg, ctx) {
     if (!msg || typeof msg !== 'object' || msg.jsonrpc !== '2.0' || typeof msg.method !== 'string') {
       return fail(msg && msg.id, -32600, 'Richiesta non valida');
     }
@@ -230,6 +401,9 @@ function createMcp(opts) {
           const p = msg.params || {};
           const impl = IMPL[p.name];
           if (!impl) return fail(msg.id, -32602, 'Strumento sconosciuto: ' + p.name);
+          if (PAID.has(p.name) && !(ctx && ctx.paid)) {
+            return reply(msg.id, { content: [{ type: 'text', text: 'Strumento riservato ai clienti con chiave API. Per ottenere una chiave scrivi a info@valoreatteso.com. Gli strumenti list_clubs, explain_metric, get_financials e compare sono liberi.' }], isError: true });
+          }
           try {
             const out = await impl(p.arguments || {});
             return reply(msg.id, { content: [{ type: 'text', text: JSON.stringify(out, null, 2) }], structuredContent: out, isError: false });

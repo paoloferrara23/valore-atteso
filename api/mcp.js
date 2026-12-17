@@ -4,7 +4,23 @@
 // come ?action= in un router esistente, senza cambiare _lib.
 const { createMcp } = require('./_lib/mcp-server');
 
+const crypto = require('crypto');
 const mcp = createMcp();
+
+// Chiavi API del livello riservato: variabile MCP_API_KEYS (separate da virgola). Senza variabile, nessuno strumento riservato.
+function isPaid(req) {
+  const keys = String(process.env.MCP_API_KEYS || '').split(',').map((k) => k.trim()).filter((k) => k.length >= 16);
+  if (!keys.length) return false;
+  const m = /^Bearer\s+(\S+)$/i.exec(String(req.headers.authorization || ''));
+  if (!m) return false;
+  const given = crypto.createHash('sha256').update(m[1]).digest();
+  let ok = false;
+  for (const k of keys) {
+    const h = crypto.createHash('sha256').update(k).digest();
+    if (crypto.timingSafeEqual(given, h)) ok = true;
+  }
+  return ok;
+}
 
 // Limite per IP, per istanza della funzione (best effort; il limite per cliente arriva con le chiavi API).
 const WINDOW_MS = 60 * 1000;
@@ -46,13 +62,15 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'JSON non valido' } });
   }
 
+  const ctx = { paid: isPaid(req) };
+
   if (Array.isArray(body)) {
     if (body.length === 0 || body.length > 20) return res.status(400).json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Batch non valido' } });
-    const out = (await Promise.all(body.map((m) => mcp.handleMessage(m)))).filter(Boolean);
+    const out = (await Promise.all(body.map((m) => mcp.handleMessage(m, ctx)))).filter(Boolean);
     return out.length ? res.status(200).json(out) : res.status(202).end();
   }
 
-  const out = await mcp.handleMessage(body);
+  const out = await mcp.handleMessage(body, ctx);
   if (out === null) return res.status(202).end();
   return res.status(200).json(out);
 };
