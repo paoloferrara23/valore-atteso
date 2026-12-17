@@ -36,7 +36,8 @@ const METRICS = {
 const NOTE_COMUNI =
   'Unità: milioni di euro. null = dato non disponibile, mai stimato. ' +
   'Perimetro: consolidato e separato non si confrontano direttamente. ' +
-  'Esercizio: i club con esercizio solare (per esempio Parma, Sassuolo, Torino) sono riportati come stagione 2024-25 con bilancio al 31/12/2025.';
+  'Esercizio: i club con esercizio solare (per esempio Parma, Sassuolo, Torino) sono riportati come stagione 2024-25 con bilancio al 31/12/2025. ' +
+  'Elaborazione di Valore Atteso da documenti pubblici: non sostituisce il documento ufficiale, è fornita senza garanzie e non è consulenza finanziaria. Condizioni: valoreatteso.com/mcp.';
 
 function norm(s) {
   return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();

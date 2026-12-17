@@ -22,6 +22,7 @@ const STATIC_PAGES = [
   { loc: '/come-lavoriamo', changefreq: 'monthly', priority: '0.6' },
   { loc: '/confronto', changefreq: 'monthly', priority: '0.6' },
   { loc: '/glossario', changefreq: 'monthly', priority: '0.6' },
+  { loc: '/mcp', changefreq: 'monthly', priority: '0.6' },
   { loc: '/sponsor', changefreq: 'monthly', priority: '0.5' },
   { loc: '/privacy', changefreq: 'yearly', priority: '0.3' },
   { loc: '/cookie-policy', changefreq: 'yearly', priority: '0.2' },

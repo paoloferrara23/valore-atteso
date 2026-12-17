@@ -1,0 +1,21 @@
+# Valore Atteso
+
+> Newsletter italiana sul business del calcio, con una banca dati dei bilanci ufficiali dei club di calcio italiani. Ogni voce ha documento e pagina di origine; un dato non verificato non viene mostrato e uno mancante non viene mai stimato.
+
+## Per agenti AI
+- [Server MCP e istruzioni](https://www.valoreatteso.com/mcp): come collegare il server, strumenti gratuiti e riservati, regole sui dati.
+- Endpoint MCP (Streamable HTTP, JSON-RPC): https://www.valoreatteso.com/api/mcp
+- Strumenti gratuiti: list_clubs, explain_metric, get_financials, compare.
+- Strumenti riservati (chiave API): get_line_items, compare_line_items, get_sources. Chiave su richiesta a info@valoreatteso.com.
+
+## Per leggere
+- [Club Intelligence](https://www.valoreatteso.com/club-intelligence): i bilanci dei club, consultabili online.
+- [Archivio delle edizioni](https://www.valoreatteso.com/archivio): la newsletter, ogni martedì.
+- [Glossario](https://www.valoreatteso.com/glossario): le voci di bilancio spiegate.
+- [Come lavoriamo](https://www.valoreatteso.com/come-lavoriamo): metodo, fonti, uso dell'intelligenza artificiale con revisione umana.
+
+## Note
+- Unità: milioni di euro negli strumenti gratuiti; i valori di dettaglio riportano la propria unità.
+- Perimetro: consolidato e separato non vanno confrontati direttamente.
+- Condizioni d'uso: https://www.valoreatteso.com/mcp#condizioni (elaborazioni non ufficiali, nessuna garanzia, nessuna consulenza, vietata l'estrazione in blocco).
+- Contatti: info@valoreatteso.com
