@@ -102,7 +102,7 @@ function createMcp(opts) {
   async function loadPrivate() {
     if (pcache && Date.now() - pcache.at < ttlMs) return pcache.data;
     const vcols = 'id_riga,club,esercizio,voce,codice_voce,valore,unita,valore_euro,perimetro,principi_contabili,documento_origine,id_documento,url,pagina_documento,data_prima_lettura,lettore_1,valore_seconda_lettura,data_seconda_lettura,lettore_2,stato_verifica,stato_dettaglio,motivo_non_disponibile,note_principi_contabili,note';
-    const dcols = 'id_documento,club,esercizio,data_chiusura,tipo_documento,perimetro,principi_contabili,societa_emittente,fonte,url,stato_approvazione,note';
+    const dcols = 'id_documento,club,esercizio,data_chiusura,tipo_documento,perimetro,principi_contabili,societa_emittente,fonte,url,nota_pubblica';
     const [voci, docs] = await Promise.all([
       sbPrivate('bilanci_voci?select=' + vcols + '&order=id_riga.asc'),
       sbPrivate('bilanci_documenti?select=' + dcols + '&order=id_documento.asc'),
@@ -373,7 +373,7 @@ function createMcp(opts) {
       return {
         club, stagione: season || 'tutte', documenti_totali: sorted.length,
         documenti: sorted.map((d) => {
-          return { id_documento: d.id_documento, stagione: d.esercizio, data_chiusura: d.data_chiusura, tipo: d.tipo_documento, perimetro: d.perimetro, principi_contabili: d.principi_contabili, emittente: d.societa_emittente, fonte: d.fonte, url: d.url, stato: d.stato_approvazione, formato: /scansion|solo immagine|immagine/i.test(d.note || '') ? 'scansione (testo estratto con OCR e riletto)' : 'testuale', contiene_dati_di_bilancio: prio(d) <= 1 };
+          return { id_documento: d.id_documento, stagione: d.esercizio, data_chiusura: d.data_chiusura, tipo: d.tipo_documento, perimetro: d.perimetro, principi_contabili: d.principi_contabili, emittente: d.societa_emittente, fonte: d.fonte, url: d.url, nota: d.nota_pubblica || null, formato: /scansion|solo immagine|immagine/i.test(d.nota_pubblica || '') ? 'scansione (testo estratto con OCR e riletto)' : 'testuale', contiene_dati_di_bilancio: prio(d) <= 1 };
         }),
         suggerimento: 'Per i valori usa get_line_items (voce, pagina e doppia lettura già inclusi) o compare_line_items; i documenti servono per verificare la fonte.',
       };

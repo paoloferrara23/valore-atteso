@@ -10,7 +10,7 @@ function riga(over) {
   const o = Object.assign(base, over || {});
   return HD.map((h) => (o[h] === undefined ? '' : o[h]));
 }
-const FH = ['id_documento', 'club', 'esercizio', 'data_chiusura', 'tipo_documento', 'perimetro', 'principi_contabili', 'societa_emittente', 'fonte', 'url', 'nome_file_drive', 'link_drive', 'stato_approvazione', 'note'];
+const FH = ['id_documento', 'club', 'esercizio', 'data_chiusura', 'tipo_documento', 'perimetro', 'principi_contabili', 'societa_emittente', 'fonte', 'url', 'nome_file_drive', 'link_drive', 'stato_approvazione', 'note', 'nota_pubblica'];
 const FONTI = [FH, ['VER-2024-25-BILANCIOESERCIZIO-SEP', 'Hellas Verona', '2024/25', '30/06/2025', 'BilancioEsercizio', 'separato', 'OIC', 'Hellas Verona FC', 'sito del club', 'https://example.org/b.pdf', 'f.pdf', 'https://drive.example/f', 'pubblicato', '']];
 
 let n = 0;
