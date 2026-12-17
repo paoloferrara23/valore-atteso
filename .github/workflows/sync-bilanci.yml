@@ -1,13 +1,13 @@
 name: Sync banca dati bilanci
 
 # Copia il foglio Google «VA Banca dati bilanci» (schede Dati e Fonti) nelle tabelle Supabase
-# bilanci_voci e bilanci_documenti. Il foglio è la fonte di verità: si modifica solo lì.
+# bilanci_voci e bilanci_documenti (ogni 3 ore, per stare nei minuti gratuiti di Actions). Il foglio è la fonte di verità: si modifica solo lì.
 # Se qualcosa non torna (colonne cambiate, errori nei dati, troppe cancellazioni) non scrive nulla e fallisce:
 # GitHub manda l'email di errore del workflow.
 
 on:
   schedule:
-    - cron: '17 * * * *'  # ogni ora, al minuto 17
+    - cron: '17 */3 * * *'  # ogni 3 ore, al minuto 17
   workflow_dispatch:
     inputs:
       dry_run:
