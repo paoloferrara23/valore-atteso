@@ -50,9 +50,9 @@ async function sb(p) {
     assert.strictEqual(await mcp.handleMessage({ jsonrpc: '2.0', method: 'notifications/initialized' }), null);
   });
 
-  await ok('tools/list: quattro strumenti in sola lettura', async () => {
+  await ok('tools/list: sette strumenti in sola lettura (tre riservati)', async () => {
     const r = await call(3, 'tools/list');
-    assert.deepStrictEqual(r.result.tools.map((t) => t.name), ['list_clubs', 'explain_metric', 'get_financials', 'compare']);
+    assert.deepStrictEqual(r.result.tools.map((t) => t.name), ['list_clubs', 'explain_metric', 'get_financials', 'compare', 'get_line_items', 'compare_line_items', 'get_sources']);
     assert.ok(r.result.tools.every((t) => t.annotations.readOnlyHint === true && t.inputSchema.type === 'object'));
   });
 
@@ -127,6 +127,64 @@ async function sb(p) {
   await ok('guasto del database: messaggio generico, nessun dettaglio interno', async () => {
     const bad = createMcp({ sb: async () => { throw new Error('connection string postgres://segreto'); }, ttlMs: 0 });
     const r = await bad.handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'list_clubs', arguments: {} } });
+    assert.strictEqual(r.result.isError, true);
+    assert.ok(!JSON.stringify(r).includes('segreto'));
+  });
+
+  // ---- Livello riservato ----
+  const V = (o) => Object.assign({ unita: 'migliaia di euro', valore_euro: null, perimetro: 'separato', principi_contabili: 'OIC', url: 'https://x.it/b.pdf', pagina_documento: '10', documento_origine: 'Bilancio.pdf', id_documento: 'D1', lettore_1: 'A', data_prima_lettura: '2026-11-01', lettore_2: 'B', data_seconda_lettura: '2026-11-02', valore_seconda_lettura: null, stato_dettaglio: null, motivo_non_disponibile: null }, o);
+  const VOCI = [
+    V({ id_riga: 'L1', club: 'Lazio', esercizio: '2024/25', voce: 'Ricavi', codice_voce: 'REVENUE', valore: 100, valore_euro: 100000, stato_verifica: 'verificato', principi_contabili: 'IFRS', perimetro: 'consolidato' }),
+    V({ id_riga: 'L2', club: 'Lazio', esercizio: '2024/25', voce: 'Ammortamenti', codice_voce: 'AMORT', valore: 5, stato_verifica: 'da verificare' }),
+    V({ id_riga: 'L3', club: 'Lazio', esercizio: '2024/25', voce: 'Stipendi', codice_voce: 'WAGES', valore: null, stato_verifica: 'non disponibile', motivo_non_disponibile: 'Non esposto' }),
+    V({ id_riga: 'L4', club: 'Lazio', esercizio: '2024/25', voce: 'Altro', codice_voce: 'OTHER', valore: 9, stato_verifica: 'superato' }),
+    V({ id_riga: 'F1', club: 'Fiorentina', esercizio: '2024/25', voce: 'Ricavi', codice_voce: 'REVENUE', valore: 90, valore_euro: 90000, stato_verifica: 'calcolato VA' }),
+  ];
+  const DOCS = [{ id_documento: 'D1', club: 'Lazio', esercizio: '2024/25', data_chiusura: '2025-06-30', tipo_documento: 'Bilancio', perimetro: 'consolidato', principi_contabili: 'IFRS', societa_emittente: 'S.S. Lazio', fonte: 'Sito club', url: 'https://x.it/b.pdf', stato_approvazione: 'approvato', note: null }];
+  const sbPrivate = async (p) => (p.startsWith('bilanci_voci?') ? VOCI : p.startsWith('bilanci_documenti?') ? DOCS : (() => { throw new Error('percorso inatteso ' + p); })());
+  const pm = createMcp({ sb, sbPrivate, ttlMs: 0 });
+  const pcall = (name, args, ctx) => pm.handleMessage({ jsonrpc: '2.0', id: 7, method: 'tools/call', params: { name, arguments: args } }, ctx);
+
+  await ok('riservati: senza chiave rifiutati con messaggio chiaro', async () => {
+    for (const n of ['get_line_items', 'compare_line_items', 'get_sources']) {
+      const r = await pcall(n, { club: 'Lazio', clubs: ['Lazio', 'Fiorentina'], codice_voce: 'REVENUE' }, { paid: false });
+      assert.strictEqual(r.result.isError, true);
+      assert.ok(JSON.stringify(r).includes('chiave API'));
+    }
+    const r = await pcall('get_line_items', { club: 'Lazio' });
+    assert.strictEqual(r.result.isError, true);
+  });
+
+  await ok('get_line_items: solo verificato e calcolato VA, con fonte e pagina', async () => {
+    const p = (await pcall('get_line_items', { club: 'Lazio', season: '2024-25' }, { paid: true })).result.structuredContent;
+    assert.deepStrictEqual(p.voci.map((v) => v.codice_voce), ['REVENUE']);
+    assert.strictEqual(p.voci[0].fonte.pagina, '10');
+    assert.strictEqual(p.non_disponibili[0].motivo, 'Non esposto');
+    assert.deepStrictEqual(p.voci_escluse_perche_non_verificate, { 'da verificare': 1, superato: 1 });
+    assert.ok(!JSON.stringify(p).includes('"valore":5,'));
+  });
+
+  await ok('compare_line_items: avvertenze su perimetro, principi e calcolato VA', async () => {
+    const p = (await pcall('compare_line_items', { clubs: ['Lazio', 'Fiorentina'], codice_voce: 'revenue', season: '2024/25' }, { paid: true })).result.structuredContent;
+    assert.strictEqual(p.classifica[0].club, 'Lazio');
+    const w = p.avvertenze.join(' ');
+    assert.ok(w.includes('Perimetri diversi') && w.includes('Principi contabili diversi') && w.includes('calcolato VA'));
+  });
+
+  await ok('get_sources: documenti con link pubblico, nessun link Drive', async () => {
+    const p = (await pcall('get_sources', { club: 'Lazio' }, { paid: true })).result.structuredContent;
+    assert.strictEqual(p.documenti.length, 1);
+    assert.ok(!JSON.stringify(p).includes('drive.google'));
+  });
+
+  await ok('strumenti gratuiti restano aperti senza chiave', async () => {
+    const r = await pcall('list_clubs', {}, { paid: false });
+    assert.ok(!r.result.isError);
+  });
+
+  await ok('guasto del livello riservato: nessun dettaglio interno', async () => {
+    const bad = createMcp({ sb, sbPrivate: async () => { throw new Error('service key eyJsegreto'); }, ttlMs: 0 });
+    const r = await bad.handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_sources', arguments: { club: 'Lazio' } } }, { paid: true });
     assert.strictEqual(r.result.isError, true);
     assert.ok(!JSON.stringify(r).includes('segreto'));
   });
