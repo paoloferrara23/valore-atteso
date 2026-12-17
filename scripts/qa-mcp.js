@@ -228,5 +228,88 @@ async function sb(p) {
     assert.ok(!JSON.stringify(r).includes('segreto'));
   });
 
+
+  // ---- pagamento a chiamata (x402, prova) ----
+  const x4 = require(path.join(__dirname, '..', 'api', '_lib', 'x402.js'));
+  const ADDR = '0x' + 'ab'.repeat(20);
+  const mkFetch = (verify, settle, log) => async (url, init) => {
+    log.push(url);
+    const j = url.endsWith('/verify') ? verify : settle;
+    return { ok: true, status: 200, json: async () => j };
+  };
+  const mkMcp = (cfgEnv, verify, settle, log) => createMcp({ sb, sbPrivate, ttlMs: 0, x402: x4.createX402(x4.config(cfgEnv), mkFetch(verify, settle, log)) });
+  const reqOf = (cfg) => x4.requirements(cfg);
+  const payFor = (cfg) => ({ x402Version: 2, accepted: reqOf(cfg), payload: { signature: '0x1', authorization: {} } });
+  const callPay = (m, name, args, meta) => m.handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: Object.assign({ name, arguments: args }, meta ? { _meta: meta } : {}) }, { paid: false });
+  const ENV = { X402_PAY_TO: ADDR, X402_PRICE_USD: '0.05' };
+
+  await ok('x402: spento senza indirizzo, o con rete reale non consentita', async () => {
+    assert.strictEqual(x4.config({}).enabled, false);
+    assert.strictEqual(x4.config({ X402_PAY_TO: ADDR, X402_NETWORK: 'eip155:8453' }).enabled, false);
+    assert.strictEqual(x4.config({ X402_PAY_TO: ADDR, X402_NETWORK: 'eip155:8453', X402_ALLOW_MAINNET: 'yes' }).enabled, true);
+    assert.strictEqual(x4.config(ENV).network, 'eip155:84532');
+    assert.strictEqual(x4.config(ENV).amount, '50000');
+  });
+  await ok('x402: senza pagamento risponde con le condizioni (402 nel formato MCP)', async () => {
+    const log = [];
+    const m = mkMcp(ENV, { isValid: true }, { success: true }, log);
+    const r = await callPay(m, 'get_line_items', { club: 'Lazio' });
+    assert.strictEqual(r.result.isError, true);
+    const pr = r.result.structuredContent;
+    assert.strictEqual(pr.x402Version, 2);
+    assert.strictEqual(pr.accepts[0].network, 'eip155:84532');
+    assert.strictEqual(pr.accepts[0].amount, '50000');
+    assert.strictEqual(JSON.parse(r.result.content[0].text).accepts[0].payTo, ADDR);
+    assert.strictEqual(log.length, 0);
+  });
+  await ok('x402: pagamento valido, il dato esce e l\'esito dell\'incasso è in _meta', async () => {
+    const log = [];
+    const m = mkMcp(ENV, { isValid: true, payer: '0xp' }, { success: true, transaction: '0xtx', network: 'eip155:84532', payer: '0xp' }, log);
+    const cfg = x4.config(ENV);
+    const r = await callPay(m, 'get_sources', { club: 'Lazio' }, { 'x402/payment': payFor(cfg) });
+    assert.ok(!r.result.isError, JSON.stringify(r));
+    assert.strictEqual(r.result._meta['x402/payment-response'].transaction, '0xtx');
+    assert.deepStrictEqual(log.map((u) => u.split('/').pop()), ['verify', 'settle']);
+  });
+  await ok('x402: importo o destinatario diversi sono rifiutati senza chiamare il facilitatore', async () => {
+    const log = [];
+    const m = mkMcp(ENV, { isValid: true }, { success: true }, log);
+    const cfg = x4.config(ENV);
+    const bad = payFor(cfg); bad.accepted = Object.assign({}, bad.accepted, { amount: '1' });
+    const r1 = await callPay(m, 'get_sources', { club: 'Lazio' }, { 'x402/payment': bad });
+    assert.strictEqual(r1.result.isError, true);
+    const bad2 = payFor(cfg); bad2.accepted = Object.assign({}, bad2.accepted, { payTo: '0x' + 'cd'.repeat(20) });
+    const r2 = await callPay(m, 'get_sources', { club: 'Lazio' }, { 'x402/payment': bad2 });
+    assert.strictEqual(r2.result.isError, true);
+    assert.strictEqual(log.length, 0);
+  });
+  await ok('x402: verifica negata o incasso fallito, il dato non esce', async () => {
+    const cfg = x4.config(ENV);
+    const m1 = mkMcp(ENV, { isValid: false, invalidReason: 'saldo' }, { success: true }, []);
+    const r1 = await callPay(m1, 'get_sources', { club: 'Lazio' }, { 'x402/payment': payFor(cfg) });
+    assert.strictEqual(r1.result.isError, true);
+    assert.ok(r1.result.structuredContent.error.includes('saldo'));
+    const m2 = mkMcp(ENV, { isValid: true }, { success: false, errorReason: 'rete' }, []);
+    const r2 = await callPay(m2, 'get_sources', { club: 'Lazio' }, { 'x402/payment': payFor(cfg) });
+    assert.strictEqual(r2.result.isError, true);
+    assert.ok(!r2.result.structuredContent.documenti && !r2.result.structuredContent.club);
+  });
+  await ok('x402: se lo strumento dà errore, non si incassa', async () => {
+    const log = [];
+    const m = mkMcp(ENV, { isValid: true }, { success: true }, log);
+    const r = await callPay(m, 'get_sources', { club: 'Club Inesistente' }, { 'x402/payment': payFor(x4.config(ENV)) });
+    assert.strictEqual(r.result.isError, true);
+    assert.deepStrictEqual(log.map((u) => u.split('/').pop()), ['verify']);
+  });
+  await ok('x402: strumenti gratuiti restano liberi e la chiave API non paga due volte', async () => {
+    const log = [];
+    const m = mkMcp(ENV, { isValid: true }, { success: true }, log);
+    const r = await callPay(m, 'list_clubs', {});
+    assert.ok(!r.result.isError);
+    const k = await m.handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_sources', arguments: { club: 'Lazio' } } }, { paid: true });
+    assert.ok(!k.result.isError);
+    assert.strictEqual(log.length, 0);
+  });
+
   console.log(process.exitCode ? '\nQA MCP: FALLITA' : '\nQA MCP: ' + n + ' controlli superati');
 })();
