@@ -165,6 +165,17 @@ async function sb(p) {
     assert.ok(!JSON.stringify(p).includes('"valore":5,'));
   });
 
+  await ok('stagione: «2024/25 (esercizio solare 2025)» risponde a 2024/25 e indica il periodo coperto', async () => {
+    const saved = VOCI.slice();
+    VOCI.push(V({ id_riga: 'P1', club: 'Parma', esercizio: '2024/25 (esercizio solare 2025)', voce: 'Ricavi TV', codice_voce: 'RIC_TV', valore: 5, stato_verifica: 'verificato' }), V({ id_riga: 'P2', club: 'Parma', esercizio: '31/12/2024 (SUPERATO come 2024/25)', voce: 'Ricavi TV', codice_voce: 'RIC_TV', valore: 4, stato_verifica: 'superato' }));
+    const p = (await pcall('get_line_items', { club: 'Parma', season: '2024/25' }, { paid: true })).result.structuredContent;
+    const q = (await pcall('get_line_items', { club: 'Parma' }, { paid: true })).result.structuredContent;
+    VOCI.length = 0; VOCI.push(...saved);
+    assert.strictEqual(p.disponibile, true);
+    assert.deepStrictEqual(p.periodo_coperto, ['esercizio solare 2025']);
+    assert.strictEqual(q.stagione, '2024/25');
+  });
+
   await ok('get_line_items: un calcolato VA su voci non verificate non si mostra', async () => {
     const saved = VOCI.slice();
     VOCI.push(V({ id_riga: 'L8', club: 'Lazio', esercizio: '2024/25', voce: 'Altri ricavi', codice_voce: 'ALTRI_RICAVI', valore: 3, stato_verifica: 'calcolato VA', note: 'Formula: x. ATTENZIONE: input non tutti verificati (RIC_TOT).' }));
