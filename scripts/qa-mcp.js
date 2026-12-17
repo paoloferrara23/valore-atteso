@@ -1,0 +1,135 @@
+// scripts/qa-mcp.js — QA del server MCP, senza rete e senza chiavi (dati simulati).
+// Uso: node scripts/qa-mcp.js
+'use strict';
+const assert = require('assert');
+const path = require('path');
+const { createMcp } = require(path.join(__dirname, '..', 'api', '_lib', 'mcp-server.js'));
+
+const CLUBS = [
+  { id: 1, slug: 'lazio', name: 'Lazio', full_name: 'S.S. Lazio S.p.A.', league: 'Serie A', country: 'Italia' },
+  { id: 2, slug: 'fiorentina', name: 'Fiorentina', full_name: 'ACF Fiorentina S.r.l.', league: 'Serie A', country: 'Italia' },
+  { id: 3, slug: 'hellas-verona', name: 'Hellas Verona', full_name: 'Hellas Verona Football Club S.p.A.', league: 'Serie A', country: 'Italia' },
+  { id: 4, slug: 'monza', name: 'Monza', full_name: 'AC Monza', league: 'Serie B', country: 'Italia' },
+];
+const base = { revenue_broadcast: null, revenue_commercial: null, revenue_matchday: null, player_trading_income: null, wages: null, amortization: null, ebitda: null, ebit: null, net_result: null, net_debt: null, equity: null, source_date: null, notes: null };
+const FIN = [
+  Object.assign({}, base, { club_id: 1, season: '2024-25', revenue_total: 146.04, ebitda: -16.82, source: 'Relazione finanziaria Lazio · perimetro: consolidato', verified: true, pnl: { perimetro: 'consolidato' } }),
+  Object.assign({}, base, { club_id: 2, season: '2024-25', revenue_total: 198.61, ebitda: 37.56, source: 'Bilancio Fiorentina · perimetro: separato', verified: true, pnl: null }),
+  Object.assign({}, base, { club_id: 3, season: '2024-25', revenue_total: 101.59, ebitda: null, source: 'Bilancio Verona · perimetro: separato', verified: true, pnl: {} }),
+  // Riga NON verificata: non deve mai uscire.
+  Object.assign({}, base, { club_id: 4, season: '2024-25', revenue_total: 999.99, source: 'bozza', verified: false, pnl: null }),
+];
+
+// Simula PostgREST abbastanza da rispettare il filtro verified=eq.true.
+async function sb(p) {
+  if (p.startsWith('clubs?')) return CLUBS;
+  if (p.startsWith('club_financials?')) return p.includes('verified=eq.true') ? FIN.filter((r) => r.verified) : FIN;
+  throw new Error('percorso inatteso ' + p);
+}
+
+(async () => {
+  const mcp = createMcp({ sb, ttlMs: 0 });
+  const call = (id, method, params) => mcp.handleMessage({ jsonrpc: '2.0', id, method, params });
+  const tool = async (name, args) => {
+    const r = await call(99, 'tools/call', { name, arguments: args });
+    return r;
+  };
+  const payload = (r) => r.result.structuredContent;
+  let n = 0;
+  const ok = (name, fn) => Promise.resolve().then(fn).then(() => { n++; console.log('ok   ' + name); }, (e) => { console.error('FAIL ' + name + ': ' + e.message); process.exitCode = 1; });
+
+  await ok('initialize: negozia la versione e annuncia gli strumenti', async () => {
+    const r = await call(1, 'initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 't', version: '1' } });
+    assert.strictEqual(r.result.protocolVersion, '2025-03-26');
+    assert.ok(r.result.capabilities.tools);
+    const r2 = await call(2, 'initialize', { protocolVersion: '1999-01-01' });
+    assert.strictEqual(r2.result.protocolVersion, '2025-06-18');
+  });
+
+  await ok('notifiche: nessuna risposta', async () => {
+    assert.strictEqual(await mcp.handleMessage({ jsonrpc: '2.0', method: 'notifications/initialized' }), null);
+  });
+
+  await ok('tools/list: quattro strumenti in sola lettura', async () => {
+    const r = await call(3, 'tools/list');
+    assert.deepStrictEqual(r.result.tools.map((t) => t.name), ['list_clubs', 'explain_metric', 'get_financials', 'compare']);
+    assert.ok(r.result.tools.every((t) => t.annotations.readOnlyHint === true && t.inputSchema.type === 'object'));
+  });
+
+  await ok('list_clubs: stagioni solo dalle righe verificate', async () => {
+    const p = payload(await tool('list_clubs', {}));
+    assert.deepStrictEqual(p.club.find((c) => c.slug === 'lazio').stagioni_verificate, ['2024-25']);
+    assert.deepStrictEqual(p.club.find((c) => c.slug === 'monza').stagioni_verificate, []);
+  });
+
+  await ok('get_financials: valori, perimetro e fonte', async () => {
+    const p = payload(await tool('get_financials', { club: 'lazio' }));
+    assert.strictEqual(p.valori.revenue_total, 146.04);
+    assert.strictEqual(p.perimetro, 'consolidato');
+    assert.ok(p.fonte.includes('Lazio'));
+    assert.strictEqual(p.valori.wages, null);
+    const f = payload(await tool('get_financials', { club: 'Fiorentina', season: '2024-25' }));
+    assert.strictEqual(f.perimetro, 'separato'); // letto dal testo della fonte
+  });
+
+  await ok('get_financials: nome con trattino e accenti', async () => {
+    const p = payload(await tool('get_financials', { club: 'Hellas Verona' }));
+    assert.strictEqual(p.slug, 'hellas-verona');
+  });
+
+  await ok('get_financials: riga non verificata non esce mai', async () => {
+    const r = await tool('get_financials', { club: 'Monza' });
+    const p = payload(r);
+    assert.strictEqual(p.disponibile, false);
+    assert.ok(!JSON.stringify(r).includes('999.99'));
+  });
+
+  await ok('get_financials: stagione assente e club sconosciuto', async () => {
+    const p = payload(await tool('get_financials', { club: 'Lazio', season: '2025-26' }));
+    assert.strictEqual(p.disponibile, false);
+    assert.deepStrictEqual(p.stagioni_verificate, ['2024-25']);
+    const r = await tool('get_financials', { club: 'Squadra Inventata' });
+    assert.strictEqual(r.result.isError, true);
+  });
+
+  await ok('compare: ordina, mette n.d. in fondo e avvisa sui perimetri misti', async () => {
+    const p = payload(await tool('compare', { clubs: ['Lazio', 'Fiorentina', 'Hellas Verona'], metric: 'ebitda' }));
+    assert.deepStrictEqual(p.classifica.map((x) => x.slug), ['fiorentina', 'lazio', 'hellas-verona']);
+    assert.strictEqual(p.classifica[2].valore, null);
+    assert.ok(p.avvertenze.some((a) => a.includes('perimetri non sono omogenei')));
+    assert.ok(p.avvertenze.some((a) => a.includes('non disponibile')));
+  });
+
+  await ok('compare: club non verificato resta senza numero', async () => {
+    const r = await tool('compare', { clubs: ['Lazio', 'Monza'], metric: 'revenue_total' });
+    assert.ok(!JSON.stringify(r).includes('999.99'));
+    assert.strictEqual(payload(r).classifica.find((x) => x.slug === 'monza').valore, null);
+  });
+
+  await ok('compare: parametri errati', async () => {
+    const r1 = await tool('compare', { clubs: ['Lazio'], metric: 'ebitda' });
+    assert.ok(r1.error && r1.error.code === -32602);
+    const r2 = await tool('compare', { clubs: ['Lazio', 'Fiorentina'], metric: 'inventata' });
+    assert.ok(r2.error && r2.error.code === -32602);
+  });
+
+  await ok('explain_metric: definizione e segno del debito', async () => {
+    const p = payload(await tool('explain_metric', { metric: 'net_debt' }));
+    assert.ok(p.definizione.includes('Positivo = debito netto'));
+  });
+
+  await ok('errori di protocollo', async () => {
+    assert.strictEqual((await call(5, 'metodo/inesistente')).error.code, -32601);
+    assert.strictEqual((await tool('non_esiste', {})).error.code, -32602);
+    assert.strictEqual((await mcp.handleMessage({ foo: 1 })).error.code, -32600);
+  });
+
+  await ok('guasto del database: messaggio generico, nessun dettaglio interno', async () => {
+    const bad = createMcp({ sb: async () => { throw new Error('connection string postgres://segreto'); }, ttlMs: 0 });
+    const r = await bad.handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'list_clubs', arguments: {} } });
+    assert.strictEqual(r.result.isError, true);
+    assert.ok(!JSON.stringify(r).includes('segreto'));
+  });
+
+  console.log(process.exitCode ? '\nQA MCP: FALLITA' : '\nQA MCP: ' + n + ' controlli superati');
+})();
