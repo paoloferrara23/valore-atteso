@@ -358,7 +358,8 @@
    Ogni numero ha fonte tracciabile nel campo `source`.
    ════════════════════════════════════════════════════════════ */
 let LIVE = false;
-let SEASON = '2024/25', SEASONS = [], RAW = null;
+let SEASON = '2024/25', SEASONS = [], RAW = null, LEAGUE = 'Serie A', LEAGUE_EMPTY = false;
+const LEAGUES = ['Serie A','Serie B','Serie C'];
 let CLUBS = {
   inter: {
     slug:'inter', name:'Inter', full:'F.C. Internazionale Milano', short:'IM',
@@ -568,6 +569,17 @@ function el(id){ return document.getElementById(id); }
 function setTheme(){}
 function render(){
   if(insightTimer){ clearInterval(insightTimer); insightTimer=null; }
+  if(LEAGUE_EMPTY){
+    el('nav').innerHTML = leaguePick()+seasonPick();
+    el('foot').innerHTML='<div class="foot-sub">'+LEAGUE+' · in arrivo</div>';
+    el('head').innerHTML='<div class="thead-c">'+LEAGUE+' · in arrivo</div>';
+    el('tabs').style.display='none';
+    el('stage').removeAttribute('role'); el('stage').removeAttribute('aria-labelledby');
+    setStage('<p style="padding:24px 4px;max-width:46ch;line-height:1.5">I bilanci dei club di '+LEAGUE+' non sono ancora in banca dati. Li aggiungiamo solo da documenti ufficiali dei club, club per club.</p>');
+    document.querySelectorAll('[data-season]').forEach(function(b){ b.onclick=function(){ SEASON=b.dataset.season; applySeason(); render(); }; });
+    document.querySelectorAll('[data-league]').forEach(function(b){ b.onclick=function(){ LEAGUE=b.dataset.league; mode='home'; applySeason(); render(); }; });
+    return;
+  }
   const ks=Object.keys(CLUBS);
   if(!CLUBS[cur]) cur=ks[0];
 
@@ -576,14 +588,14 @@ function render(){
     '<button type="button" class="nav-item vs'+(mode==='home'?' active':'')+'" data-go="home"'+(mode==='home'?' aria-current="true"':'')+'>'+
       '<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="20" x2="4" y2="11"/><line x1="10" y1="20" x2="10" y2="4"/><line x1="16" y1="20" x2="16" y2="8"/><line x1="20" y1="20" x2="20" y2="14"/></svg>'+
       'Classifica</button>'+
-    seasonPick()+'<div class="nav-cap">Club · bilanci '+SEASON+(ks.some(function(k){return CLUBS[k].nodata;})?' · '+ks.filter(function(k){return !CLUBS[k].nodata;}).length+' di '+ks.length+' disponibili':'')+'</div>'+
+    leaguePick()+seasonPick()+'<div class="nav-cap">Club · '+LEAGUE+' · bilanci '+SEASON+(ks.some(function(k){return CLUBS[k].nodata;})?' · '+ks.filter(function(k){return !CLUBS[k].nodata;}).length+' di '+ks.length+' disponibili':'')+'</div>'+
     ks.map(function(k){ const cl=CLUBS[k];
       var on=(mode==='club'&&k===cur);
       return '<button type="button" class="nav-item'+(on?' active':'')+'" data-club="'+k+'"'+(cl.nodata?' style="opacity:.5"':'')+'"'+(on?' aria-current="true"':'')+'>'+crest(cl,22)+'<span>'+cl.name+'</span></button>';
     }).join('');
 
   el('foot').innerHTML='<div class="foot-line"><span class="live-dot"></span>'+(LIVE?'Dati verificati · bilanci '+SEASON:'SNAPSHOT VERIFICATO')+'</div>'+
-    '<div class="foot-sub">'+ks.length+' club · Serie A 2026/27 · bilanci '+SEASON+'</div>';
+    '<div class="foot-sub">'+ks.length+' club · '+LEAGUE+(LEAGUE==='Serie A'?' 2026/27':'')+' · bilanci '+SEASON+'</div>';
 
   if(mode==='home'){
     setTheme();
@@ -627,6 +639,7 @@ function bind(){
   });
   document.querySelectorAll('[data-metric]').forEach(function(x){ x.onclick=function(){ metric=x.dataset.metric; paintPeers(true); }; });
   document.querySelectorAll('[data-season]').forEach(function(b){ b.onclick=function(){ SEASON=b.dataset.season; applySeason(); render(); }; });
+  document.querySelectorAll('[data-league]').forEach(function(b){ b.onclick=function(){ LEAGUE=b.dataset.league; mode='home'; applySeason(); render(); }; });
   document.querySelectorAll('[data-scroll]').forEach(function(x){ x.onclick=function(){ var t=el(x.dataset.scroll); if(t) t.scrollIntoView({behavior:prefersReduced?'auto':'smooth',block:'start'}); }; });
 }
 function scrollTop(){ window.scrollTo({top:0,behavior:prefersReduced?'auto':'smooth'}); }
@@ -635,7 +648,7 @@ function refocus(sel){ var t=document.querySelector(sel); if(t) t.focus({prevent
 /* ── header bars ── */
 function termHead(){
   return '<div class="thead"><div class="thead-l"><span class="live-dot"></span> Valore Atteso · Club Intelligence</div>'+
-    '<div class="thead-c">Classifica · Serie A 2026/27 · bilanci '+SEASON+'</div>'+
+    '<div class="thead-c">Classifica · '+LEAGUE+(LEAGUE==='Serie A'?' 2026/27':'')+' · bilanci '+SEASON+'</div>'+
     '<div class="thead-r">● Verificato</div></div>';
 }
 function clubHead(c){
@@ -692,7 +705,7 @@ function heroHTML(ks){
     '<div class="hero-trust">'+
       '<span class="trust">'+ico('doc')+'<span><b>Bilanci ufficiali</b> depositati</span></span>'+
       '<span class="trust">'+ico('search')+'<span>Ogni numero <b>tracciabile</b></span></span>'+
-      '<span class="trust">'+ico('scale')+'<span><b>'+ks.length+' club</b> · Serie A 2026/27, bilanci '+SEASON+'</span></span>'+
+      '<span class="trust">'+ico('scale')+'<span><b>'+ks.length+' club</b> · '+LEAGUE+(LEAGUE==='Serie A'?' 2026/27':'')+', bilanci '+SEASON+'</span></span>'+
     '</div>'+
     '<div class="hero-cta">'+
       '<button class="btn-primary" data-scroll="peersAnchor">Esplora la classifica ↓</button>'+
@@ -713,7 +726,7 @@ function stepsHTML(){
 function peersShellHTML(ks){
   const chips = METRICS.map(function(m){ var on=m.key===metric; return '<button type="button" role="tab" class="chip'+(on?' active':'')+'" id="chip-'+m.key+'" data-metric="'+m.key+'" aria-selected="'+on+'" aria-controls="peersBody" tabindex="'+(on?0:-1)+'">'+m.short+'</button>'; }).join('');
   return '<div id="peersAnchor"></div>'+
-    '<h2 class="sec-label">Classifica Serie A · scegli la metrica</h2>'+
+    '<h2 class="sec-label">Classifica '+LEAGUE+' · scegli la metrica</h2>'+
     '<div class="peers-head"><div class="chips" role="tablist" aria-label="Metrica della classifica">'+chips+'</div><div class="pmeta" id="metricNote"></div></div>'+
     '<div id="metricVerdict" style="font-family:var(--sans);font-size:13px;color:var(--txt2);line-height:1.55;margin:2px 0 16px;padding:11px 14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--inter-cyan);border-radius:8px"></div>'+
     '<div class="ptable" id="peersBody" role="tabpanel"></div>'+
@@ -1160,6 +1173,13 @@ function buildClub(cl, fin, deals){
   };
 }
 function normSeason(x){ return String(x||'').replace('-','/'); }
+function leaguePick(){
+  if(!LIVE) return '';
+  return '<div class="nav-cap">Campionato</div><div role="group" aria-label="Campionato" style="display:flex;gap:6px;padding:0 12px 10px;flex-wrap:wrap">'+
+    LEAGUES.map(function(lg){ var on=(lg===LEAGUE);
+      return '<button type="button" class="nav-item league-btn'+(on?' active':'')+'" data-league="'+lg+'" aria-pressed="'+on+'" style="width:auto;padding:6px 10px"><span>'+lg.replace('Serie ','')+'</span></button>';
+    }).join('')+'</div>';
+}
 function seasonPick(){
   if(SEASONS.length<2) return '';
   return '<div class="nav-cap">Stagione</div><div role="group" aria-label="Stagione del bilancio" style="display:flex;gap:6px;padding:0 12px 10px;flex-wrap:wrap">'+
@@ -1170,7 +1190,10 @@ function seasonPick(){
 function applySeason(){
   if(!RAW) return;
   const out = {};
-  RAW.clubs.forEach(function(cl){
+  const inLeague = RAW.clubs.filter(function(cl){ return (cl.league||'Serie A')===LEAGUE; });
+  LEAGUE_EMPTY = inLeague.length===0;
+  if(LEAGUE_EMPTY) return;
+  inLeague.forEach(function(cl){
     const rows = (RAW.fins||[]).filter(function(x){ return x.club_id===cl.id; });
     const dl  = (RAW.deals||[]).filter(function(x){ return x.club_id===cl.id; });
     const fin = rows.find(function(x){ return x.verified===true && normSeason(x.season)===SEASON; });
