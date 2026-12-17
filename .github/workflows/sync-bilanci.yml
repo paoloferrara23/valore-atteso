@@ -1,0 +1,45 @@
+name: Sync banca dati bilanci
+
+# Copia il foglio Google «VA Banca dati bilanci» (schede Dati e Fonti) nelle tabelle Supabase
+# bilanci_voci e bilanci_documenti. Il foglio è la fonte di verità: si modifica solo lì.
+# Se qualcosa non torna (colonne cambiate, errori nei dati, troppe cancellazioni) non scrive nulla e fallisce:
+# GitHub manda l'email di errore del workflow.
+
+on:
+  schedule:
+    - cron: '17 * * * *'  # ogni ora, al minuto 17
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Prova a secco (non scrive)'
+        type: boolean
+        default: true
+
+concurrency:
+  group: sync-bilanci
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Finché il service account Google non è configurato il workflow salta in silenzio, senza email di errore.
+      HAS_SA: ${{ secrets.GOOGLE_SA_JSON != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Controlla la logica (dati simulati)
+        if: env.HAS_SA == 'true'
+        run: node scripts/qa-sync-bilanci.js
+      - name: Sincronizza
+        if: env.HAS_SA == 'true'
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then node scripts/sync-bilanci.js; else node scripts/sync-bilanci.js --apply; fi
