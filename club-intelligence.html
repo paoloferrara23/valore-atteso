@@ -577,7 +577,7 @@ function render(){
     el('tabs').style.display='none';
     el('stage').removeAttribute('role'); el('stage').removeAttribute('aria-labelledby');
     setStage('<p style="padding:24px 4px;max-width:46ch;line-height:1.5">I bilanci dei club di '+LEAGUE+' non sono ancora in banca dati. Li aggiungiamo solo da documenti ufficiali dei club, club per club.</p>');
-    document.querySelectorAll('[data-season]').forEach(function(b){ b.onclick=function(){ SEASON=b.dataset.season; applySeason(); render(); }; });
+    var ss=document.getElementById('season-sel'); if(ss) ss.onchange=function(){ SEASON=ss.value; applySeason(); render(); };
     document.querySelectorAll('[data-league]').forEach(function(b){ b.onclick=function(){ LEAGUE=b.dataset.league; mode='home'; applySeason(); render(); }; });
     return;
   }
@@ -639,7 +639,7 @@ function bind(){
     };
   });
   document.querySelectorAll('[data-metric]').forEach(function(x){ x.onclick=function(){ metric=x.dataset.metric; paintPeers(true); }; });
-  document.querySelectorAll('[data-season]').forEach(function(b){ b.onclick=function(){ SEASON=b.dataset.season; applySeason(); render(); }; });
+  var ss=document.getElementById('season-sel'); if(ss) ss.onchange=function(){ SEASON=ss.value; applySeason(); render(); };
   document.querySelectorAll('[data-league]').forEach(function(b){ b.onclick=function(){ LEAGUE=b.dataset.league; mode='home'; applySeason(); render(); }; });
   document.querySelectorAll('[data-scroll]').forEach(function(x){ x.onclick=function(){ var t=el(x.dataset.scroll); if(t) t.scrollIntoView({behavior:prefersReduced?'auto':'smooth',block:'start'}); }; });
 }
@@ -1183,11 +1183,10 @@ function leaguePick(){
 }
 function seasonPick(){
   if(SEASONS.length<2) return '';
-  
-  return '<div class="nav-cap">Stagione</div><div role="group" aria-label="Stagione del bilancio" style="display:flex;gap:6px;padding:0 12px 10px;flex-wrap:wrap">'+
-    SEASONS.map(function(se){ var on=(se===SEASON);
-      return '<button type="button" class="nav-item season-btn'+(on?' active':'')+'" data-season="'+se+'" aria-pressed="'+on+'" style="width:auto;padding:6px 10px"><span>'+se+(se===CURRENT_SEASON?' · in corso':'')+'</span></button>';
-    }).join('')+'</div>';
+  return '<div class="nav-cap"><label for="season-sel">Stagione</label></div><div style="padding:0 12px 10px">'+
+    '<select id="season-sel" aria-label="Stagione del bilancio" style="width:100%;padding:8px 10px;font:inherit;border-radius:6px;border:1px solid rgba(128,128,128,.4);background:inherit;color:inherit">'+
+    SEASONS.map(function(se){ return '<option value="'+se+'"'+(se===SEASON?' selected':'')+'>'+se+(se===CURRENT_SEASON?' · in corso':'')+'</option>'; }).join('')+
+    '</select></div>';
 }
 function applySeason(){
   if(!RAW) return;
