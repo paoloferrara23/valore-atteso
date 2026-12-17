@@ -576,10 +576,10 @@ function render(){
     '<button type="button" class="nav-item vs'+(mode==='home'?' active':'')+'" data-go="home"'+(mode==='home'?' aria-current="true"':'')+'>'+
       '<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="20" x2="4" y2="11"/><line x1="10" y1="20" x2="10" y2="4"/><line x1="16" y1="20" x2="16" y2="8"/><line x1="20" y1="20" x2="20" y2="14"/></svg>'+
       'Classifica</button>'+
-    seasonPick()+'<div class="nav-cap">Club · bilanci '+SEASON+'</div>'+
+    seasonPick()+'<div class="nav-cap">Club · bilanci '+SEASON+(ks.some(function(k){return CLUBS[k].nodata;})?' · '+ks.filter(function(k){return !CLUBS[k].nodata;}).length+' di '+ks.length+' disponibili':'')+'</div>'+
     ks.map(function(k){ const cl=CLUBS[k];
       var on=(mode==='club'&&k===cur);
-      return '<button type="button" class="nav-item'+(on?' active':'')+'" data-club="'+k+'"'+(on?' aria-current="true"':'')+'>'+crest(cl,22)+'<span>'+cl.name+'</span></button>';
+      return '<button type="button" class="nav-item'+(on?' active':'')+'" data-club="'+k+'"'+(cl.nodata?' style="opacity:.5"':'')+'"'+(on?' aria-current="true"':'')+'>'+crest(cl,22)+'<span>'+cl.name+'</span></button>';
     }).join('');
 
   el('foot').innerHTML='<div class="foot-line"><span class="live-dot"></span>'+(LIVE?'Dati verificati · bilanci '+SEASON:'SNAPSHOT VERIFICATO')+'</div>'+
@@ -1177,7 +1177,8 @@ function applySeason(){
     if(fin){ out[cl.slug] = buildClub(cl, fin, dl); return; }
     // Nessun bilancio verificato per questa stagione: il club compare con n/d, mai con numeri di un'altra stagione.
     const nd = rows.find(function(x){ return normSeason(x.season)===SEASON; }) || {};
-    const c = buildClub(cl, {season:SEASON, source:nd.source||'', notes:nd.notes||('Bilancio '+SEASON+' non ancora in banca dati')}, dl);
+    const avail = rows.filter(function(x){ return x.verified===true; }).map(function(x){ return normSeason(x.season); }).filter(function(v,i,a){ return a.indexOf(v)===i; });
+    const c = buildClub(cl, {season:SEASON, source:nd.source||'', notes:(nd.notes && !/^bilancio non ancora in banca dati$/i.test(nd.notes) ? nd.notes : ('Bilancio '+SEASON+' non ancora in banca dati.'+(avail.length?' Disponibile per '+avail.join(' e ')+': scegli la stagione nel menu a sinistra.':'')))}, dl);
     c.nodata = true;
     out[cl.slug] = c;
   });
