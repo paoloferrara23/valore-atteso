@@ -17,4 +17,5 @@
 ## Note
 - Unità: milioni di euro negli strumenti gratuiti; i valori di dettaglio riportano la propria unità.
 - Perimetro: consolidato e separato non vanno confrontati direttamente.
+- Condizioni d'uso: https://www.valoreatteso.com/mcp#condizioni (elaborazioni non ufficiali, nessuna garanzia, nessuna consulenza, vietata l'estrazione in blocco).
 - Contatti: info@valoreatteso.com
