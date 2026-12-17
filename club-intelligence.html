@@ -1190,19 +1190,21 @@ function seasonPick(){
 function applySeason(){
   if(!RAW) return;
   const out = {};
-  const inLeague = RAW.clubs.filter(function(cl){ return (cl.league||'Serie A')===LEAGUE; });
+  // Il campionato di un club dipende dalla stagione: lo dice la riga del bilancio (club_financials.league), altrimenti il campionato del club.
+  function leagueOf(cl){ var r=(RAW.fins||[]).find(function(x){ return x.club_id===cl.id && normSeason(x.season)===SEASON && x.league; }); return r ? r.league : (cl.league||'Serie A'); }
+  const inLeague = RAW.clubs.filter(function(cl){ return leagueOf(cl)===LEAGUE; });
   LEAGUE_EMPTY = inLeague.length===0;
   if(LEAGUE_EMPTY) return;
   inLeague.forEach(function(cl){
     const rows = (RAW.fins||[]).filter(function(x){ return x.club_id===cl.id; });
     const dl  = (RAW.deals||[]).filter(function(x){ return x.club_id===cl.id; });
     const fin = rows.find(function(x){ return x.verified===true && normSeason(x.season)===SEASON; });
-    if(fin){ out[cl.slug] = buildClub(cl, fin, dl); return; }
+    if(fin){ out[cl.slug] = buildClub(cl, fin, dl); out[cl.slug].league = LEAGUE; return; }
     // Nessun bilancio verificato per questa stagione: il club compare con n/d, mai con numeri di un'altra stagione.
     const nd = rows.find(function(x){ return normSeason(x.season)===SEASON; }) || {};
     const avail = rows.filter(function(x){ return x.verified===true; }).map(function(x){ return normSeason(x.season); }).filter(function(v,i,a){ return a.indexOf(v)===i; });
     const c = buildClub(cl, {season:SEASON, source:nd.source||'', notes:(nd.notes && !/^bilancio non ancora in banca dati$/i.test(nd.notes) ? nd.notes : ('Bilancio '+SEASON+' non ancora in banca dati.'+(avail.length?' Disponibile per '+avail.join(' e ')+': scegli la stagione nel menu a sinistra.':'')))}, dl);
-    c.nodata = true;
+    c.nodata = true; c.league = LEAGUE;
     out[cl.slug] = c;
   });
   CLUBS = out;
