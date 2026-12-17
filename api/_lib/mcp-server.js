@@ -124,8 +124,12 @@ function createMcp(opts) {
     const names = [...new Set(rows.map((r) => r.club))];
     return names.find((c) => norm(c) === n) || names.find((c) => norm(c).includes(n) || n.includes(norm(c))) || null;
   }
+  // «2024/25 (esercizio solare 2025)» è la stagione 2024/25: la parte tra parentesi è il periodo coperto.
+  // Le etichette che non iniziano con una stagione (es. «31/12/2024 (SUPERATO come 2024/25)») sono righe superate.
+  const seasonKey = (e) => { const m = /^(\d{4}\/\d{2})(?!\d)/.exec(String(e || '').trim()); return m ? m[1] : null; };
+  const periodoCoperto = (e) => { const m = /\(([^)]*)\)\s*$/.exec(String(e || '')); return m ? m[1] : null; };
   function seasonsOfPrivate(rows, club) {
-    return [...new Set(rows.filter((r) => r.club === club).map((r) => r.esercizio))].sort().reverse();
+    return [...new Set(rows.filter((r) => r.club === club).map((r) => seasonKey(r.esercizio)).filter(Boolean))].sort().reverse();
   }
   function lineItem(r) {
     return {
@@ -307,7 +311,7 @@ function createMcp(opts) {
       if (!club) throw toolError('Club non trovato: ' + args.club);
       const seasons = seasonsOfPrivate(voci, club);
       const season = normSeason(args.season) || seasons[0];
-      let rows = voci.filter((r) => r.club === club && r.esercizio === season);
+      let rows = voci.filter((r) => r.club === club && seasonKey(r.esercizio) === season);
       if (args.perimetro) rows = rows.filter((r) => norm(r.perimetro).startsWith(norm(args.perimetro)));
       if (Array.isArray(args.codici) && args.codici.length) { const set = new Set(args.codici.map((c) => String(c).toUpperCase())); rows = rows.filter((r) => set.has(String(r.codice_voce).toUpperCase())); }
       if (!rows.length) return { club, stagione: season, disponibile: false, stagioni_presenti: seasons, motivo: 'Nessuna voce per questa combinazione.' };
@@ -317,6 +321,7 @@ function createMcp(opts) {
       rows.filter((r) => !mostrabile(r) && r.stato_verifica !== 'non disponibile').forEach((r) => { const k = r.stato_verifica === 'calcolato VA' ? 'calcolato VA su voci non verificate' : r.stato_verifica; omesse[k] = (omesse[k] || 0) + 1; });
       return {
         club, stagione: season, disponibile: true,
+        periodo_coperto: [...new Set(visibili.map((r) => periodoCoperto(r.esercizio)).filter(Boolean))],
         perimetri: [...new Set(visibili.map((r) => r.perimetro))],
         sezioni: riclassifica(visibili.map(lineItem)),
         voci_totali: visibili.length,
@@ -337,7 +342,7 @@ function createMcp(opts) {
       if (found.length < 2) throw toolError('Servono almeno due club riconosciuti. Non trovati: ' + missing.join(', '));
       const season = normSeason(args.season) || found.flatMap((c) => seasonsOfPrivate(voci, c)).sort().reverse()[0];
       const righe = found.map((c) => {
-        let rows = voci.filter((r) => r.club === c && r.esercizio === season && String(r.codice_voce).toUpperCase() === codice);
+        let rows = voci.filter((r) => r.club === c && seasonKey(r.esercizio) === season && String(r.codice_voce).toUpperCase() === codice);
         if (args.perimetro) rows = rows.filter((r) => norm(r.perimetro).startsWith(norm(args.perimetro)));
         const r = rows.find(mostrabile);
         if (!r) {
@@ -366,14 +371,17 @@ function createMcp(opts) {
       const club = findPrivateClub(docs.concat(voci), args.club);
       if (!club) throw toolError('Club non trovato: ' + args.club);
       const season = normSeason(args.season);
-      const rows = docs.filter((d) => d.club === club && (!season || d.esercizio === season));
+      const docSeason = new Map();
+      voci.forEach((v) => { const k = seasonKey(v.esercizio); if (k && v.id_documento && !docSeason.has(v.id_documento)) docSeason.set(v.id_documento, k); });
+      const seasonOfDoc = (d) => docSeason.get(d.id_documento) || seasonKey(d.esercizio) || null;
+      const rows = docs.filter((d) => d.club === club && (!season || seasonOfDoc(d) === season));
       // Prima i documenti con i dati (ESEF, relazione finanziaria, bilancio), poi revisione e verbali.
       const prio = (d) => { const t = norm(d.tipo_documento); return /esef|xbrl/.test(t) ? 0 : /relazione finanziaria|rfa|bilancio/.test(t) ? 1 : /revisione/.test(t) ? 2 : 3; };
       const sorted = rows.slice().sort((a, b) => prio(a) - prio(b) || String(b.esercizio).localeCompare(String(a.esercizio)));
       return {
         club, stagione: season || 'tutte', documenti_totali: sorted.length,
         documenti: sorted.map((d) => {
-          return { id_documento: d.id_documento, stagione: d.esercizio, data_chiusura: d.data_chiusura, tipo: d.tipo_documento, perimetro: d.perimetro, principi_contabili: d.principi_contabili, emittente: d.societa_emittente, fonte: d.fonte, url: d.url, nota: d.nota_pubblica || null, formato: /scansion|solo immagine|immagine/i.test(d.nota_pubblica || '') ? 'scansione (testo estratto con OCR e riletto)' : 'testuale', contiene_dati_di_bilancio: prio(d) <= 1 };
+          return { id_documento: d.id_documento, stagione: seasonOfDoc(d), periodo_coperto: periodoCoperto(d.esercizio) || (d.data_chiusura ? 'chiusura al ' + d.data_chiusura : null), data_chiusura: d.data_chiusura, tipo: d.tipo_documento, perimetro: d.perimetro, principi_contabili: d.principi_contabili, emittente: d.societa_emittente, fonte: d.fonte, url: d.url, nota: d.nota_pubblica || null, formato: /scansion|solo immagine|immagine/i.test(d.nota_pubblica || '') ? 'scansione (testo estratto con OCR e riletto)' : 'testuale', contiene_dati_di_bilancio: prio(d) <= 1 };
         }),
         suggerimento: 'Per i valori usa get_line_items (voce, pagina e doppia lettura già inclusi) o compare_line_items; i documenti servono per verificare la fonte.',
       };
