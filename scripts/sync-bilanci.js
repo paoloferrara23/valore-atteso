@@ -115,7 +115,7 @@ function mapDocumento(o, errors) {
     id_documento: txt(o.id_documento), club: txt(o.club), esercizio: txt(o.esercizio), data_chiusura: d.value === undefined ? null : d.value,
     tipo_documento: txt(o.tipo_documento), perimetro: txt(o.perimetro), principi_contabili: txt(o.principi_contabili),
     societa_emittente: txt(o.societa_emittente), fonte: txt(o.fonte), url: txt(o.url), nome_file_drive: txt(o.nome_file_drive),
-    link_drive: txt(o.link_drive), stato_approvazione: txt(o.stato_approvazione), note: txt(o.note),
+    link_drive: txt(o.link_drive), stato_approvazione: txt(o.stato_approvazione), note: txt(o.note), nota_pubblica: txt(o.nota_pubblica),
   };
 }
 
