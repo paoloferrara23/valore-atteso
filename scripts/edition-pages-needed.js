@@ -5,7 +5,7 @@
 // Rete di sicurezza per quando l'avvio dalla Control Room (token GitHub) non funziona.
 const fs = require('fs');
 const path = require('path');
-const { fetchEditions, slug } = require('./generate-edition-pages.js');
+const { fetchEditions, slug, seoMeta, esc } = require('./generate-edition-pages.js');
 const { contentHash } = require('../api/_lib/content-hash');
 
 const ROOT = path.join(__dirname, '..');
@@ -20,7 +20,12 @@ async function needed() {
     const html = fs.readFileSync(path.join(ROOT, slug(e.num) + '.html'), 'utf8');
     const m = html.match(/<meta name="va-content-hash" content="([0-9a-f]+)"/);
     return !m || m[1] !== contentHash(e);
-  });
+  }).concat(editions.filter(e => {
+    // Titolo e descrizione SEO cambiati dopo l'ultima generazione: la pagina deve avere i valori attuali.
+    const html = fs.readFileSync(path.join(ROOT, slug(e.num) + '.html'), 'utf8');
+    const seo = seoMeta(e);
+    return !html.includes('<title>' + esc(seo.title) + '</title>') || !html.includes('<meta name="description" content="' + esc(seo.description) + '">');
+  }));
   if (stale.length) return { run: true, why: 'testo cambiato: ' + stale.map(e => '#' + e.num).join(', ') };
   const latest = editions.reduce((a, b) => (parseInt(b.num, 10) > parseInt(a.num, 10) ? b : a));
   let archivio = '';

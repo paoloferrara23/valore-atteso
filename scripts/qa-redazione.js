@@ -397,6 +397,33 @@ process.argv.slice(2).forEach(file => {
   t('pagina edizione: il titolo della scheda non ha trattini lunghi', !/<title>[^<]*[\u2014\u2013]/.test(html));
 }
 
+{ // pagina edizione: metadati SEO da seo_title / seo_description, con ripiego sul comportamento di sempre
+  const { buildEditionHtml } = require('./generate-edition-pages.js');
+  const meta = (html, re) => (html.match(re) || [])[1];
+  const T = /<title>([^<]*)<\/title>/, D = /<meta name="description" content="([^"]*)">/;
+  const OT = /<meta property="og:title" content="([^"]*)">/, OD = /<meta property="og:description" content="([^"]*)">/;
+  const TT = /<meta name="twitter:title" content="([^"]*)">/, TD = /<meta name="twitter:description" content="([^"]*)">/;
+  const plain = Object.assign(clone(base), { num: '031', date: '2026-12-01' });
+  const seo = Object.assign(clone(plain), { seo_title: 'Bilanci Serie A: Inter in utile, Milan e Juve in rosso', seo_description: 'Inter in utile di \u20ac22,7M & Milan in rosso. "Quanto pesano" stadio e diritti TV.' });
+  const hp = buildEditionHtml(plain, {}), hs = buildEditionHtml(seo, {});
+  t('seo: senza seo_title il <title> resta «titolo · Valore Atteso #NN»', meta(hp, T) === plain.title.replace(/&/g, '&amp;') + ' \u00b7 Valore Atteso #031' || meta(hp, T).endsWith(' \u00b7 Valore Atteso #031'));
+  t('seo: senza seo_title og:title e twitter:title restano il titolo', meta(hp, OT) === meta(hp, TT) && !!meta(hp, OT) && !/Valore Atteso #/.test(meta(hp, OT)));
+  t('seo: senza seo_description la description resta quella di sempre (sottotitolo)', meta(hp, D) === meta(hp, OD) && meta(hp, OD) === meta(hp, TD) && !!meta(hp, D));
+  t('seo: con seo_title il <title> è il valore così com\'è, senza «· Valore Atteso #NN»', meta(hs, T) === seo.seo_title);
+  t('seo: og:title e twitter:title usano seo_title', meta(hs, OT) === seo.seo_title && meta(hs, TT) === seo.seo_title);
+  const escd = seo.seo_description.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  t('seo: description, og:description e twitter:description usano seo_description (con escape)', meta(hs, D) === escd && meta(hs, OD) === escd && meta(hs, TD) === escd);
+  const h1 = h => (h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1];
+  const subs = h => (h.match(/<p class="sub(?:-light)?">([\s\S]*?)<\/p>/) || [])[1];
+  t('seo: H1 e sottotitolo visibili restano title e subtitle', h1(hs) === h1(hp) && subs(hs) === subs(hp) && !!h1(hp));
+  const blank = Object.assign(clone(plain), { seo_title: '  ', seo_description: '' });
+  const hb = buildEditionHtml(blank, {});
+  t('seo: valori vuoti o solo spazi = ripiego su titolo e descrizione attuali', meta(hb, T) === meta(hp, T) && meta(hb, D) === meta(hp, D));
+  t('seo: null = ripiego', meta(buildEditionHtml(Object.assign(clone(plain), { seo_title: null, seo_description: null }), {}), T) === meta(hp, T));
+  const strip = h => h.replace(/<title>[\s\S]*?<\/title>/, '').replace(/<meta (?:name="description"|property="og:(?:title|description)"|name="twitter:(?:title|description)") content="[^"]*">/g, '');
+  t('seo: il resto della pagina è identico (cambiano solo i 6 metadati)', strip(hp) === strip(hs));
+}
+
 console.log(rows.join('\n'));
 console.log(`\n${pass} ok, ${fail} falliti`);
 process.exit(fail ? 1 : 0);
