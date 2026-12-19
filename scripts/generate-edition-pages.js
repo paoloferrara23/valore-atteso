@@ -167,6 +167,20 @@ function metaDescription(ed) {
   return clean.length > 155 ? clean.slice(0, 152).trim() + '…' : clean;
 }
 
+// Metadati per i motori di ricerca e le anteprime social (title, og:title, twitter:title, description, og:description,
+// twitter:description). Se editions.seo_title / seo_description sono valorizzati si usano così come sono (niente
+// «· Valore Atteso #NN» in coda); altrimenti resta il comportamento di sempre. Il testo visibile (H1, sottotitolo)
+// legge sempre title e subtitle.
+function seoMeta(ed) {
+  const own = v => (typeof v === 'string' && v.trim()) ? v.trim() : '';
+  const seoTitle = own(ed.seo_title), seoDesc = own(ed.seo_description);
+  return {
+    title: seoTitle || `${ed.title} · Valore Atteso #${ed.num}`,
+    ogTitle: seoTitle || ed.title,
+    description: seoDesc || metaDescription(ed),
+  };
+}
+
 function slug(num) {
   const n = parseInt(num, 10);
   return 'edizione-' + (Number.isFinite(n) ? n : String(num));
@@ -209,7 +223,8 @@ const SUB_ON_NAVY_MAX = 135;
 // nav = { prev, next }: edizione precedente (più vecchia) e successiva (più recente), se esistono.
 function buildEditionHtml(ed, nav = {}) {
   const url = SITE + '/' + slug(ed.num);
-  const desc = metaDescription(ed);
+  const desc = metaDescription(ed); // JSON-LD: invariato
+  const seo = seoMeta(ed);
   const sections = Array.isArray(ed.sections) ? ed.sections : [];
   const og = ogImageFor(ed);
   const ogUrl = og || `${SITE}/og.png`;
@@ -310,19 +325,19 @@ function buildEditionHtml(ed, nav = {}) {
 <meta charset="UTF-8">
 <link rel="preload" href="/fonts/playfair-display-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(ed.title)} · Valore Atteso #${esc(ed.num)}</title>
+<title>${esc(seo.title)}</title>
 <meta name="va-content-hash" content="${contentHash(ed)}">
-<meta name="description" content="${esc(desc)}">
+<meta name="description" content="${esc(seo.description)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
-<meta property="og:title" content="${esc(ed.title)}">
-<meta property="og:description" content="${esc(desc)}">
+<meta property="og:title" content="${esc(seo.ogTitle)}">
+<meta property="og:description" content="${esc(seo.description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:site_name" content="Valore Atteso">
 <meta property="article:published_time" content="${esc(iso || ed.date)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(ed.title)}">
-<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:title" content="${esc(seo.ogTitle)}">
+<meta name="twitter:description" content="${esc(seo.description)}">
 <meta property="og:image" content="${ogUrl}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -803,7 +818,14 @@ async function fetchEditions() {
   if (!base || !key) throw new Error('SUPABASE_URL / SUPABASE_KEY mancanti');
   const url = base + '/rest/v1/editions?published=eq.true&order=num.desc'
     + '&select=num,title,subtitle,date,tags,opener,sections';
-  const r = await fetch(url, { headers: { apikey: key, Authorization: 'Bearer ' + key } });
+  const headers = { apikey: key, Authorization: 'Bearer ' + key };
+  // seo_title e seo_description: se la chiave in uso non può leggerle (grant mancante) si ripiega sulle colonne di
+  // sempre, così la generazione delle pagine non si ferma e i metadati restano quelli attuali.
+  let r = await fetch(url + ',seo_title,seo_description', { headers });
+  if (!r.ok && (r.status === 400 || r.status === 401 || r.status === 403)) {
+    console.warn('[generate-edition-pages] seo_title/seo_description non leggibili (' + r.status + '): metadati attuali');
+    r = await fetch(url, { headers });
+  }
   if (!r.ok) throw new Error('Supabase ' + r.status + ' ' + (await r.text()));
   return r.json();
 }
@@ -830,7 +852,7 @@ async function main() {
   console.log(`[generate-edition-pages] ${written} pagine edizione + sitemap.xml (${valid.length} URL edizioni)` + (home ? ` + KPI home dalla #${home}` : ''));
 }
 
-module.exports = { buildEditionHtml, buildSitemap, teaser, metaDescription, slug, buildHomeKpi, homeKpis, updateHome, fetchEditions, isoDate, buildArchiveCards, updateArchive, terminalRows, buildTerminal, updateTerminal, validateConfronto, buildConfronto, updateConfronto };
+module.exports = { seoMeta, esc, buildEditionHtml, buildSitemap, teaser, metaDescription, slug, buildHomeKpi, homeKpis, updateHome, fetchEditions, isoDate, buildArchiveCards, updateArchive, terminalRows, buildTerminal, updateTerminal, validateConfronto, buildConfronto, updateConfronto };
 
 if (require.main === module) {
   main().catch(e => { console.error(e); process.exit(1); });
