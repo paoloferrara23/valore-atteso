@@ -1,0 +1,26 @@
+{
+  "serverInfo": {
+    "name": "valore-atteso",
+    "title": "Valore Atteso",
+    "version": "1.0.0"
+  },
+  "description": "Bilanci ufficiali dei club di calcio italiani, riclassificati, con documento e pagina di ogni voce. Solo valori verificati; un dato mancante non viene stimato.",
+  "websiteUrl": "https://www.valoreatteso.com/mcp",
+  "transport": { "type": "streamable-http", "url": "https://www.valoreatteso.com/api/mcp" },
+  "authentication": {
+    "required": false,
+    "schemes": ["bearer"],
+    "description": "Facoltativa: header Authorization: Bearer <chiave API> solo per gli strumenti riservati. Senza chiave funzionano i 4 strumenti gratuiti."
+  },
+  "tools": [
+    { "name": "list_clubs", "description": "Elenca i club di calcio italiani coperti e le stagioni con un bilancio verificato." },
+    { "name": "explain_metric", "description": "Spiega cosa misura una voce di bilancio (per esempio ebitda o net_debt) e la convenzione dei segni." },
+    { "name": "get_financials", "description": "Voci di bilancio verificate di un club per una stagione, con perimetro, fonte e note." },
+    { "name": "compare", "description": "Confronta più club su una voce nella stessa stagione, segnalando perimetri non omogenei." },
+    { "name": "get_line_items", "description": "Riservato (chiave API): tutte le voci di un club con documento, pagina e principi contabili." },
+    { "name": "compare_line_items", "description": "Riservato (chiave API): una voce confrontata tra club, con la fonte di ogni valore." },
+    { "name": "get_sources", "description": "Riservato (chiave API): i documenti ufficiali da cui sono lette le voci di un club." }
+  ],
+  "resources": [],
+  "prompts": []
+}

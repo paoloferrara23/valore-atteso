@@ -8,6 +8,26 @@
 - Strumenti gratuiti: list_clubs, explain_metric, get_financials, compare.
 - Strumenti riservati (chiave API): get_line_items, compare_line_items, get_sources. Chiave su richiesta a info@valoreatteso.com.
 
+## Bilanci per club (pagine testuali)
+- [Tutti i bilanci in una tabella](https://www.valoreatteso.com/bilanci): ricavi, costo del personale, risultato netto e debito netto, con fonte e perimetro.
+<!-- va:bilanci:start -->
+- [Bilancio Inter 2024/25](https://www.valoreatteso.com/bilanci/inter): ricavi 567,0 mln €, risultato netto 35,4 mln €, consolidato.
+- [Bilancio Juventus 2025/26](https://www.valoreatteso.com/bilanci/juventus): ricavi 474,7 mln €, risultato netto -66,0 mln €, consolidato.
+- [Bilancio Napoli 2024/25](https://www.valoreatteso.com/bilanci/napoli): ricavi 290,8 mln €, risultato netto -21,4 mln €, separato.
+- [Bilancio AS Roma 2024/25](https://www.valoreatteso.com/bilanci/as-roma): ricavi 270,2 mln €, risultato netto -53,9 mln €, consolidato.
+- [Bilancio AC Milan 2024/25](https://www.valoreatteso.com/bilanci/milan): ricavi 494,5 mln €, risultato netto 2,9 mln €, consolidato.
+- [Bilancio Atalanta 2024/25](https://www.valoreatteso.com/bilanci/atalanta): ricavi 320,8 mln €, risultato netto 37,9 mln €, consolidato.
+- [Bilancio Lazio 2024/25](https://www.valoreatteso.com/bilanci/lazio): ricavi 146,04 mln €, risultato netto -17,16 mln €, consolidato.
+- [Bilancio Genoa 2024/25](https://www.valoreatteso.com/bilanci/genoa): ricavi 128,0 mln €, risultato netto -32,61 mln €, consolidato.
+- [Bilancio Parma 2024/25](https://www.valoreatteso.com/bilanci/parma): ricavi 125,57 mln €, risultato netto -1,38 mln €, consolidato.
+- [Bilancio Fiorentina 2024/25](https://www.valoreatteso.com/bilanci/fiorentina): ricavi 198,61 mln €, risultato netto -23,23 mln €, separato.
+- [Bilancio Torino 2024/25](https://www.valoreatteso.com/bilanci/torino): ricavi 122,5 mln €, risultato netto -13,1 mln €, separato.
+- [Bilancio Bologna 2024/25](https://www.valoreatteso.com/bilanci/bologna): ricavi 224,16 mln €, risultato netto 13,95 mln €, separato.
+- [Bilancio Udinese 2024/25](https://www.valoreatteso.com/bilanci/udinese): ricavi 141,7 mln €, risultato netto 2,92 mln €, separato.
+- [Bilancio Sassuolo 2024/25](https://www.valoreatteso.com/bilanci/sassuolo): ricavi 70,7 mln €, risultato netto -38,77 mln €, separato.
+- [Bilancio Hellas Verona 2024/25](https://www.valoreatteso.com/bilanci/hellas-verona): ricavi 101,59 mln €, risultato netto -4,72 mln €, separato.
+<!-- va:bilanci:end -->
+
 ## Per leggere
 - [Club Intelligence](https://www.valoreatteso.com/club-intelligence): i bilanci dei club, consultabili online.
 - [Archivio delle edizioni](https://www.valoreatteso.com/archivio): la newsletter, ogni martedì.

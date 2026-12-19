@@ -502,7 +502,13 @@ function buildSitemap(editions) {
   const edUrls = editions.map(ed =>
     `  <url>\n    <loc>${SITE}/${slug(ed.num)}</loc>\n    <lastmod>${isoDate(ed.date) || today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`
   );
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${staticUrls.concat(edUrls).join('\n')}\n</urlset>\n`;
+  // Pagine dei bilanci per club (scritte da generate-club-pages.js in bilanci/): /bilanci e /bilanci/<slug>.
+  const bilDir = path.join(ROOT, 'bilanci');
+  const bilLocs = (fs.existsSync(path.join(ROOT, 'bilanci.html')) ? ['/bilanci'] : []).concat(fs.existsSync(bilDir)
+    ? fs.readdirSync(bilDir).filter(f => /^[a-z0-9-]+\.html$/.test(f)).sort().map(f => '/bilanci/' + f.replace(/\.html$/, '')) : []);
+  const bilUrls = bilLocs
+    .map(loc => `  <url>\n    <loc>${SITE}${loc}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>${loc === '/bilanci' ? '0.8' : '0.7'}</priority>\n  </url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${staticUrls.concat(bilUrls, edUrls).join('\n')}\n</urlset>\n`;
 }
 
 // ---------- home e /iscriviti: striscia "In sintesi · 3 numeri" ----------
