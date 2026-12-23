@@ -438,6 +438,11 @@ process.argv.slice(2).forEach(file => {
   t('inglese: un numero cambiato è BLOCCATO', tr.validate(items, badNum, it).some(e => /s0\.body\.0.*numeri/.test(e)));
   const badDash = Object.assign({}, good, { title: 'Profit \u2014 22.7 million' });
   t('inglese: il trattino lungo è BLOCCATO', tr.validate(items, badDash, it).some(e => /trattino/.test(e)));
+  const srcIt = Object.assign({}, good, { 's0.src.0': 'Gazzetta dello Sport, 2025/26 accounts' });
+  t('inglese: i nomi delle testate italiane nelle fonti non fanno fallire il controllo', tr.validate(items, srcIt, it).length === 0, tr.validate(items, srcIt, it).join(' | '));
+  const itB = Object.assign(clone(it), { opener: 'Il Barcellona ha superato il miliardo di ricavi.' });
+  const itBItems = tr.extract(itB), goodB = Object.assign({}, good, { opener: 'Barcelona has passed 1 billion in revenue.' });
+  t('inglese: «il miliardo» può diventare «1 billion»', tr.validate(itBItems, goodB, itB).every(e => !/opener/.test(e)));
   const badIt = Object.assign({}, good, { subtitle: 'Il bilancio della società non ha dati' });
   t('inglese: testo rimasto in italiano è BLOCCATO', tr.validate(items, badIt, it).some(e => /italiano/.test(e)));
   const missing = Object.assign({}, good); delete missing['s0.verdict'];

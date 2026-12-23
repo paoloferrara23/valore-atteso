@@ -75,9 +75,12 @@ function validate(items, map, ed) {
   for (const it of items) {
     const t = map[it.id];
     if (!str(t)) { errs.push(`${it.id}: traduzione mancante`); continue; }
-    if (nums(it.text) !== nums(t)) errs.push(`${it.id}: i numeri non coincidono (originale: ${(it.text.match(/\d+(?:[.,]\d+)*/g) || []).join(' ')}; tradotto: ${(t.match(/\d+(?:[.,]\d+)*/g) || []).join(' ')})`);
+    // «il miliardo / un milione» può diventare «1 billion / 1 million»: un solo «1» in più è ammesso in quel caso.
+    const allowOne = /\b(miliardo|milione)\b/i.test(it.text) && nums(t) === nums(it.text + ' 1');
+    if (nums(it.text) !== nums(t) && !allowOne) errs.push(`${it.id}: i numeri non coincidono (originale: ${(it.text.match(/\d+(?:[.,]\d+)*/g) || []).join(' ')}; tradotto: ${(t.match(/\d+(?:[.,]\d+)*/g) || []).join(' ')})`);
     if (/[\u2014\u2013]/.test(t)) errs.push(`${it.id}: trattino lungo o medio (usare virgola, due punti o parentesi)`);
-    if (IT_WORDS.test(t) && !/^(Il Bilancio|Il Deal|La Metrica)$/.test(t)) errs.push(`${it.id}: sembra ancora italiano («${t.slice(0, 60)}»)`);
+    // Le righe delle fonti citano titoli e testate italiane (Gazzetta dello Sport, Il Sole 24 Ore): non si controllano.
+    if (IT_WORDS.test(t) && !/\.src\./.test(it.id) && !/^(Il Bilancio|Il Deal|La Metrica)$/.test(t)) errs.push(`${it.id}: sembra ancora italiano («${t.slice(0, 60)}»)`);
     if (/<[a-z][^>]*>/i.test(t) && !/<[a-z][^>]*>/i.test(it.text)) errs.push(`${it.id}: tag HTML aggiunti`);
   }
   const extra = Object.keys(map).filter(k => !items.some(i => i.id === k));
