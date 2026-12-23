@@ -1,37 +1,114 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.valoreatteso.com/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/archivio</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/archivio"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/archive"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/archivio"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/archive</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/archivio"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/archive"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/archivio"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/club-intelligence</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/club-intelligence"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/club-intelligence"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/club-intelligence"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/club-intelligence</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/club-intelligence"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/club-intelligence"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/club-intelligence"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/about"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/about"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/come-lavoriamo</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/come-lavoriamo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/how-we-work"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/come-lavoriamo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/how-we-work</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/come-lavoriamo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/how-we-work"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/come-lavoriamo"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/confronto</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/confronto"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/compare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/confronto"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/compare</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/confronto"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/compare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/confronto"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/glossario</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/glossario"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/glossary"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/glossario"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/glossary</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/glossario"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/glossary"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/glossario"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -42,101 +119,321 @@
   </url>
   <url>
     <loc>https://www.valoreatteso.com/sponsor</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/sponsor"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/sponsor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/sponsor"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/sponsor</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/sponsor"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/sponsor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/sponsor"/>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/privacy"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/privacy"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/cookie-policy</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/cookie-policy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/cookie-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/cookie-policy"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/cookie-policy</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/cookie-policy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/cookie-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/cookie-policy"/>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/disclaimer</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/disclaimer"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/disclaimer</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/disclaimer"/>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/bilanci</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/financials</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/bilanci/as-roma</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/as-roma"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/as-roma"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/as-roma"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/financials/as-roma</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/as-roma"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/as-roma"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/as-roma"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/bilanci/atalanta</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/atalanta"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/atalanta"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/atalanta"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/financials/atalanta</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/atalanta"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/atalanta"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/atalanta"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/bilanci/bologna</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/bologna"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/bologna"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/bologna"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/financials/bologna</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/bologna"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/bologna"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/bologna"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/bilanci/fiorentina</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/fiorentina"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/fiorentina"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/fiorentina"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/financials/fiorentina</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/fiorentina"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/fiorentina"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/fiorentina"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/bilanci/genoa</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/genoa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/genoa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/genoa"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/financials/genoa</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/genoa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/genoa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/genoa"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/bilanci/hellas-verona</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/hellas-verona"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/hellas-verona"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/hellas-verona"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/financials/hellas-verona</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/hellas-verona"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/hellas-verona"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/hellas-verona"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/bilanci/inter</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/inter"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/inter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/inter"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/financials/inter</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/inter"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/inter"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/inter"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/bilanci/juventus</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/juventus"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/juventus"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/juventus"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/financials/juventus</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/juventus"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/juventus"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/juventus"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/bilanci/lazio</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/lazio"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/lazio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/lazio"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/financials/lazio</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/lazio"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/lazio"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/lazio"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/bilanci/milan</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/milan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/milan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/milan"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/financials/milan</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/milan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/milan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/milan"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/bilanci/napoli</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/napoli"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/napoli"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/napoli"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/financials/napoli</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/napoli"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/napoli"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/napoli"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/bilanci/parma</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/parma"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/parma"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/parma"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/financials/parma</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/parma"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/parma"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/parma"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/bilanci/sassuolo</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/sassuolo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/sassuolo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/sassuolo"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/financials/sassuolo</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/sassuolo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/sassuolo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/sassuolo"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/bilanci/torino</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/torino"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/torino"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/torino"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/financials/torino</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/torino"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/torino"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/torino"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.valoreatteso.com/bilanci/udinese</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/udinese"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/udinese"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/udinese"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/financials/udinese</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/bilanci/udinese"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/financials/udinese"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/bilanci/udinese"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
