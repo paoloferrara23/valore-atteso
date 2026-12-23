@@ -111,7 +111,7 @@ async function callModel(payload, errors) {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: MODEL, max_tokens: 16000, temperature: 0.2, system: SYSTEM, messages: [{ role: 'user', content: user }] }),
+    body: JSON.stringify({ model: MODEL, max_tokens: 16000, system: SYSTEM, messages: [{ role: 'user', content: user }] }),
   });
   if (!r.ok) throw new Error('Anthropic ' + r.status + ' ' + (await r.text()).slice(0, 300));
   const j = await r.json();
