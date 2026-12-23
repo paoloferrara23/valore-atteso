@@ -1,0 +1,36 @@
+{
+  "text": {
+    "Glossario — Valore Atteso": "Glossary | Valore Atteso",
+    "I termini del corporate finance applicati al calcio. EBITDA, LBO, player trading, stadium yield e molto altro.": "Corporate finance terms applied to football. EBITDA, LBO, player trading, stadium yield and much more.",
+    "Glossario del business del calcio — Valore Atteso": "Glossary of the business of football | Valore Atteso",
+    "I termini del corporate finance applicati al calcio. Spiegati in modo diretto, senza fronzoli.": "Corporate finance terms applied to football. Explained directly, no frills.",
+    "Valore Atteso. Il calcio dei numeri, non dei goal.": "Valore Atteso. Football by the numbers, not the goals.",
+    "Il vocabolario del": "The vocabulary of the",
+    "business del calcio.": "business of football.",
+    "I termini del corporate finance applicati al calcio. Spiegati in modo diretto, con esempi reali dal settore.": "Corporate finance terms applied to football. Explained directly, with real examples from the industry.",
+    "Finance, M&A e sport business in un unico posto.": "Finance, M&A and sport business in one place.",
+    "termini": "terms",
+    "categorie": "categories",
+    "finanza": "finance",
+    "calcio": "football",
+    "deal": "deals",
+    "metriche": "metrics",
+    "Cerca un termine… es. EBITDA, player trading, LBO": "Search a term… e.g. EBITDA, player trading, LBO",
+    "Nessun termine trovato. Prova con un'altra parola.": "No term found. Try another word.",
+    "Le definizioni contenute in questo glossario hanno scopo puramente informativo e divulgativo. Non costituiscono consulenza finanziaria, legale o fiscale. I dati e gli esempi citati sono tratti da fonti pubbliche e potrebbero non essere aggiornati. Prima di prendere decisioni di investimento o strategiche consultare un professionista qualificato.": "The definitions in this glossary are for informational and educational purposes only. They do not constitute financial, legal or tax advice. The data and examples cited are taken from public sources and may not be up to date. Consult a qualified professional before making investment or strategic decisions.",
+    "Questi termini in azione,": "These terms in action,",
+    "ogni martedì mattina.": "every Tuesday morning.",
+    "La newsletter che usa questi strumenti per analizzare il business del calcio. Gratis.": "The newsletter that uses these tools to analyse the business of football. Free.",
+    "Iscriviti →": "Subscribe →",
+    "✓ Controlla la tua inbox per confermare l'iscrizione": "✓ Check your inbox to confirm your subscription"
+  },
+  "raw": {
+    "'0 termini trovati'": "'0 terms found'",
+    "`${terms.length} termini trovati`": "`${terms.length} terms found`",
+    "<span class=\"term-tag ${term.tag}\">${term.tag}</span>": "<span class=\"term-tag ${term.tag}\">${TERM_TAGS[term.tag] || term.tag}</span>",
+    "btn.textContent = 'Iscrizione…'": "btn.textContent = 'Subscribing…'",
+    "btn.textContent = 'Iscriviti →'": "btn.textContent = 'Subscribe →'",
+    "source:'glossario'": "source:'glossario__en'"
+  },
+  "keep": []
+}

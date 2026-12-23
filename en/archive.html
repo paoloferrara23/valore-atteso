@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preload" href="/fonts/playfair-display-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archive | Valore Atteso</title>
+<meta name="description" content="Valore Atteso archive: every edition of the newsletter on the business of football.">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#F3EFE6;
+  --cream2:#E7DFD2;
+  --cream3:#D8CCB9;
+  --ink:#1C1914;
+  --ink2:#2B2824;
+  --muted:#4F545F;
+  --rule:#CEC3B2;
+  --gold:#E5962E;
+  --gold2:#D67F0D;
+  --deepgold:#7A5C1E;
+  --red:#7A5C1E;
+  --green:#1B4332;
+  --white:#FFFFFF;
+  --dp:var(--va-font-display);
+  --sf:var(--va-font-text);
+  --mn:var(--va-font-mono);
+  --max:1120px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--sf);font-size:17px;line-height:1.58;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+
+
+/* LAYOUT */
+.container{max-width:var(--max);margin:0 auto;padding:72px 24px 88px}
+.ed-list-wrap{display:block}.ed-list-wrap.hidden{display:none}
+.article{display:none}.article.on{display:block}
+
+/* HERO ARCHIVIO */
+.archive-hero{max-width:760px;margin:0 auto 48px;padding-top:4px}
+.page-label{font-family:var(--mn);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--deepgold);display:inline-flex;align-items:center;gap:12px;margin-bottom:16px;font-weight:600}
+.page-label::before{content:'';width:28px;height:1px;background:var(--deepgold)}
+.page-title{font-family:var(--va-font-display);font-size:clamp(2.35rem,5.2vw,3.85rem);font-weight:800;letter-spacing:-1px;line-height:1.02;margin-bottom:18px;color:var(--ink)}
+.page-title span{display:none}
+.page-desc{font-family:var(--sf);font-size:18px;color:var(--ink2);font-weight:400;line-height:1.78;padding:22px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);max-width:100%}
+.archive-side{display:none}
+.archive-side-title,.archive-side p,.archive-points,.archive-point{display:none}
+
+/* LISTA EDIZIONI */
+.ed-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;border-top:0}
+.ed-arrow{display:none}
+.arch-empty,.arch-loading{text-align:center;padding:80px 0;font-family:var(--mn);font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.arch-empty{font-family:var(--sf);font-size:16px;text-transform:none;letter-spacing:0;font-style:italic;color:var(--muted)}
+
+/* ARTICOLO BASE */
+.article{max-width:900px;margin:0 auto;padding:0}
+.article-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;flex-wrap:wrap;gap:12px}
+.art-back{min-height:44px;font-family:var(--mn);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:.15s}
+.art-back::before{content:'←'}
+.art-back:hover{color:var(--ink)}
+
+/* MASTHEAD — ispirato all'email */
+.art-masthead{background:var(--ink);color:var(--cream);padding:28px 32px;border-radius:16px 16px 0 0;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:0}
+.art-masthead-left{}
+.art-masthead-kicker{font-family:var(--mn);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.art-masthead-kicker::before{content:'—';color:var(--gold)}
+.art-title{font-family:var(--va-font-display);font-size:clamp(1.6rem,3.2vw,2.6rem);font-weight:800;letter-spacing:-.4px;line-height:1.08;margin-bottom:8px;color:var(--cream)}
+.art-subtitle{font-family:var(--sf);font-size:17px;color:var(--gold);font-weight:400;line-height:1.4;font-style:italic;margin-bottom:0}
+.art-masthead-right{text-align:right;flex-shrink:0}
+.art-num{font-family:var(--mn);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#A9B1CC;margin-bottom:4px}
+.art-num-big{font-family:var(--va-font-display);font-size:32px;font-weight:800;color:var(--gold);letter-spacing:-.8px;line-height:1}
+.art-date{font-family:var(--mn);font-size:12px;color:#A9B1CC;margin-top:4px}
+
+/* META */
+.art-meta{display:flex;gap:12px;align-items:center;padding:10px 32px;background:rgba(28,25,20,.06);border-bottom:1px solid var(--rule);font-family:var(--mn);font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;flex-wrap:wrap}
+
+/* OPENER */
+.art-opener{font-family:var(--sf);font-size:17px;color:var(--ink2);font-weight:400;line-height:1.75;font-style:italic;padding:24px 32px;background:var(--cream2);border-left:3px solid var(--deepgold);margin-bottom:0}
+.art-sponsor{padding:28px 32px;background:var(--cream2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.art-sponsor.secondary{background:#F7F4EF;padding-top:22px;padding-bottom:22px}
+.art-sponsor-label{font-family:var(--mn);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--deepgold);margin-bottom:13px}
+.art-sponsor img{display:block;max-width:120px;max-height:54px;object-fit:contain;margin-bottom:15px}
+.art-sponsor h2{font-family:var(--sf);font-size:21px;line-height:1.2;margin:0 0 9px}
+.art-sponsor.secondary h2{font-size:17px;font-family:var(--va-font-display);font-weight:800}
+.art-sponsor p{font-family:var(--sf);font-size:14px;color:var(--ink2);font-weight:400;line-height:1.75;margin:0 0 15px}
+.art-sponsor a{display:inline-block;background:var(--ink);color:var(--cream);font-family:var(--mn);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:10px 17px;text-decoration:none}
+.art-sponsor small{display:block;font-family:var(--mn);font-size:12px;color:var(--muted);margin-top:13px}
+
+/* KPI BAR */
+.art-kpi-bar{display:grid;grid-template-columns:repeat(3,1fr);background:var(--cream2);border-bottom:2px solid var(--ink);margin-bottom:0}
+.art-kpi-mobile{display:none;grid-template-columns:repeat(3,1fr);background:var(--ink);border:1px solid #2C2C2A;margin-bottom:16px;width:100%}
+.art-kpi-mobile-cell{padding:14px 6px 12px;border-right:1px solid #2C2C2A;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.art-kpi-mobile-cell:last-child{border-right:none}
+.art-kpi-mobile-val{font-family:var(--va-font-display);font-size:clamp(14px,4.8vw,22px);font-weight:800;color:#E8C87A;line-height:1;word-break:break-word}
+.art-kpi-mobile-label{font-family:var(--mn);font-size:clamp(7px,2vw,9px);letter-spacing:.02em;text-transform:uppercase;color:rgba(255,255,255,.75);line-height:1.35;word-break:break-word;overflow-wrap:anywhere}
+.art-kpi-mobile-sub{font-family:var(--mn);font-size:clamp(6px,1.7vw,8px);color:rgba(255,255,255,.4);line-height:1.3;word-break:break-word;overflow-wrap:anywhere}
+.art-kpi-cell{padding:20px 24px;border-right:1px solid var(--rule);position:relative;text-align:center}
+.art-kpi-cell:last-child{border-right:none}
+.art-kpi-sezione{font-family:var(--mn);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--deepgold);margin-bottom:5px;font-weight:700}
+.art-kpi-label{font-family:var(--mn);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:6px}
+.art-kpi-label::before{content:'';width:10px;height:1px;background:var(--muted)}
+.art-kpi-val{font-family:var(--va-font-display);font-size:28px;font-weight:800;letter-spacing:-.5px;color:var(--ink);line-height:1;margin-bottom:4px}
+.art-kpi-sub{font-family:var(--mn);font-size:12px;color:var(--muted);letter-spacing:.04em;margin-top:2px;line-height:1.4}
+.art-kpi-fonte{font-family:var(--mn);font-size:12px;color:var(--muted);margin-top:3px}
+
+/* SEZIONI */
+.art-sec{border-bottom:1px solid var(--rule);background:var(--cream)}
+.art-sec:last-of-type{border-bottom:none}
+.art-sec-header{padding:24px 32px 0;display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.art-sec-num{width:28px;height:28px;background:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mn);font-size:12px;font-weight:700;color:var(--gold);flex-shrink:0}
+.art-sec-tag{font-family:var(--mn);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.art-sec-divider{flex:1;height:1px;background:var(--rule)}
+.art-sec-title{font-family:var(--va-font-display);font-size:22px;font-weight:800;line-height:1.18;letter-spacing:-.3px;color:var(--ink);padding:0 32px;margin-bottom:6px}
+.art-sec-subtitle{font-family:var(--sf);font-size:14px;color:var(--deepgold);font-style:italic;padding:0 32px;margin-bottom:20px}
+.art-sec-grid{display:grid;grid-template-columns:1fr 260px;gap:0;padding:0 32px 28px}
+.art-sec-body-col{padding-right:28px;border-right:1px solid var(--rule)}
+.art-body{font-family:var(--sf);font-size:16px;color:var(--ink2);font-weight:400;line-height:1.82}
+.art-body p{margin:0 0 1.35em}
+.art-body p:last-child{margin-bottom:0}
+.art-verdict{margin-top:20px;background:var(--ink);padding:18px 20px;border-left:3px solid var(--va-gold-graphic)}
+.art-verdict-label{font-family:var(--mn);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.art-verdict-text{font-family:var(--sf);font-size:15px;color:var(--white);line-height:1.65;font-weight:400}
+.art-sources{font-family:var(--mn);font-size:12px;color:var(--muted);letter-spacing:.03em;line-height:1.65;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+
+/* RIGHT COL */
+.art-sec-right{padding-left:24px;display:flex;flex-direction:column;gap:14px}
+.art-data-box{background:var(--cream2);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.art-data-box-label{font-family:var(--mn);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:9px 12px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:7px}
+.art-data-box-label::before{content:'';width:8px;height:1px;background:var(--muted)}
+.art-data-table{width:100%;border-collapse:collapse;font-family:var(--mn);font-size:12px}
+.art-data-table tr{border-bottom:1px solid var(--rule)}
+.art-data-table tr:last-child{border-bottom:none}
+.art-data-table td{padding:8px 12px}
+.art-data-table td:first-child{color:var(--muted)}
+.art-data-table td:last-child{text-align:right;font-weight:600;color:var(--ink)}
+.art-insight-box{background:var(--ink);border-radius:8px;padding:14px}
+.art-insight-label{font-family:var(--mn);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.art-insight-text{font-family:var(--sf);font-size:13px;color:rgba(243,239,230,.7);font-weight:400;line-height:1.7;font-style:italic}
+.art-bars-box{background:var(--cream2);border:1px solid var(--rule);border-radius:8px;padding:12px}
+.art-bars-label{font-family:var(--mn);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.art-bars-label::before{content:'';width:8px;height:1px;background:var(--muted)}
+.art-bar-row{margin-bottom:10px}
+.art-bar-row:last-child{margin-bottom:0}
+.art-bar-meta{display:flex;justify-content:space-between;margin-bottom:4px}
+.art-bar-name{font-family:var(--mn);font-size:12px;color:var(--muted)}
+.art-bar-val{font-family:var(--mn);font-size:12px;font-weight:600;color:var(--ink)}
+.art-bar-track{height:4px;background:var(--rule);border-radius:2px}
+.art-bar-fill{height:100%;border-radius:2px;background:var(--ink)}
+.art-bar-fill.primary{background:var(--deepgold)}
+
+/* TESI */
+.art-tesi{background:var(--ink);color:var(--cream);padding:32px;margin:0}
+.art-tesi-label{font-family:var(--mn);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.art-tesi-label::before{content:'';width:14px;height:1px;background:var(--va-gold-graphic)}
+.art-tesi-headline{font-family:var(--sf);font-size:20px;font-weight:600;letter-spacing:-.3px;color:var(--cream);margin-bottom:8px;line-height:1.2}
+.art-tesi-intro{font-family:var(--sf);font-size:14px;color:rgba(243,239,230,.5);font-weight:400;font-style:italic;line-height:1.7;margin-bottom:24px}
+.art-tesi-grid{display:grid;grid-template-columns:1fr 1px 1fr;gap:0;margin-bottom:24px}
+.art-tesi-col{padding:0 24px}
+.art-tesi-col:first-child{padding-left:0}
+.art-tesi-col:last-child{padding-right:0}
+.art-tesi-divider{background:rgba(255,255,255,.07)}
+.art-tesi-col-label{font-family:var(--mn);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.art-tesi-col-label.mid{color:var(--muted)}
+.art-tesi-item{display:flex;gap:10px;margin-bottom:10px;font-family:var(--sf);font-size:14px;color:rgba(243,239,230,.65);font-weight:400;line-height:1.55}
+.art-tesi-item::before{content:'→';color:var(--gold);flex-shrink:0;font-family:var(--mn);font-size:12px;margin-top:2px}
+.art-tesi-item.mid::before{color:var(--muted)}
+.art-monitoring{border-top:1px solid rgba(255,255,255,.07);padding-top:20px}
+.art-monitoring-label{font-family:var(--mn);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.art-monitoring-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.art-monitoring-item{font-family:var(--sf);font-size:13px;color:rgba(243,239,230,.4);font-weight:400;line-height:1.5;display:flex;gap:8px}
+.art-monitoring-item::before{content:'·';color:rgba(243,239,230,.2);flex-shrink:0}
+
+/* CTA */
+.art-cta{padding:32px;background:var(--cream2);border-top:1px solid var(--rule);text-align:center;border-radius:0 0 16px 16px}
+.art-cta p{font-family:var(--va-font-display);font-size:22px;font-weight:800;letter-spacing:-.3px;margin-bottom:16px;color:var(--ink)}
+.art-cta a{display:inline-flex!important;align-items:center;justify-content:center;height:44px;padding:0 24px!important;background:var(--ink)!important;color:var(--cream)!important;border-radius:999px!important;font-family:var(--mn)!important;font-size:11px!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+.va-cap{max-width:460px;margin:0 auto}
+.va-cap-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.va-cap input{flex:1;min-width:190px;height:46px;padding:0 16px;border:1px solid var(--rule);border-radius:999px;font-family:var(--sf);font-size:15px;background:#fff;color:var(--ink)}
+.va-cap button{height:46px;padding:0 22px;border:0;background:var(--va-gold-graphic);color:var(--ink);font-family:var(--mn);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;cursor:pointer}
+.va-cap button:disabled{opacity:.6;cursor:default}
+.va-cap-status{font-family:var(--mn);font-size:12px;margin-top:10px;min-height:14px}
+.va-cap-status.ok{color:#2F6B3F}.va-cap-status.err{color:#B3402F}
+.va-gate-fine{font-family:var(--mn);font-size:12px;color:#8A8072;margin-top:12px;line-height:1.5}
+.va-ci{max-width:var(--max,760px);margin:22px auto 0;text-align:center;font-family:var(--mn);font-size:12px;color:var(--muted)}
+.va-ci a{color:var(--deepgold);font-weight:600;border-bottom:1px solid var(--va-gold-graphic);text-decoration:none}
+#va-scroll-cta{display:none;position:fixed;left:0;right:0;bottom:0;z-index:200;background:var(--ink);color:var(--cream);padding:12px 20px;box-shadow:0 -6px 24px rgba(0,0,0,.22)}
+#va-scroll-cta .sc-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#va-scroll-cta .sc-t{font-family:var(--sf);font-size:15px;font-weight:600;flex:1;min-width:170px}
+#va-scroll-cta .va-cap{margin:0}
+#va-scroll-cta .va-cap-row{justify-content:flex-start}
+#va-scroll-cta input{height:44px}#va-scroll-cta button{height:44px}
+#va-scroll-cta .va-cap-status{color:#9BE3B0}
+#va-scroll-cta .sc-close{cursor:pointer;color:var(--gold);font-family:var(--mn);font-size:20px;line-height:1;background:none;border:0;padding:4px 8px;min-width:44px;min-height:44px}
+
+/* WRAPPER per raggruppare tutti gli elementi dell'articolo in un'unica card */
+.art-card{border:1px solid var(--rule);border-radius:16px;overflow:hidden;margin-top:0}
+
+@media(max-width:800px){
+  .art-masthead{padding:22px 20px;border-radius:12px 12px 0 0}
+  .art-title{font-size:clamp(1.5rem,7vw,2rem);font-family:var(--va-font-display);font-weight:800}
+  .art-meta{padding:10px 20px}
+  .art-opener{padding:20px}
+  .art-kpi-bar{grid-template-columns:repeat(3,1fr)!important}
+  .art-kpi-cell{padding:12px 8px!important}
+  .art-kpi-val{font-size:15px!important;white-space:nowrap!important;letter-spacing:-.3px!important}
+  .art-kpi-label{font-size:12px!important;letter-spacing:.06em!important}
+  .art-kpi-label::before{display:none!important}
+  .art-kpi-sub{font-size:12px!important;line-height:1.3!important}
+  .art-kpi-sezione{font-size:12px!important;letter-spacing:.08em!important}
+  .art-kpi-fonte{display:none!important}
+  .art-sec-grid{display:block!important}
+  .art-sec-right{display:none!important}
+  .art-kpi-mobile{display:none!important}
+  .art-sec-body-col{width:100%!important}
+  .art-sec-header{padding:20px 20px 0}
+  .art-sec-title,.art-sec-subtitle{padding:0 20px}
+  .art-sec-grid{grid-template-columns:1fr;padding:0 20px 24px}
+  .art-sec-body-col{padding-right:0;border-right:none;border-bottom:1px solid var(--rule);padding-bottom:20px;margin-bottom:20px}
+  .art-sec-right{padding-left:0}
+  .art-tesi{padding:24px 20px}
+  .art-tesi-grid{grid-template-columns:1fr}
+  .art-tesi-divider{display:none}
+  .art-tesi-col{padding:0;margin-bottom:20px}
+  .art-monitoring-grid{grid-template-columns:1fr}
+  .art-cta{padding:24px 20px}
+  .art-masthead-right{display:none}
+}
+#art-edit-bar button{border-radius:999px!important;font-family:var(--mn)!important;font-size:11px!important;letter-spacing:.1em!important;text-transform:uppercase!important;height:32px!important;padding:0 14px!important}
+#btn-edit,#btn-cancel{background:rgba(255,253,248,.65)!important;border:1px solid var(--rule)!important;color:var(--ink)!important}
+#btn-save{background:var(--ink)!important;color:var(--cream)!important;border:none!important}
+
+
+@media(max-width:920px){
+  .container{padding:52px 20px 70px}
+  .archive-hero{max-width:760px;margin-bottom:42px}
+  .page-title{font-size:clamp(2.35rem,9.5vw,3.35rem);letter-spacing:-1.4px;line-height:1.04;font-family:var(--va-font-display);font-weight:800}
+  .page-desc{font-size:17px;line-height:1.7;padding:20px 0}
+  .ed-list{max-width:760px}
+}
+@media(max-width:620px){
+  body{font-size:16px}
+  .page-label{font-size:12px;margin-bottom:14px}
+  .page-title{font-size:clamp(2.25rem,10vw,3rem);letter-spacing:-1.2px;margin-bottom:14px;font-family:var(--va-font-display);font-weight:800}
+  .art-title{letter-spacing:-1.1px;font-size:clamp(2rem,9vw,3rem);font-family:var(--va-font-display);font-weight:800}
+  .art-body{font-size:17px}
+  .article-top{align-items:flex-start}
+}
+</style>
+<link rel="canonical" href="https://www.valoreatteso.com/en/archive">
+<link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/archivio">
+<link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/archive">
+<link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/archivio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Valore Atteso">
+<meta property="og:title" content="Archive | Valore Atteso">
+<meta property="og:description" content="Valore Atteso archive: every edition of the newsletter on the business of football.">
+<meta property="og:url" content="https://www.valoreatteso.com/en/archive">
+<meta property="og:image" content="https://www.valoreatteso.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Valore Atteso. Football by the numbers, not the goals.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Archive | Valore Atteso">
+<meta name="twitter:description" content="Valore Atteso archive: every edition of the newsletter on the business of football.">
+<meta name="twitter:image" content="https://www.valoreatteso.com/og.png">
+<meta name="twitter:image:alt" content="Valore Atteso. Football by the numbers, not the goals.">
+<meta property="og:locale" content="en_GB">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/va.css">
+<style>
+/* Fase 4: header e footer standard (.va-hdr/.va-ftr), come nelle altre pagine. */
+:root{--hdr-h:60px;--pad:20px}
+@media(min-width:640px){:root{--hdr-h:64px;--pad:24px}}
+@media(min-width:1280px){:root{--hdr-h:72px}}
+.va-hdr .nav{height:var(--hdr-h);max-width:1200px;padding:0 var(--pad);gap:16px}
+.va-menu.mobile-menu{top:var(--hdr-h)}
+.va-hdr .va-logo img{height:28px}
+.va-hdr .nav-links{display:flex;gap:24px}
+.va-hdr .nav-links>:not(.nav-cta){display:none}
+.va-hdr .nav-cta{font-size:12px;padding:0 16px}
+.va-hdr .ham{display:flex;flex:none}
+@media(max-width:359px){.va-hdr .nav{gap:10px}.va-hdr .nav-cta{padding:0 12px;letter-spacing:.06em}}
+@media(min-width:640px){.va-hdr .nav-cta{font-size:12px;padding:0 18px}}
+@media(min-width:1280px){.va-hdr .va-logo img{height:34px}.va-hdr .nav-links{gap:28px}.va-hdr .nav-links>.nav-link,.va-hdr .nav-links>.nav-tool{display:inline-flex}.va-hdr .ham{display:none}}
+/* Fase 2 D: archivio a card (1/2/3 colonne a 375/640/1280), anteprima di 2 righe dal sottotitolo. */
+.ed-list.ed-list{max-width:none;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.ed-card{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid rgba(28,25,20,.14);border-radius:12px;background:#FFFFFF;color:#1C1914;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.ed-card:hover{border-color:#0039A4;box-shadow:0 12px 30px -24px rgba(0,38,110,.6)}
+.ed-card:focus-visible{outline:2px solid #0039A4;outline-offset:2px}
+.ed-meta{font-family:var(--va-font-mono);font-size:12px;letter-spacing:.06em;color:#4F545F}
+.ed-card .ed-title{margin:0;max-width:none;font-family:var(--va-font-display);font-size:20px;font-weight:800;line-height:1.2;letter-spacing:0;color:#1C1914}
+.ed-card:hover .ed-title{color:#0039A4}
+.ed-prev{margin:0;font-family:var(--va-font-text);font-size:16px;line-height:1.5;color:#4F545F;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Fase 3: consenso nei form compatti (lettore e barra a scorrimento), bordo del campo ≥3:1. */
+.va-cap .va-consent.va-consent{justify-content:flex-start;max-width:460px;margin:8px auto 0;text-align:left;font-size:14px}
+.va-cap input[type="email"]{border:1.5px solid var(--va-field)}
+#va-scroll-cta .va-consent.va-consent{margin:4px 0 0;font-size:13px;color:#D7D3CB}
+#va-scroll-cta .va-consent a{color:#F3EFE6}
+#va-scroll-cta .va-consent.va-consent input{accent-color:#E5962E}
+#va-scroll-cta .va-err-msg{color:#E9A08A}
+#va-scroll-cta .va-err-msg::before{background:#E9A08A;color:#1C1914}
+#va-scroll-cta input[type="email"]{border-color:rgba(243,239,230,.6)}
+/* Fase 4: card-dato. In testa il primo KPI della sezione attiva (Il Bilancio senza JS), con altezza fissa così il
+   cambio di filtro non sposta la griglia. Valore Playfair 32/36, etichetta Inter 14, nota Plex Mono 12. */
+.ed-card{gap:6px}
+.ed-kpi{display:flex;flex-direction:column;gap:2px;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid rgba(28,25,20,.12);min-height:104px}
+.ed-kv{display:block;height:40px;font-family:var(--va-font-display);font-weight:800;font-size:32px;line-height:40px;font-variant-numeric:lining-nums;color:#1C1914;overflow-wrap:anywhere}
+.ed-kv.neg{color:#9A3A2F}
+.ed-kl{font-family:var(--va-font-text);font-size:14px;line-height:1.4;color:#4F545F;min-height:20px}
+.ed-ks{font-family:var(--va-font-mono);font-size:12px;line-height:1.4;color:#4F545F;min-height:17px}
+.ed-kpi-na{justify-content:center}
+.ed-kna{font-family:var(--va-font-mono);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#4F545F}
+.js .ed-kv{white-space:nowrap;overflow:hidden;overflow-wrap:normal}
+.ed-kpi>span{transition:opacity .24s ease,transform .24s ease}
+.ed-kpi.out>span{opacity:0;transform:translateY(6px)}
+@media(prefers-reduced-motion:reduce){.ed-kpi>span{transition:none}}
+@media(min-width:1280px){.ed-kv{height:44px;font-size:36px;line-height:44px}.ed-kpi{min-height:108px}}
+
+/* Fase 4: filtri per sezione e ricerca, solo con JS. Bordi 1,5px #6B6358 (5,15:1 su crema), target 44px. */
+.arch-tools{display:none}
+.js .arch-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:0 0 24px}
+.arch-filt{display:flex;flex-wrap:wrap;gap:8px}
+.arch-filt button{min-height:44px;padding:0 16px;border:1.5px solid #6B6358;border-radius:999px;background:transparent;color:#1C1914;font-family:var(--va-font-mono);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.arch-filt button:hover{border-color:#1C1914}
+.arch-filt button[aria-pressed="true"]{background:#1C1914;border-color:#1C1914;color:#F3EFE6}
+.arch-search{flex:1 1 100%;min-width:0}
+.arch-search input[type="search"]{width:100%;height:48px;padding:0 16px;border:1.5px solid #6B6358;border-radius:999px;background:#FFFFFF;color:#1C1914;font-family:var(--va-font-text);font-size:16px}
+.arch-search input[type="search"]:focus{border-color:#0039A4}
+.arch-count{flex:1 1 100%;margin:0;font-family:var(--va-font-mono);font-size:12px;letter-spacing:.06em;color:#4F545F}
+.arch-none{margin:8px 0 0;padding:28px 20px;border:1px dashed #6B6358;border-radius:12px;text-align:center}
+.arch-none[hidden]{display:none}
+.arch-none p{margin:0 0 14px;font-size:16px;line-height:1.5;color:#2B2824}
+.arch-none button{min-height:44px;padding:0 20px;border:1.5px solid #1C1914;border-radius:999px;background:#1C1914;color:#F3EFE6;font-family:var(--va-font-mono);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.ed-card[hidden]{display:none}
+.arch-cf{margin:8px 0 0}
+.arch-cf a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--va-font-mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0039A4}
+@media(min-width:640px){.arch-search{flex:1 1 260px}.arch-count{flex:0 0 auto}}
+@media(min-width:640px){.ed-list.ed-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1280px){.ed-list.ed-list{grid-template-columns:repeat(3,minmax(0,1fr))}.ed-card{padding:24px}.ed-card .ed-title{font-size:22px}}
+</style>
+</head>
+<body>
+<a class="va-skip" href="#contenuto">Skip to content</a>
+
+<div class="nav-wrap va-hdr"><nav class="nav"><a class="logo va-logo" href="/en/"><img src="/brand/svg/orizzontale-ink.svg" alt="Valore Atteso" width="96" height="32"></a><div class="nav-links"><a class="nav-link" href="/en/#newsletter">Newsletter</a><a class="nav-link" href="/en/archive" aria-current="page">Archive</a><a class="nav-tool" href="/en/club-intelligence" title="Interactive tool · club financial statements, made readable"><span class="tdot"></span>Club Intelligence</a><a class="nav-link" href="/en/glossary">Glossary</a><a class="nav-link" href="/en/#about">About</a><a class="nav-link" href="/en/sponsor">Sponsor</a><a class="nav-link nav-lang" data-va-lang href="/archivio" hreflang="it" lang="it" title="Leggi questa pagina in italiano" aria-label="Leggi questa pagina in italiano">IT</a><a class="nav-cta va-btn-primary" href="/en/#signup-top">Subscribe for free</a></div><button class="ham" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button></nav></div>
+<div class="mobile-menu va-menu" id="mobile-menu"><a href="/en/" onclick="closeMenu()">Home</a><a href="/en/#newsletter" onclick="closeMenu()">Newsletter</a><a href="/en/archive" onclick="closeMenu()">Archive</a><a class="mob-tool" href="/en/club-intelligence" onclick="closeMenu()"><span class="tdot"></span>Club Intelligence</a><a href="/en/glossary" onclick="closeMenu()">Glossary</a><a href="/en/sponsor" onclick="closeMenu()">Sponsor</a><a data-va-lang href="/archivio" hreflang="it" lang="it" title="Leggi questa pagina in italiano" aria-label="Leggi questa pagina in italiano" onclick="closeMenu()">Italiano</a><a class="mob-cta va-btn-primary" href="/en/#signup-top" onclick="closeMenu()">Subscribe for free</a></div>
+
+<div class="container" id="contenuto">
+
+  <!-- LISTA EDIZIONI -->
+  <div class="ed-list-wrap" id="list-wrap">
+    <div class="archive-hero">
+      <div>
+        <div class="page-label">All editions</div>
+        <h1 class="page-title">Archive.</h1>
+        <p class="page-desc">Every Tuesday, one financial statement, one deal and one metric from the business of football. Verified data, no filler.</p>
+        <p class="arch-cf"><a href="/en/compare">Compare two clubs on the same numbers →</a></p>
+      </div>
+    </div>
+    <div class="arch-tools">
+      <div class="arch-filt" role="group" aria-label="Number shown on the cards">
+        <button type="button" data-sez="bilancio" aria-pressed="true">The Financials</button>
+        <button type="button" data-sez="deal" aria-pressed="false">The Deal</button>
+        <button type="button" data-sez="metrica" aria-pressed="false">The Metric</button>
+      </div>
+      <div class="arch-search" role="search">
+        <label class="va-sr" for="arch-q">Search the archive</label>
+        <input id="arch-q" type="search" placeholder="Search titles or numbers (e.g. Milan)" autocomplete="off" spellcheck="false">
+      </div>
+      <p class="arch-count" id="arch-count" aria-live="polite"></p>
+    </div>
+    <div class="arch-none" id="arch-none" hidden><p>No edition found for “<span id="arch-none-q"></span>”. Try another name.</p><button type="button" id="arch-reset">Reset</button></div>
+    <div class="ed-list" id="arch-list">
+      <!-- va:archivio:start --><a class="ed-card" href="/edizione-34#bilancio" data-u="/edizione-34" data-bilancio="+€152,1M|Cassa netta (PFN)|Al 30 giugno 2026, PN €192,4M" data-deal="£621,7M|Debito netto FY25/26|perdita £43M, oneri £69,6M" data-metrica="5%|Quota al calciatore|del prezzo fisso (rinuncia min. 2,5%)"><div class="ed-kpi"><span class="ed-kv">+€152,1M</span><span class="ed-kl">Cassa netta (PFN)</span><span class="ed-ks">Al 30 giugno 2026, PN €192,4M</span></div><div class="ed-meta">#034 · <span><time datetime="2026-12-22">22 Dec 2026</time></span></div><h2 class="ed-title">Napoli a processo, United tra voci e debiti, FIFA al 5%: chi paga?</h2><p class="ed-prev">Napoli tra cassa netta e processo, United tra debiti e voci saudite, la stretta FIFA del 5%.</p></a><a class="ed-card" href="/edizione-33#bilancio" data-u="/edizione-33" data-bilancio="€13,2 mld|Impatto sul PIL|impatto complessivo, ultima stagione" data-deal="38%|Quota ceduta|da FSG, approvata il 07/12" data-metrica="£198,1M|Arsenal (1°)|1° in classifica, 85 punti"><div class="ed-kpi"><span class="ed-kv">€13,2 mld</span><span class="ed-kl">Impatto sul PIL</span><span class="ed-ks">impatto complessivo, ultima stagione</span></div><div class="ed-meta">#033 · <span><time datetime="2026-12-15">15 Dec 2026</time></span></div><h2 class="ed-title">Perdite per €760M, Bezos e Liverpool, Premier: chi incassa davvero?</h2><p class="ed-prev">Club italiani in perdita per €760M, il 38% del Liverpool venduto da FSG e la classifica che divide i soldi della Premier.</p></a><a class="ed-card" href="/edizione-32#bilancio" data-u="/edizione-32" data-bilancio="€429,1M|Ricavi totali 2025/26|+10,3% rispetto al 2024/25" data-deal="30 su 35|Club favorevoli alla 50+1|assemblea dei club, 03/12/2026" data-metrica="£115,6M|Ricavi dai giorni di gara|+13,7% rispetto all&#39;esercizio precedente"><div class="ed-kpi"><span class="ed-kv">€429,1M</span><span class="ed-kl">Ricavi totali 2025/26</span><span class="ed-ks">+10,3% rispetto al 2024/25</span></div><div class="ed-meta">#032 · <span><time datetime="2026-12-08">8 Dec 2026</time></span></div><h2 class="ed-title">Frankfurt in rosso, il controllo resta ai soci, Anfield incassa di più</h2><p class="ed-prev">Eintracht in rosso con ricavi record, i club della Bundesliga confermano il controllo ai soci, Anfield incassa £115,6M dai giorni di gara.</p></a><a class="ed-card" href="/edizione-31#bilancio" data-u="/edizione-31" data-bilancio="+€22,7M|Utile Inter 2025/26|Secondo utile consecutivo" data-deal="2 in due giorni|Nuovi partner ufficiali|NOCO il 24/11, WTW il 26/11" data-metrica="€80,2M|Inter (1ª Serie A)|Diritti tv 2025/26, ripartizione Lega riferita, non ufficiale"><div class="ed-kpi"><span class="ed-kv">+€22,7M</span><span class="ed-kl">Utile Inter 2025/26</span><span class="ed-ks">Secondo utile consecutivo</span></div><div class="ed-meta">#031 · <span><time datetime="2026-12-01">1 Dec 2026</time></span></div><h2 class="ed-title">Inter in utile, Milan e Juve no: quanto pesano stadio e TV?</h2><p class="ed-prev">Tre bilanci italiani, due sponsor nello stadio dell&#39;Everton, e l&#39;ultimo della Premier che incassa più del campione d&#39;Italia.</p></a><a class="ed-card" href="/edizione-30#bilancio" data-u="/edizione-30" data-bilancio="€66M|Perdita netta consolidata 2025/26|rispetto ai €58,1M del 2024/25" data-deal="~6,7%|Quota acquisita|quarto socio esterno" data-metrica="~€1,72 mld|Mercato diritti tv sportivi Italia 2029|stima di settore, mercato di fatto fermo"><div class="ed-kpi"><span class="ed-kv">€66M</span><span class="ed-kl">Perdita netta consolidata 2025/26</span><span class="ed-ks">rispetto ai €58,1M del 2024/25</span></div><div class="ed-meta">#030 · <span><time datetime="2026-11-24">24 Nov 2026</time></span></div><h2 class="ed-title">Juve ancora in rosso, Bayern cede il 6,7%: quanto vale la Champions?</h2><p class="ed-prev">La Juve chiude un altro bilancio in rosso, il Bayern apre il capitale senza cedere il controllo e il mercato tv italiano non cresce.</p></a><a class="ed-card" href="/edizione-29#bilancio" data-u="/edizione-29" data-bilancio="-€136,4M|Perdita netta 2025/26|da -€23,2M un anno prima" data-deal="£5,5 mld|Liverpool|stima, non ufficiale" data-metrica="46%|Real Madrid|2025/26, dato del club"><div class="ed-kpi"><span class="ed-kv neg">-€136,4M</span><span class="ed-kl">Perdita netta 2025/26</span><span class="ed-ks">da -€23,2M un anno prima</span></div><div class="ed-meta">#029 · <span><time datetime="2026-11-17">17 Nov 2026</time></span></div><h2 class="ed-title">Fiorentina in rosso, United senza prezzo certo: chi paga il conto?</h2><p class="ed-prev">La perdita più alta dell&#39;era Commisso, prezzi di club che nessuno conferma e gli stipendi sui ricavi: chi si regge da solo?</p></a><a class="ed-card" href="/edizione-28#bilancio" data-u="/edizione-28" data-bilancio="£677,6M|Ricavi totali|record del club" data-deal="38%|Quota ceduta|opzioni fino al 69% o al 100%" data-metrica="~€50M/anno|Contratto Adidas|stima, dal 2028/29"><div class="ed-kpi"><span class="ed-kv">£677,6M</span><span class="ed-kl">Ricavi totali</span><span class="ed-ks">record del club</span></div><div class="ed-meta">#028 · <span><time datetime="2026-11-10">10 Nov 2026</time></span></div><h2 class="ed-title">Lo United incassa il record e perde di più: cosa fa valere un club?</h2><p class="ed-prev">Manchester United, Liverpool e Milan: un bilancio e due accordi che separano ricavi, debito e marchio. Il campo conta, ma non basta.</p></a><a class="ed-card" href="/edizione-27#bilancio" data-u="/edizione-27" data-bilancio="€1,06 mld|Ricavi ordinari|record del club" data-deal="€650 mln|Valore complessivo|riportato, non ufficiale" data-metrica="1,026 mln|Abbonati Ligue 1+|metà settembre 2025"><div class="ed-kpi"><span class="ed-kv">€1,06 mld</span><span class="ed-kl">Ricavi ordinari</span><span class="ed-ks">record del club</span></div><div class="ed-meta">#027 · <span><time datetime="2026-11-03">3 Nov 2026</time></span></div><h2 class="ed-title">Record di ricavi, ma quanto resta davvero? Barça, Milano e Francia</h2><p class="ed-prev">Barça in perdita malgrado i ricavi record. Milano vende il nome allo stadio. Ligue 1+ e abbonati.</p></a><a class="ed-card" href="/edizione-26#bilancio" data-u="/edizione-26" data-bilancio="-€24M|Perdita netta 2025/26|primo rosso dopo tre utili" data-deal="42%|Quota Pitchwise|Lim resta in maggioranza" data-metrica="€1.221M|Ricavi Real 2025/26|record del club"><div class="ed-kpi"><span class="ed-kv neg">-€24M</span><span class="ed-kl">Perdita netta 2025/26</span><span class="ed-ks">primo rosso dopo tre utili</span></div><div class="ed-meta">#026 · <span><time datetime="2026-10-27">27 Oct 2026</time></span></div><h2 class="ed-title">Il Milan spende, il Valencia apre ai soci, il Real incassa</h2><p class="ed-prev">Il Milan fa mercato da Champions giocando l&#39;Europa League, il Valencia vende il 42% per finire lo stadio, Real e Barça superano il miliardo ma solo uno chiude in utile.</p></a><a class="ed-card ed-card-x" href="/edizione-25" data-u="/edizione-25"><div class="ed-kpi ed-kpi-na"><span class="ed-kna">Numbers under review</span></div><div class="ed-meta">#025 · <span><time datetime="2026-10-20">20 Oct 2026</time></span></div><h2 class="ed-title">Il calcio europeo parla sempre più americano</h2><p class="ed-prev">Il Qatar sonda Oaktree per una quota dell&#39;Inter, Relevent prende i diritti commerciali di club e nazionali UEFA, Liverpool firma una maglia da 60 milioni l&#39;anno: tre mosse in cui il calcio europeo cambia mani.</p></a><a class="ed-card ed-card-x" href="/edizione-24" data-u="/edizione-24"><div class="ed-kpi ed-kpi-na"><span class="ed-kna">Numbers under review</span></div><div class="ed-meta">#024 · <span><time datetime="2026-10-13">13 Oct 2026</time></span></div><h2 class="ed-title">Il rosso del Milan, l&#39;Everton in vendita, il prezzo di una partita del Mondiale per Club</h2><p class="ed-prev">Milan in rosso dopo tre anni, Everton in vendita a 800 milioni, Mondiale per Club costa un miliardo.</p></a><a class="ed-card" href="/edizione-23#bilancio" data-u="/edizione-23" data-bilancio="£320M|Equity Lewis (12 mesi)|ultima tranche £120M" data-deal="2|Club spagnoli acquisiti|aprile-ottobre 2026" data-metrica="40 punti|Soglia retrocessione|oltre 50% prob. (Opta)"><div class="ed-kpi"><span class="ed-kv">£320M</span><span class="ed-kl">Equity Lewis (12 mesi)</span><span class="ed-ks">ultima tranche £120M</span></div><div class="ed-meta">#023 · <span><time datetime="2026-10-06">6 Oct 2026</time></span></div><h2 class="ed-title">Messi, i Lewis e il City: tre modi di prezzare il rischio nel calcio</h2></a><a class="ed-card" href="/edizione-22#bilancio" data-u="/edizione-22" data-bilancio="€22,7M|Utile netto 2025/26|secondo consecutivo" data-deal="10 anni|Durata accordo On|stampa, non ufficiale" data-metrica="9 su 20|Serie A in difficoltà|5 fragili, 4 in tensione"><div class="ed-kpi"><span class="ed-kv">€22,7M</span><span class="ed-kl">Utile netto 2025/26</span><span class="ed-ks">secondo consecutivo</span></div><div class="ed-meta">#022 · <span><time datetime="2026-09-29">29 Sep 2026</time></span></div><h2 class="ed-title">Utili, sponsor e solvibilità: il calcio che cambia (e quello che non cambia)</h2><p class="ed-prev">Inter torna in utile, Mbappé cambia sponsor: il calcio ridisegna i conti (e i rischi).</p></a><a class="ed-card" href="/edizione-21#bilancio" data-u="/edizione-21" data-bilancio="€494,5M|Ricavi totali|bilancio 2024/25" data-deal="£600M|Valutazione implicita|fissata dall&#39;offerta Staveley" data-metrica="~€450M|Valutazione annunciata|debiti inclusi"><div class="ed-kpi"><span class="ed-kv">€494,5M</span><span class="ed-kl">Ricavi totali</span><span class="ed-ks">bilancio 2024/25</span></div><div class="ed-meta">#021 · <span><time datetime="2026-09-22">22 Sep 2026</time></span></div><h2 class="ed-title">Milan, West Ham, Siviglia: chi decide quanto vale un club</h2><p class="ed-prev">Milan leader in ricavi commerciali, West Ham e il prezzo negoziato, Siviglia tra valore e debiti.</p></a><a class="ed-card" href="/edizione-20#bilancio" data-u="/edizione-20" data-bilancio="€50,5M|Ricavi 2025|da €0,8M in 6 anni" data-deal="12/20|Club PL a maggioranza USA|60% della lega" data-metrica="85%|Tetto SCR Premier League|in vigore dal 2026/27"><div class="ed-kpi"><span class="ed-kv">€50,5M</span><span class="ed-kl">Ricavi 2025</span><span class="ed-ks">da €0,8M in 6 anni</span></div><div class="ed-meta">#020 · <span><time datetime="2026-09-15">15 Sep 2026</time></span></div><h2 class="ed-title">Dollari, Squad Cost e il miracolo di Como</h2><p class="ed-prev">Proprietà americana e crescita finanziaria: come cambia il calcio europeo con nuovi modelli economici.</p></a><a class="ed-card ed-card-x" href="/edizione-19" data-u="/edizione-19"><div class="ed-kpi ed-kpi-na"><span class="ed-kna">Numbers under review</span></div><div class="ed-meta">#019 · <span><time datetime="2026-09-08">8 Sep 2026</time></span></div><h2 class="ed-title">Il tesoretto del Napoli, il primo addio del PIF, il muro dei 3,5 miliardi della Premier</h2><p class="ed-prev">Napoli con tesoreria record, PIF cede asset calcistici, Premier domina mercato con 3,5 miliardi di spesa estiva.</p></a><a class="ed-card ed-card-x" href="/edizione-18" data-u="/edizione-18"><div class="ed-kpi ed-kpi-na"><span class="ed-kna">Numbers under review</span></div><div class="ed-meta">#018 · <span><time datetime="2026-09-01">1 Sep 2026</time></span></div><h2 class="ed-title">L&#39;Aston Villa vende i gioielli, il Chelsea e i contratti lunghi e il prezzo che leggi non è quello vero</h2><p class="ed-prev">Villa vende talenti per l&#39;Europa, Chelsea punta sui contratti lunghi, i milioni annunciati sono solo apparenza.</p></a><a class="ed-card" href="/edizione-17#bilancio" data-u="/edizione-17" data-bilancio="~4.000|Abbonamenti 2026/27|minimo era Lotito" data-deal="€25M|Sesko: comprato|nel 2023, dal Salisburgo" data-metrica="80-90%|A chi produce e vende la maglia|del prezzo al dettaglio"><div class="ed-kpi"><span class="ed-kv">~4.000</span><span class="ed-kl">Abbonamenti 2026/27</span><span class="ed-ks">minimo era Lotito</span></div><div class="ed-meta">#017 · <span><time datetime="2026-08-25">25 Aug 2026</time></span></div><h2 class="ed-title">La Lazio senza tifosi, l&#39;RB Lipsia che gioca a fare il fondo, il mito della maglia</h2><p class="ed-prev">Crisi Lazio, modello Lipsia e il falso mito della maglia che ripaga gli acquisti.</p></a><a class="ed-card" href="/edizione-16#bilancio" data-u="/edizione-16" data-bilancio="97,7%|Riempimento medio 2025/26|98,9% escluso ospiti" data-deal="&gt;$7 mld|Valutazione minoranza|circa 1,65 mld £ per il 30%" data-metrica="~18%|Rendimento implicito FSG|annuo, su 16 anni"><div class="ed-kpi"><span class="ed-kv">97,7%</span><span class="ed-kl">Riempimento medio 2025/26</span><span class="ed-ks">98,9% escluso ospiti</span></div><div class="ed-meta">#016 · <span><time datetime="2026-08-18">18 Aug 2026</time></span></div><h2 class="ed-title">La Juve riempie lo stadio, Bezos compra un&#39;opzione, il calcio batte il buyout</h2><p class="ed-prev">Juventus riempie lo stadio, Bezos acquista opzione sul Liverpool, il calcio sfida i buyout fund.</p></a><a class="ed-card" href="/edizione-15#bilancio" data-u="/edizione-15" data-bilancio="fino a £70M/a|Contratto Arsenal (max)|incl. ~£15M bonus, al 2033" data-deal="$114M|Investimento Venezia|quota minoranza, mag 2026" data-metrica="&gt;£1 mld|Spesa Premier finora|finestra aperta al 1 set"><div class="ed-kpi"><span class="ed-kv">fino a £70M/a</span><span class="ed-kl">Contratto Arsenal (max)</span><span class="ed-ks">incl. ~£15M bonus, al 2033</span></div><div class="ed-meta">#015 · <span><time datetime="2026-08-11">11 Aug 2026</time></span></div><h2 class="ed-title">Il valore nascosto dello sponsor</h2><p class="ed-prev">Sponsor premium ridisegna il calcio: dai bundle emirates ai multi-club di Leiweke, il valore vero è nella struttura.</p></a><a class="ed-card" href="/edizione-14#bilancio" data-u="/edizione-14" data-bilancio="150-200 milioni EUR|Costo ristrutturazione|Investimento progetto stadio" data-deal="$15 miliardi|Ricavi Mondiali annuali|Asset commerciale totale" data-metrica="6x|EV/Revenue Liverpool|Multiplo valutazione su ricavi"><div class="ed-kpi"><span class="ed-kv">150-200 milioni EUR</span><span class="ed-kl">Costo ristrutturazione</span><span class="ed-ks">Investimento progetto stadio</span></div><div class="ed-meta">#014 · <span><time datetime="2026-08-04">4 Aug 2026</time></span></div><h2 class="ed-title">Stadi senza proprietà, spin-off senza struttura, multipli senza contesto</h2><p class="ed-prev">Proprietà fragile, strutture vuote, multipli ingannatori nel calcio italiano e globale.</p></a><a class="ed-card" href="/edizione-13#bilancio" data-u="/edizione-13" data-bilancio="~100M€/a|Real Madrid, Emirates|rinnovo 2026, record storico" data-deal="~80M£/a|Buco da divieto|ricavi persi in Premier" data-metrica="~$10M|Ricavo tour big|per una grande squadra"><div class="ed-kpi"><span class="ed-kv">~100M€/a</span><span class="ed-kl">Real Madrid, Emirates</span><span class="ed-ks">rinnovo 2026, record storico</span></div><div class="ed-meta">#013 · <span><time datetime="2026-07-28">28 Jul 2026</time></span></div><h2 class="ed-title">Quanto vale una maglia: il record del Real, il vuoto del Chelsea e il vero senso delle tournée</h2><p class="ed-prev">Real Madrid a 100 milioni annui: lo sponsor di maglia più caro della storia del calcio mondiale.</p></a><a class="ed-card" href="/edizione-12#bilancio" data-u="/edizione-12" data-bilancio="€200 milioni|Valore di mercato|Lamine Yamal luglio 2026" data-deal="7 milioni USD|Costo spot pubblicitario|Super Bowl 2025 benchmark" data-metrica="$13 milioni|Costo asset creato|Investimento pubblico MetLife Stadium"><div class="ed-kpi"><span class="ed-kv">€200 milioni</span><span class="ed-kl">Valore di mercato</span><span class="ed-ks">Lamine Yamal luglio 2026</span></div><div class="ed-meta">#012 · <span><time datetime="2026-07-21">21 Jul 2026</time></span></div><h2 class="ed-title">Mondiali 2026: il campo è già venduto, l&#39;intervallo è un asset, la Spagna incassa sui campioni che ha cresciuto</h2><p class="ed-prev">Mondiali 2026: vivaio spagnolo, intervallo venduto, prato merce. Il calcio è finalmente asset.</p></a><a class="ed-card" href="/edizione-11#bilancio" data-u="/edizione-11" data-bilancio="13 mld $|Giro d&#39;affari FIFA|Ciclo Mondiale 2026" data-deal="85%|Squad Cost Ratio|Tetto Premier League" data-metrica="3,3 mld $|Impatto economico|Regione NY/NJ"><div class="ed-kpi"><span class="ed-kv">13 mld $</span><span class="ed-kl">Giro d&#39;affari FIFA</span><span class="ed-ks">Ciclo Mondiale 2026</span></div><div class="ed-meta">#011 · <span><time datetime="2026-07-14">14 Jul 2026</time></span></div><h2 class="ed-title">Mondiali, Mercato e Biglietti: il valore nascosto dietro i grandi numeri del calcio</h2><p class="ed-prev">Mondiali, mercato e biglietti: come il calcio trasforma sport in asset finanziari globali.</p></a><a class="ed-card" href="/edizione-10#bilancio" data-u="/edizione-10" data-bilancio="~100%|ROI plusvalenze|Costo a libro ~0" data-deal="1-1,5x|Club europei|Multiplo su ricavi" data-metrica="In crescita|Export calciatori|Marocco-Europa, 2022-25"><div class="ed-kpi"><span class="ed-kv">~100%</span><span class="ed-kl">ROI plusvalenze</span><span class="ed-ks">Costo a libro ~0</span></div><div class="ed-meta">#010 · <span><time datetime="2026-07-07">7 Jul 2026</time></span></div><h2 class="ed-title">Non è calciomercato. È gestione del rischio, scouting e geopolitica</h2><p class="ed-prev">Norvegia e Africa ridisegnano il mercato: dal talento sistemico ai flussi migratori del calcio globale.</p></a><a class="ed-card" href="/edizione-9#bilancio" data-u="/edizione-9" data-bilancio="~560 milioni €|Perdite cumulative|2021-2024 sotto scrutinio UEFA" data-deal="+567%|Rendimento Investimento|ROI buy-back e rivendita" data-metrica="90 giorni|Fan Base Growth|Post-annuncio metrica Enterprise Value"><div class="ed-kpi"><span class="ed-kv">~560 milioni €</span><span class="ed-kl">Perdite cumulative</span><span class="ed-ks">2021-2024 sotto scrutinio UEFA</span></div><div class="ed-meta">#009 · <span><time datetime="2026-06-30">30 Jun 2026</time></span></div><h2 class="ed-title">Dietro le quinte del mercato: l&#39;illusione del PSG, il playbook del Real e l&#39;effetto Ronaldinho.</h2><p class="ed-prev">Strategie finanziarie nascoste: PSG in equilibrio, Real Madrid come venture capitalist, Ronaldinho valore commerciale.</p></a><a class="ed-card" href="/edizione-8#bilancio" data-u="/edizione-8" data-bilancio="35,4 milioni €|Utile netto esercizio|Rottura rosso strutturale" data-deal="355M €|Compensazione FIFA 2026|vs 209M Qatar 2022" data-metrica="70%|Squad Cost Rule|dei ricavi annuali"><div class="ed-kpi"><span class="ed-kv">35,4 milioni €</span><span class="ed-kl">Utile netto esercizio</span><span class="ed-ks">Rottura rosso strutturale</span></div><div class="ed-meta">#008 · <span><time datetime="2026-06-23">23 Jun 2026</time></span></div><h2 class="ed-title">Oaktree, FIFA e il salary cap: tre lenti per leggere il futuro del calcio come asset class</h2><p class="ed-prev">Dal debito al salary cap, la finanza governa il futuro dello sport.</p></a><a class="ed-card" href="/edizione-7#bilancio" data-u="/edizione-7" data-bilancio="70%|Squad Cost Ratio|Limite UEFA 2025-26" data-deal="2,7 miliardi USD|Ricavi sponsorship totali|Programma commerciale Mondiale 2026" data-metrica="13 miliardi USD|Ricavi FIFA 2023-2026|Ciclo quadriennale completo"><div class="ed-kpi"><span class="ed-kv">70%</span><span class="ed-kl">Squad Cost Ratio</span><span class="ed-ks">Limite UEFA 2025-26</span></div><div class="ed-meta">#007 · <span><time datetime="2026-06-16">16 Jun 2026</time></span></div><h2 class="ed-title">Chi sta vincendo davvero il business del Calcio</h2><p class="ed-prev">UEFA riforma i conti della Serie A mentre FIFA costruisce il Mondiale più commerciale della storia.</p></a><a class="ed-card" href="/edizione-6#bilancio" data-u="/edizione-6" data-bilancio="4,89 mld €|Debito Serie A|al 30 giugno 2025" data-deal="£750-800 mln|Stadio Everton|costo costruzione" data-metrica="5,5 mld €|Debito sistema|calcio professionistico"><div class="ed-kpi"><span class="ed-kv">4,89 mld €</span><span class="ed-kl">Debito Serie A</span><span class="ed-ks">al 30 giugno 2025</span></div><div class="ed-meta">#006 · <span><time datetime="2026-06-09">9 Jun 2026</time></span></div><h2 class="ed-title">Juventus accumula. Inter ottimizza. Friedkin costruisce. Il Parlamento legifera.</h2><p class="ed-prev">Debiti record e strategie diverse: Juventus accumula, Inter ottimizza, Friedkin costruisce il suo impero.</p></a><a class="ed-card" href="/edizione-5#bilancio" data-u="/edizione-5" data-bilancio="€570M|Impatto totale stimato|costo mancata qualificazione" data-deal="€1,185Mld|Ricavi operativi 2024/25|primo club oltre 1Mld nella storia" data-metrica="€837M|Ricavi operativi PSG|stagione certificata pre-Champions"><div class="ed-kpi"><span class="ed-kv">€570M</span><span class="ed-kl">Impatto totale stimato</span><span class="ed-ks">costo mancata qualificazione</span></div><div class="ed-meta">#005 · <span><time datetime="2026-06-02">2 Jun 2026</time></span></div><h2 class="ed-title">Asimmetrie di valore: Il collasso economico dell&#39;Italia, il record del Real e il private equity a Parigi.</h2><p class="ed-prev">Italia fuori dai Mondiali: -570 milioni. Real Madrid record. PSG convalida modello Arctos.</p></a><a class="ed-card" href="/edizione-4#bilancio" data-u="/edizione-4" data-bilancio="€117M|Premi UEFA Champions|stagione 2024/25" data-deal="0.5–1.0x|Premium valutativo stadio|EV/Revenue aggiuntivo" data-metrica="345|Club in reti MCO|reti multi-squadra globali"><div class="ed-kpi"><span class="ed-kv">€117M</span><span class="ed-kl">Premi UEFA Champions</span><span class="ed-ks">stagione 2024/25</span></div><div class="ed-meta">#004 · <span><time datetime="2026-05-26">26 May 2026</time></span></div><h2 class="ed-title">Arsenal, San Siro e il private capital che ridisegna il calcio</h2><p class="ed-prev">Private equity ridisegna il calcio europeo: da mega-acquisizioni a minoranze strategiche e reti multi-club.</p></a><a class="ed-card" href="/edizione-3#bilancio" data-u="/edizione-3" data-bilancio="£10.75M|Multa Premier League|Pagamenti occulti 2011-2018" data-deal="€450M|Equity deal|Acquisizione 80% Siviglia FC" data-metrica="85%|Soglia verde SCR|Limite annuale costi rosa"><div class="ed-kpi"><span class="ed-kv">£10.75M</span><span class="ed-kl">Multa Premier League</span><span class="ed-ks">Pagamenti occulti 2011-2018</span></div><div class="ed-meta">#003 · <span><time datetime="2026-05-19">19 May 2026</time></span></div><h2 class="ed-title">Ramos compra il Siviglia: 450 milioni per tornare a casa</h2><p class="ed-prev">Il difensore guida Five Eleven Capital nell&#39;acquisizione dell&#39;80% del club andaluso. Chelsea sotto doppio regime sanzionatorio. Premier League cambia le regole del gioco.</p></a><a class="ed-card" href="/edizione-2#bilancio" data-u="/edizione-2" data-bilancio="€172M|Impatto prestiti Serie A|Ammortamenti da riassorbire" data-deal="£20-30M|Valutazione deal|Distressed acquisition" data-metrica="€142M|Premi Arsenal|Ante finale Budapest"><div class="ed-kpi"><span class="ed-kv">€172M</span><span class="ed-kl">Impatto prestiti Serie A</span><span class="ed-ks">Ammortamenti da riassorbire</span></div><div class="ed-meta">#002 · <span><time datetime="2026-05-12">12 May 2026</time></span></div><h2 class="ed-title">Prestiti, Premi Champions e Distressed M&amp;A: il vero stato finanziario del calcio europeo</h2><p class="ed-prev">Sheffield Wednesday, il laboratorio del distressed M&amp;A inglese</p></a><a class="ed-card" href="/edizione-1#bilancio" data-u="/edizione-1" data-bilancio="€4.04 mld|Ricavi Serie A|Massimo storico 2024/25" data-deal="4-5x|Multiplo PE|Vs 15-18x NBA" data-metrica="€137|Stadium yield Bernabéu|Per spettatore 2024/25"><div class="ed-kpi"><span class="ed-kv">€4.04 mld</span><span class="ed-kl">Ricavi Serie A</span><span class="ed-ks">Massimo storico 2024/25</span></div><div class="ed-meta">#001 · <span><time datetime="2026-05-05">5 May 2026</time></span></div><h2 class="ed-title">Serie A, Private Equity e lo Stadio come Bancomat</h2><p class="ed-prev">Bilanci Serie A 2024/25 · PE nel calcio europeo · Stadium yield</p></a><!-- va:archivio:end -->
+    </div>
+  </div>
+
+  <!-- ARTICOLO SINGOLO -->
+  <div class="article" id="article-wrap">
+    <div class="article-top">
+      <a class="art-back" href="/en/archive" onclick="backToList();return false;">Back to the archive</a>
+      <div id="art-edit-bar" style="display:none;gap:8px;align-items:center">
+        <button onclick="toggleEdit()" id="btn-edit">✎ Edit</button>
+        <button onclick="saveEdit()" id="btn-save" style="display:none">Save changes</button>
+        <button onclick="cancelEdit()" id="btn-cancel" style="display:none">Cancel</button>
+        <span id="edit-status" style="font-family:var(--mn);font-size:12px;color:var(--muted)"></span>
+      </div>
+    </div>
+    <div id="art-content"></div>
+  </div>
+
+</div>
+
+<footer class="va-ftr"><div class="footer"><a class="footer-logo va-mono" href="/en/"><img src="/brand/svg/monogramma-ink.svg" alt="Valore Atteso" width="64" height="44" loading="lazy"></a><div class="footer-links"><a href="/en/archive">Archive</a><a href="/en/club-intelligence">Club Intelligence</a><a href="/en/glossary">Glossary</a><a href="/en/about">About us</a><a href="/en/how-we-work">How we work</a><a href="mailto:info@valoreatteso.com">Contact</a><a href="/en/privacy">Privacy</a><a href="/en/cookie-policy">Cookies</a><a href="#" onclick="openCookieSettings()">Manage cookies</a><a href="/en/disclaimer">Disclaimer</a></div></div><div class="legal-note">Valore Atteso is an independent editorial newsletter on the business of football and sport. The information published is for informational and educational purposes only and does not constitute financial, legal, tax or investment advice. Analyses are based on public sources believed to be reliable, with no guarantee of completeness or accuracy. Trademarks, names and crests of clubs and leagues belong to their respective owners and are cited for identification and editorial purposes only; the crests in the Club Intelligence tool are original stylised reinterpretations. Valore Atteso is not affiliated with, sponsored by or endorsed by any club or league. See the <a href="/en/disclaimer" style="color:inherit;text-decoration:underline">full disclaimer</a>.</div></footer>
+
+<script src="/va.js"></script>
+<script>
+const SURL = 'https://xxnmkiwnjpppfzrftvuv.supabase.co';
+const SKEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh4bm1raXduanBwcGZ6cmZ0dnV2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0MTkwNTUsImV4cCI6MjA5MTk5NTA1NX0.2EePZNm_OCc9WscYSG7CL_mbFV6E8ifwV9sP2WxkUo4';
+
+let isAdmin = false;
+let currentEditionId = null;
+let currentEditionNum = null;
+let currentEditionData = null;
+let isEditing = false;
+
+// Modalità modifica: solo con la sessione della Control Room (login su /admin).
+// Il server verifica il cookie; qui si controlla soltanto se la sessione c'è.
+async function hasAdminSession(){
+  try{ const r = await fetch('/api/admin-db/rest/v1/editions?select=id&limit=1'); return r.ok; }
+  catch(e){ return false; }
+}
+async function checkAdmin(){
+  if(localStorage.getItem('va_admin') !== 'yes') return;
+  isAdmin = await hasAdminSession();
+  if(!isAdmin) localStorage.removeItem('va_admin');
+  document.getElementById('art-edit-bar').style.display = isAdmin ? 'flex' : 'none';
+}
+
+function toggleEdit(){
+  isEditing = !isEditing;
+  document.getElementById('btn-edit').style.display = isEditing ? 'none' : 'block';
+  document.getElementById('btn-save').style.display = isEditing ? 'block' : 'none';
+  document.getElementById('btn-cancel').style.display = isEditing ? 'block' : 'none';
+
+  document.querySelectorAll('.edit-field').forEach(el => {
+    el.contentEditable = isEditing ? 'true' : 'false';
+    el.style.outline = isEditing ? '1px dashed var(--rule)' : 'none';
+    el.style.padding = isEditing ? '4px' : '';
+    el.style.background = isEditing ? '#fffde7' : '';
+  });
+
+  if(isEditing) document.getElementById('edit-status').textContent = 'Clicca sui testi per modificarli';
+}
+
+function cancelEdit(){
+  isEditing = false;
+  document.getElementById('btn-edit').style.display = 'block';
+  document.getElementById('btn-save').style.display = 'none';
+  document.getElementById('btn-cancel').style.display = 'none';
+  document.getElementById('edit-status').textContent = '';
+  if(currentEditionNum) openArt(currentEditionNum);
+}
+
+async function saveEdit(){
+  const statusEl = document.getElementById('edit-status');
+  const btnSave = document.getElementById('btn-save');
+  btnSave.disabled = true;
+  btnSave.textContent = 'Salvataggio...';
+
+  try {
+    const titleEl = document.querySelector('.edit-title');
+    const subtitleEl = document.querySelector('.edit-subtitle');
+    const openerEl = document.querySelector('.edit-opener');
+    const secEls = document.querySelectorAll('.edit-sec');
+
+    const sections = Array.from(secEls).map((sec, i) => {
+      const label = sec.querySelector('.edit-label')?.innerText.trim() || '';
+      const title = sec.querySelector('.edit-sec-title')?.innerText.trim() || '';
+      const bodyEl = sec.querySelector('.edit-sec-body');
+      const bodyBlocks = bodyEl ? bodyEl.querySelectorAll('p, div') : [];
+      const body = bodyEl
+        ? (bodyBlocks.length
+            ? Array.from(bodyBlocks).map(b => b.innerText.trim()).filter(Boolean).join('\n\n')
+            : bodyEl.innerText.trim())
+        : '';
+      const verdict = sec.querySelector('.edit-verdict')?.innerText.replace(/^→\s*/,'').trim() || '';
+      const sourcesEl = sec.querySelector('.edit-sources');
+      const sources = sourcesEl ? sourcesEl.innerText.split('·').map(x=>x.replace(/^Fonti:\s*/,'').trim()).filter(Boolean) : [];
+      const kpiRows = sec.querySelectorAll('.edit-kpi-row');
+      const kpisFromDom = Array.from(kpiRows).map(row => ({
+        key: row.querySelector('.edit-kpi-key')?.innerText.trim() || '',
+        value: row.querySelector('.edit-kpi-val')?.innerText.trim() || ''
+      })).filter(k => k.value);
+      // Mantieni KPI esistenti se il DOM non ha campi KPI visibili
+      const existingKpis = (currentEditionData && currentEditionData.sections && currentEditionData.sections[i]) 
+        ? (currentEditionData.sections[i].kpis || currentEditionData.sections[i].kpi_rows || []) 
+        : [];
+      const kpis = kpisFromDom.length > 0 ? kpisFromDom : existingKpis;
+      return { label, title, body, verdict, sources, kpis };
+    });
+
+    const payload = {
+      title: titleEl?.innerText.trim() || '',
+      subtitle: subtitleEl?.innerText.trim() || '',
+      opener: openerEl?.innerText.trim() || '',
+      sections
+    };
+
+    const r = await fetch('/api/admin-db/rest/v1/editions?id=eq.' + encodeURIComponent(currentEditionId), {
+      method: 'PATCH',
+      headers: {'Content-Type':'application/json', Prefer:'return=minimal'},
+      body: JSON.stringify(payload)
+    });
+
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+
+    statusEl.textContent = '✓ Salvato';
+    statusEl.style.color = '#1B4332';
+    isEditing = false;
+    document.getElementById('btn-edit').style.display = 'block';
+    document.getElementById('btn-save').style.display = 'none';
+    document.getElementById('btn-cancel').style.display = 'none';
+    document.querySelectorAll('.edit-field').forEach(el => {
+      el.contentEditable = 'false';
+      el.style.outline = 'none';
+      el.style.padding = '';
+      el.style.background = '';
+    });
+    setTimeout(() => { statusEl.textContent = ''; }, 3000);
+
+  } catch(e) {
+    statusEl.textContent = 'Errore: ' + e.message;
+    statusEl.style.color = 'var(--red)';
+  } finally {
+    btnSave.disabled = false;
+    btnSave.textContent = 'Salva modifiche';
+  }
+}
+
+function decodeHtml(s){const t=document.createElement('textarea');t.innerHTML=String(s||'');return t.value}
+function txt(s){return decodeHtml(String(s||''))}
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+async function sfetch(url){
+  const r = await fetch(SURL+url, {headers:{apikey:SKEY,Authorization:'Bearer '+SKEY}});
+  if(!r.ok) throw new Error('HTTP ' + r.status);
+  const data = await r.json();
+  if(!Array.isArray(data)) throw new Error('Risposta non valida: ' + JSON.stringify(data).slice(0,100));
+  return data;
+}
+
+async function loadList(){
+  const el = document.getElementById('arch-list');
+  // La lista è già nell'HTML (scritta da scripts/generate-edition-pages.js): niente richiesta né salto di layout.
+  if (el.querySelector('.ed-card')) return;
+  el.insertAdjacentHTML('beforeend', '<div class="arch-loading">Caricamento edizioni...</div>');
+  try {
+    const eds = await sfetch('/rest/v1/editions?select=num,title,date,tags,subtitle&order=num.desc&published=eq.true');
+    if(!eds||!eds.length){
+      el.innerHTML = '<div class="arch-empty">Prima edizione in arrivo martedì.<br>Iscriviti per non perderla.</div>';
+      return;
+    }
+    el.innerHTML = '';
+    // Card edizione (fase 2 D): tutta la card è un link alla pagina statica /edizione-N.
+    eds.forEach(e => {
+      const card = document.createElement('a');
+      card.className = 'ed-card';
+      card.href = '/edizione-' + parseInt(e.num, 10);
+      const meta = document.createElement('div');
+      meta.className = 'ed-meta';
+      const date = document.createElement('span');
+      vaSetDate(date, e.date);
+      meta.append('#' + e.num + ' · ', date);
+      const title = document.createElement('h2');
+      title.className = 'ed-title';
+      title.textContent = txt(e.title);
+      card.append(meta, title);
+      if (e.subtitle) {
+        const prev = document.createElement('p');
+        prev.className = 'ed-prev';
+        prev.textContent = txt(e.subtitle);
+        card.appendChild(prev);
+      }
+      el.appendChild(card);
+    });
+  } catch(e) {
+    el.innerHTML = '<div class="arch-empty">Errore nel caricamento. Riprova.</div>';
+  }
+}
+
+async function openArt(num){
+  document.getElementById('list-wrap').classList.add('hidden');
+  document.getElementById('article-wrap').classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+  currentEditionNum = num;
+  isEditing = false;
+  if(isAdmin){
+    document.getElementById('art-edit-bar').style.display = 'flex';
+    document.getElementById('btn-edit').style.display = 'block';
+    document.getElementById('btn-save').style.display = 'none';
+    document.getElementById('btn-cancel').style.display = 'none';
+    document.getElementById('edit-status').textContent = '';
+  }
+  const el = document.getElementById('art-content');
+  el.innerHTML = '<div class="arch-loading">Caricamento edizione...</div>';
+  try {
+    const eds = await sfetch('/rest/v1/editions?num=eq.'+num+'&published=eq.true&select=id,num,title,subtitle,date,opener,sections,tags');
+    const e = eds&&eds[0];
+    if(!e){el.innerHTML='<p>Edizione non trovata.</p>';return;}
+    currentEditionId = e.id;
+    currentEditionData = e;
+    const secs = e.sections||[];
+    const tesi = e.tesi||null;
+    const monitoring = e.monitoring||[];
+    const kpis = e.kpis||[];
+    let sponsors = [];
+    try {
+      const sponsorResponse = await fetch('/api/get-edition-sponsors?edition_id='+encodeURIComponent(e.id));
+      const sponsorData = await sponsorResponse.json();
+      if(sponsorResponse.ok && sponsorData.ok) sponsors = sponsorData.sponsors || [];
+    } catch(_) {}
+
+    el.innerHTML = '';
+
+    // CARD WRAPPER
+    const card = document.createElement('div');
+    card.className = 'art-card';
+
+    // MASTHEAD
+    const masthead = document.createElement('div');
+    masthead.className = 'art-masthead';
+    const mastheadLeft = document.createElement('div');
+    mastheadLeft.className = 'art-masthead-left';
+    const kicker = document.createElement('div');
+    kicker.className = 'art-masthead-kicker';
+    kicker.textContent = 'Questa settimana';
+    mastheadLeft.appendChild(kicker);
+    const titleEl = document.createElement('h1');
+    titleEl.className = 'art-title edit-field edit-title';
+    titleEl.contentEditable = 'false';
+    titleEl.textContent = txt(e.title);
+    mastheadLeft.appendChild(titleEl);
+    if(e.subtitle){
+      const subEl = document.createElement('div');
+      subEl.className = 'art-subtitle edit-field edit-subtitle';
+      subEl.contentEditable = 'false';
+      subEl.textContent = txt(e.subtitle);
+      mastheadLeft.appendChild(subEl);
+    }
+    masthead.appendChild(mastheadLeft);
+    const mastheadRight = document.createElement('div');
+    mastheadRight.className = 'art-masthead-right';
+    const numLabel = document.createElement('div');
+    numLabel.className = 'art-num';
+    numLabel.textContent = 'Edizione';
+    const numBig = document.createElement('div');
+    numBig.className = 'art-num-big';
+    numBig.textContent = '#' + e.num;
+    const dateEl = document.createElement('div');
+    dateEl.className = 'art-date';
+    vaSetDate(dateEl, e.date);
+    mastheadRight.appendChild(numLabel);
+    mastheadRight.appendChild(numBig);
+    mastheadRight.appendChild(dateEl);
+    masthead.appendChild(mastheadRight);
+    card.appendChild(masthead);
+
+    // META
+    const metaEl = document.createElement('div');
+    metaEl.className = 'art-meta';
+    (e.tags||[]).forEach((t,i) => {
+      if(i > 0){ const dot = document.createElement('span'); dot.textContent = '·'; metaEl.appendChild(dot); }
+      const s = document.createElement('span');
+      s.textContent = txt(t);
+      metaEl.appendChild(s);
+    });
+    card.appendChild(metaEl);
+
+    // OPENER
+    if(e.opener){
+      const opEl = document.createElement('div');
+      opEl.className = 'art-opener edit-field edit-opener';
+      opEl.contentEditable = 'false';
+      opEl.textContent = txt(e.opener);
+      card.appendChild(opEl);
+    }
+
+    function appendSponsor(sponsor){
+      if(!sponsor||!sponsor.asset)return;
+      const asset=sponsor.asset;
+      const wrap=document.createElement('div');
+      wrap.className='art-sponsor '+(sponsor.slot_type==='main'?'main':'secondary');
+      const label=document.createElement('div');label.className='art-sponsor-label';label.textContent='Partner · '+(sponsor.slot_type==='main'?'Main slot':'Slot secondario');wrap.appendChild(label);
+      if(asset.logo_signed_url){const img=document.createElement('img');img.src=asset.logo_signed_url;img.alt=sponsor.company||'';wrap.appendChild(img)}
+      const headline=document.createElement('h2');headline.textContent=asset.headline||'';wrap.appendChild(headline);
+      const body=document.createElement('p');body.textContent=asset.body||'';wrap.appendChild(body);
+      const link=document.createElement('a');link.href=asset.cta_url||'#';link.target='_blank';link.rel='noopener sponsored';link.textContent='Scopri di più →';wrap.appendChild(link);
+      const disclosure=document.createElement('small');disclosure.textContent='Contenuto sponsorizzato';wrap.appendChild(disclosure);
+      card.appendChild(wrap);
+    }
+    sponsors.filter(s=>s.slot_type==='main').forEach(appendSponsor);
+
+    // KPI BAR — prende il KPI più importante da ogni sezione
+    const kpiData = secs.slice(0,3).map((s,i) => {
+      const sezKpis = s.kpis || s.kpi_rows || [];
+      const best = sezKpis[0] || {};
+      return {
+        sezione: s.label || ['Il Bilancio','Il Deal','La Metrica'][i] || '',
+        label: best.label || best.key || '',
+        value: best.value || '',
+        sub: best.sub || '',
+        fonte: s.sources?.[0] || ''
+      };
+    });
+    if(kpiData.some(k => k.value)){
+      const kpiBar = document.createElement('div');
+      kpiBar.className = 'art-kpi-bar';
+      kpiData.slice(0,3).forEach(k => {
+        if(!k.value && !k.label) return;
+        const cell = document.createElement('div');
+        cell.className = 'art-kpi-cell';
+        if(k.sezione){ const sezEl = document.createElement('div'); sezEl.className = 'art-kpi-sezione'; sezEl.textContent = txt(k.sezione); cell.appendChild(sezEl); }
+        const lbl = document.createElement('div'); lbl.className = 'art-kpi-label'; lbl.textContent = txt(k.label);
+        const val = document.createElement('div'); val.className = 'art-kpi-val'; val.textContent = txt(k.value);
+        cell.appendChild(lbl); cell.appendChild(val);
+        if(k.sub){ const sub = document.createElement('div'); sub.className = 'art-kpi-sub'; sub.textContent = txt(k.sub); cell.appendChild(sub); }
+        kpiBar.appendChild(cell);
+      });
+      card.appendChild(kpiBar);
+    }
+
+    // SEZIONI
+    secs.forEach((s, i) => {
+      const sec = document.createElement('div');
+      sec.className = 'art-sec edit-sec';
+
+      // Header sezione
+      const secHeader = document.createElement('div');
+      secHeader.className = 'art-sec-header';
+      const secNum = document.createElement('div');
+      secNum.className = 'art-sec-num';
+      secNum.textContent = i + 1;
+      const secTag = document.createElement('div');
+      secTag.className = 'art-sec-tag edit-field edit-label';
+      secTag.contentEditable = 'false';
+      secTag.textContent = txt(s.label || s.section_label || '');
+      const secDivider = document.createElement('div');
+      secDivider.className = 'art-sec-divider';
+      secHeader.appendChild(secNum); secHeader.appendChild(secTag); secHeader.appendChild(secDivider);
+      sec.appendChild(secHeader);
+
+      // Titolo
+      const secTitle = document.createElement('h2');
+      secTitle.className = 'art-sec-title edit-field edit-sec-title';
+      secTitle.contentEditable = 'false';
+      secTitle.textContent = txt(s.title);
+      sec.appendChild(secTitle);
+
+      // Sottotitolo
+      if(s.subtitle){
+        const stEl = document.createElement('div');
+        stEl.className = 'art-sec-subtitle';
+        stEl.textContent = txt(s.subtitle);
+        sec.appendChild(stEl);
+      }
+
+      // Grid body + right
+      const rawKpis = s.kpis?.length ? s.kpis : (s.kpi_rows || []);
+          const kpiRows = rawKpis.map(k => ({...k, key: k.key || k.label || ''}));
+      const hasRight = kpiRows.length || s.bars?.length || s.insight || s.note_box;
+
+      // KPI mobile — griglia orizzontale sotto il titolo (nascosta su desktop)
+      if(kpiRows.length){
+        const kpiMobile = document.createElement('div');
+        kpiMobile.className = 'art-kpi-mobile';
+        kpiRows.slice(0,3).forEach((k,ki) => {
+          const cell = document.createElement('div');
+          cell.className = 'art-kpi-mobile-cell';
+          const valEl = document.createElement('div');
+          valEl.className = 'art-kpi-mobile-val';
+          valEl.textContent = txt(k.value || '');
+          const lblEl = document.createElement('div');
+          lblEl.className = 'art-kpi-mobile-label';
+          lblEl.textContent = txt(k.key || k.label || '');
+          cell.appendChild(valEl);
+          cell.appendChild(lblEl);
+          if(k.sub){
+            const subEl = document.createElement('div');
+            subEl.className = 'art-kpi-mobile-sub';
+            subEl.textContent = txt(k.sub);
+            cell.appendChild(subEl);
+          }
+          kpiMobile.appendChild(cell);
+        });
+        sec.appendChild(kpiMobile);
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'art-sec-grid';
+
+      // Body col
+      const bodyCol = document.createElement('div');
+      bodyCol.className = hasRight ? 'art-sec-body-col' : '';
+      const bodyText = Array.isArray(s.body) ? s.body.join('\n\n') : (s.body || '');
+      const bodyEl = document.createElement('div');
+      bodyEl.className = 'art-body edit-field edit-sec-body';
+      bodyEl.contentEditable = 'false';
+      // Ogni paragrafo diventa un <p>: spaziatura piu ariosa e lettura piu fluida.
+      // In modifica saveEdit ricostruisce il body dai <p>/<div> figli.
+      const paras = String(bodyText).split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
+      (paras.length ? paras : ['']).forEach(p => {
+        const para = document.createElement('p');
+        para.textContent = txt(p);
+        bodyEl.appendChild(para);
+      });
+      bodyCol.appendChild(bodyEl);
+
+      if(s.verdict){
+        const vEl = document.createElement('div');
+        vEl.className = 'art-verdict';
+        const vLabel = document.createElement('div');
+        vLabel.className = 'art-verdict-label';
+        vLabel.textContent = '— La nostra lettura';
+        const vText = document.createElement('div');
+        vText.className = 'art-verdict-text edit-field edit-verdict';
+        vText.contentEditable = 'false';
+        const rawV = txt(s.verdict);
+        vText.textContent = rawV === rawV.toUpperCase() ? rawV[0] + rawV.slice(1).toLowerCase() : rawV;
+        vEl.appendChild(vLabel);
+        vEl.appendChild(vText);
+        bodyCol.appendChild(vEl);
+      }
+
+      const srcData = s.sources?.length ? s.sources : (s.fonte ? [s.fonte] : []);
+      if(srcData.length){
+        const srcEl = document.createElement('div');
+        srcEl.className = 'art-sources edit-field edit-sources';
+        srcEl.contentEditable = 'false';
+        srcEl.textContent = 'Fonti: ' + srcData.map(src=>txt(src)).join(' · ');
+        bodyCol.appendChild(srcEl);
+      }
+
+      grid.appendChild(bodyCol);
+
+      // Right col
+      if(hasRight){
+        const rightCol = document.createElement('div');
+        rightCol.className = 'art-sec-right';
+
+        if(kpiRows.length){
+          const dataBox = document.createElement('div');
+          dataBox.className = 'art-data-box';
+          const boxLabel = document.createElement('div');
+          boxLabel.className = 'art-data-box-label';
+          boxLabel.textContent = 'Dati chiave';
+          dataBox.appendChild(boxLabel);
+          const cardsWrap = document.createElement('div');
+          cardsWrap.style.cssText = 'display:flex;flex-direction:column;gap:8px';
+          kpiRows.forEach(k => {
+            const card = document.createElement('div');
+            card.style.cssText = 'background:var(--cream);border:1px solid var(--rule);border-left:3px solid var(--ink);padding:11px 14px';
+            const labelEl = document.createElement('div');
+            labelEl.style.cssText = 'font-family:var(--mn);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:5px';
+            labelEl.textContent = txt(k.key || k.label || '');
+            const valueEl = document.createElement('div');
+            valueEl.style.cssText = 'font-family:var(--sf);font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.5px;line-height:1;margin-bottom:4px';
+            valueEl.textContent = txt(k.value || '');
+            card.appendChild(labelEl);
+            card.appendChild(valueEl);
+            if(k.sub){
+              const subEl = document.createElement('div');
+              subEl.style.cssText = 'font-family:var(--mn);font-size:12px;color:var(--deepgold);line-height:1.4';
+              subEl.textContent = txt(k.sub);
+              card.appendChild(subEl);
+            }
+            cardsWrap.appendChild(card);
+          });
+          dataBox.appendChild(cardsWrap);
+          rightCol.appendChild(dataBox);
+        }
+
+        if(s.bars?.length){
+          const barsBox = document.createElement('div');
+          barsBox.className = 'art-bars-box';
+          const barsLabel = document.createElement('div'); barsLabel.className = 'art-bars-label'; barsLabel.textContent = txt(s.bars_label || 'Comparazione');
+          barsBox.appendChild(barsLabel);
+          s.bars.forEach((b, bi) => {
+            const row = document.createElement('div'); row.className = 'art-bar-row';
+            const meta = document.createElement('div'); meta.className = 'art-bar-meta';
+            const name = document.createElement('span'); name.className = 'art-bar-name'; name.textContent = txt(b.label);
+            const val = document.createElement('span'); val.className = 'art-bar-val'; val.textContent = (b.stimato?'~':'') + txt(b.value);
+            meta.appendChild(name); meta.appendChild(val);
+            const track = document.createElement('div'); track.className = 'art-bar-track';
+            const fill = document.createElement('div'); fill.className = 'art-bar-fill' + (bi===0?' primary':''); fill.style.width = (b.pct||0)+'%';
+            track.appendChild(fill);
+            row.appendChild(meta); row.appendChild(track);
+            barsBox.appendChild(row);
+          });
+          rightCol.appendChild(barsBox);
+        }
+
+        if(s.note_box){
+          const noteEl = document.createElement('div');
+          noteEl.style.cssText = 'background:var(--cream2);border-left:3px solid var(--deepgold);border-radius:0 8px 8px 0;padding:12px 14px';
+          const noteLabel = document.createElement('div'); noteLabel.style.cssText = 'font-family:var(--mn);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px'; noteLabel.textContent = txt(s.note_box.label||'');
+          const noteText = document.createElement('p'); noteText.style.cssText = 'font-family:var(--sf);font-size:13px;color:var(--ink2);font-weight:300;line-height:1.7;margin:0'; noteText.textContent = txt(s.note_box.text||'');
+          noteEl.appendChild(noteLabel); noteEl.appendChild(noteText);
+          rightCol.appendChild(noteEl);
+        }
+
+        if(s.insight){
+          const insEl = document.createElement('div'); insEl.className = 'art-insight-box';
+          const insLabel = document.createElement('div'); insLabel.className = 'art-insight-label'; insLabel.textContent = txt(s.insight.label||'La lettura');
+          const insText = document.createElement('p'); insText.className = 'art-insight-text'; insText.textContent = txt(s.insight.text||'');
+          insEl.appendChild(insLabel); insEl.appendChild(insText);
+          rightCol.appendChild(insEl);
+        }
+
+        grid.appendChild(rightCol);
+      }
+
+      sec.appendChild(grid);
+      card.appendChild(sec);
+    });
+
+    sponsors.filter(s=>s.slot_type==='secondary').forEach(appendSponsor);
+
+    // TESI
+    if(tesi && (tesi.headline || tesi.top?.length)){
+      const tesiEl = document.createElement('div');
+      tesiEl.className = 'art-tesi';
+      const tesiLabel = document.createElement('div'); tesiLabel.className = 'art-tesi-label'; tesiLabel.textContent = 'La tesi di Valore Atteso';
+      tesiEl.appendChild(tesiLabel);
+      if(tesi.headline){ const hl = document.createElement('p'); hl.className = 'art-tesi-headline'; hl.textContent = txt(tesi.headline); tesiEl.appendChild(hl); }
+      if(tesi.intro){ const intro = document.createElement('p'); intro.className = 'art-tesi-intro'; intro.textContent = txt(tesi.intro); tesiEl.appendChild(intro); }
+      if(tesi.top?.length || tesi.mid?.length){
+        const tesiGrid = document.createElement('div'); tesiGrid.className = 'art-tesi-grid';
+        ['top','mid'].forEach((col,ci) => {
+          if(!tesi[col]?.length) return;
+          const colEl = document.createElement('div'); colEl.className = 'art-tesi-col';
+          const colLabel = document.createElement('div'); colLabel.className = 'art-tesi-col-label'+(col==='mid'?' mid':''); colLabel.textContent = col==='top'?'Top club':'Fascia media';
+          colEl.appendChild(colLabel);
+          tesi[col].forEach(t => { const item = document.createElement('div'); item.className = 'art-tesi-item'+(col==='mid'?' mid':''); item.textContent = txt(t); colEl.appendChild(item); });
+          tesiGrid.appendChild(colEl);
+          if(ci===0 && tesi.mid?.length){ const div = document.createElement('div'); div.className = 'art-tesi-divider'; tesiGrid.appendChild(div); }
+        });
+        tesiEl.appendChild(tesiGrid);
+      }
+      if(monitoring.length){
+        const monEl = document.createElement('div'); monEl.className = 'art-monitoring';
+        const monLabel = document.createElement('div'); monLabel.className = 'art-monitoring-label'; monLabel.textContent = 'Cosa monitoreremo nelle prossime settimane';
+        monEl.appendChild(monLabel);
+        const monGrid = document.createElement('div'); monGrid.className = 'art-monitoring-grid';
+        monitoring.forEach(m => { const item = document.createElement('div'); item.className = 'art-monitoring-item'; item.textContent = txt(m); monGrid.appendChild(item); });
+        monEl.appendChild(monGrid);
+        tesiEl.appendChild(monEl);
+      }
+      card.appendChild(tesiEl);
+    }
+
+    // CTA — cattura email inline (sul pezzo, niente redirect), source per-edizione
+    const ctaEl = document.createElement('div');
+    ctaEl.className = 'art-cta';
+    const cp = document.createElement('p'); cp.textContent = 'Ricevi ogni edizione il martedì mattina';
+    ctaEl.appendChild(cp);
+    ctaEl.appendChild(vaCapture(vaArchSource(e.num, 'fine')));
+    const fine = document.createElement('p'); fine.className = 'va-gate-fine'; fine.textContent = 'Una email a settimana. Niente spam, disiscrizione in un clic.';
+    ctaEl.appendChild(fine);
+    card.appendChild(ctaEl);
+
+    // Ponte verso la monetizzazione: dati completi dei bilanci.
+    const ciEl = document.createElement('div');
+    ciEl.className = 'va-ci';
+    ciEl.appendChild(document.createTextNode('Ti servono i bilanci completi dei club? '));
+    const ciA = document.createElement('a');
+    ciA.href = '/club-intelligence';
+    ciA.textContent = 'Esplora la Club Intelligence →';
+    ciEl.appendChild(ciA);
+    card.appendChild(ciEl);
+
+    el.appendChild(card);
+
+  } catch(e) {
+    el.innerHTML = '<p>Errore nel caricamento.</p>';
+  }
+}
+
+function backToList(){
+  document.getElementById('article-wrap').classList.remove('on');
+  document.getElementById('list-wrap').classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── Cattura email inline (condivisa da tutte le CTA dell'archivio) ──────────
+function vaArchSource(num, pos){ return 'archivio-' + num + '__' + pos; }
+
+// vaSub(form) sta in /va.js (condiviso con le pagine edizione).
+
+function vaCapture(source){
+  var f = document.createElement('form'); f.className = 'va-cap'; f.setAttribute('data-source', source); f.setAttribute('novalidate','');
+  f.onsubmit = function(){ return vaSub(f); };
+  var row = document.createElement('div'); row.className = 'va-cap-row';
+  var inp = document.createElement('input'); inp.type = 'email'; inp.name = 'email'; inp.required = true; inp.placeholder = 'La tua email'; inp.setAttribute('autocomplete','email'); inp.setAttribute('aria-label','Email');
+  var btn = document.createElement('button'); btn.type = 'submit'; btn.className = 'va-btn-primary'; btn.textContent = 'Iscriviti gratis';
+  row.appendChild(inp); row.appendChild(btn); f.appendChild(row);
+  // Consenso come in home (stesso testo e controllo in vaSub); il payload non cambia.
+  var lab = document.createElement('label'); lab.className = 'va-consent';
+  var chk = document.createElement('input'); chk.type = 'checkbox';
+  var txt = document.createElement('span'); txt.append('Accetto la ');
+  var pl = document.createElement('a'); pl.href = '/privacy'; pl.target = '_blank'; pl.textContent = 'Privacy Policy';
+  txt.append(pl, ' e il trattamento dati.');
+  lab.append(chk, txt); f.appendChild(lab);
+  var st = document.createElement('div'); st.className = 'va-cap-status'; st.setAttribute('aria-live','polite'); f.appendChild(st);
+  return f;
+}
+
+// Prompt su scroll ~70%, una volta per visitatore.
+(function(){
+  var bar = null, shown = false;
+  try{ if(localStorage.getItem('va_prompted') === '1') return; }catch(e){}
+  function ensureBar(){
+    if(bar) return bar;
+    bar = document.createElement('div'); bar.id = 'va-scroll-cta';
+    var inr = document.createElement('div'); inr.className = 'sc-in';
+    var t = document.createElement('div'); t.className = 'sc-t'; t.textContent = 'Ti sta piacendo? Ricevila ogni martedì, con il caffè.';
+    inr.appendChild(t);
+    inr.appendChild(vaCapture('archivio__scroll'));
+    var cl = document.createElement('button'); cl.className = 'sc-close'; cl.setAttribute('aria-label','Chiudi'); cl.textContent = '×';
+    cl.onclick = function(){ bar.style.display = 'none'; };
+    inr.appendChild(cl); bar.appendChild(inr);
+    document.body.appendChild(bar);
+    return bar;
+  }
+  function onScroll(){
+    if(shown) return;
+    var h = document.documentElement;
+    var max = (h.scrollHeight - h.clientHeight) || 1;
+    var pct = (h.scrollTop || document.body.scrollTop) / max;
+    if(pct < 0.7) return;
+    shown = true;
+    try{ localStorage.setItem('va_prompted','1'); }catch(e){}
+    ensureBar().style.display = 'block';
+    window.removeEventListener('scroll', onScroll);
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+})();
+
+loadList();
+
+document.addEventListener('keydown', function(e){
+  if(e.altKey && e.key === 'a'){
+    if(isAdmin){
+      isAdmin = false;
+      localStorage.removeItem('va_admin');
+      document.getElementById('art-edit-bar').style.display = 'none';
+      alert('Modalità admin disattivata.');
+    } else {
+      hasAdminSession().then(function(ok){
+        if(ok){
+          isAdmin = true;
+          localStorage.setItem('va_admin','yes');
+          document.getElementById('art-edit-bar').style.display = 'flex';
+          alert('Modalità admin attivata. Apri una newsletter per modificarla.');
+        } else {
+          alert('Accedi prima alla Control Room su /admin, poi torna qui.');
+        }
+      });
+    }
+  }
+});
+
+checkAdmin();
+</script>
+<script>
+/* Fase 4: archivio card-dato. Filtro per sezione (?sezione=deal|metrica, condivisibile), ricerca senza
+   distinzione di maiuscole e accenti su titolo, sottotitolo e KPI pubblicati, contatore e stato vuoto.
+   Solo dati già nell'HTML (data-*): nessuna richiesta di rete. */
+(function(){
+  var list=document.getElementById('arch-list'); if(!list) return;
+  var cards=[].slice.call(list.querySelectorAll('.ed-card')); if(!cards.length) return;
+  var btns=[].slice.call(document.querySelectorAll('.arch-filt [data-sez]'));
+  var input=document.getElementById('arch-q'), count=document.getElementById('arch-count');
+  var none=document.getElementById('arch-none'), noneQ=document.getElementById('arch-none-q'), reset=document.getElementById('arch-reset');
+  var KEYS=['bilancio','deal','metrica'];
+  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var norm=function(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();};
+  var sez=(new URLSearchParams(location.search).get('sezione')||'').toLowerCase();
+  if(KEYS.indexOf(sez)<0) sez='bilancio';
+
+  function fit(el){el.style.fontSize='';var s=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&s>20){s-=2;el.style.fontSize=s+'px';}}
+  function paint(card){
+    var box=card.querySelector('.ed-kpi'); if(!box||card.classList.contains('ed-card-x')) return;
+    var raw=card.getAttribute('data-'+sez), k=null;
+    k=raw?raw.split('|'):null;
+    var v=box.querySelector('.ed-kv'),l=box.querySelector('.ed-kl'),s=box.querySelector('.ed-ks');
+    v.textContent=k?k[0]:''; l.textContent=k?k[1]:''; s.textContent=k?k[2]:'';
+    v.classList.toggle('neg',!!k&&/^\s*[-−]/.test(k[0]));
+    box.classList.toggle('ed-kpi-empty',!k);
+    card.setAttribute('href',card.getAttribute('data-u')+(raw!==null?'#'+sez:''));
+    fit(v);
+  }
+  function setSez(next,animate){
+    sez=next;
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-sez')===sez?'true':'false');});
+    var u=new URL(location.href); if(sez==='bilancio') u.searchParams.delete('sezione'); else u.searchParams.set('sezione',sez);
+    history.replaceState(history.state,'',u.pathname+u.search+u.hash);
+    var vis=cards.filter(function(c){return !c.hidden;});
+    if(!animate||reduced){cards.forEach(paint);return;}
+    vis.forEach(function(c,i){
+      var box=c.querySelector('.ed-kpi'); if(!box||c.classList.contains('ed-card-x')) return;
+      var d=Math.min(i,8)*12;
+      setTimeout(function(){box.classList.add('out');setTimeout(function(){paint(c);box.classList.remove('out');},120);},d);
+    });
+    cards.filter(function(c){return c.hidden;}).forEach(paint);
+  }
+  // Testo di ricerca: titolo, sottotitolo e KPI pubblicati della card (le escluse non hanno KPI).
+  cards.forEach(function(c){
+    var parts=[(c.querySelector('.ed-title')||{}).textContent,(c.querySelector('.ed-prev')||{}).textContent];
+    KEYS.forEach(function(k){var r=c.getAttribute('data-'+k);if(r) parts.push(r.split('|').join(' '));});
+    c.__q=norm(parts.join(' '));
+  });
+  function search(){
+    var q=norm(input.value), words=q?q.split(' '):[], n=0;
+    cards.forEach(function(c){var t=c.__q||'';var ok=words.every(function(w){return t.indexOf(w)>=0;});c.hidden=!ok;if(ok)n++;});
+    count.textContent=n+(n===1?' edizione':' edizioni');
+    none.hidden=n>0; if(n===0) noneQ.textContent=input.value.trim();
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-sez');if(n!==sez)setSez(n,true);});});
+  var t; input.addEventListener('input',function(){clearTimeout(t);t=setTimeout(search,150);});
+  input.addEventListener('search',search);
+  reset.addEventListener('click',function(){input.value='';search();input.focus();});
+  setSez(sez,false); search();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){cards.forEach(function(c){var v=c.querySelector('.ed-kv');if(v)fit(v);});});
+  var rt; addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){cards.forEach(function(c){var v=c.querySelector('.ed-kv');if(v)fit(v);});},150);});
+})();
+</script>
+</body>
+</html>
+
+

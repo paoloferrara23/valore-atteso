@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="preload" href="/fonts/playfair-display-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy | Valore Atteso</title>
+<meta name="description" content="Privacy Policy of Valore Atteso, the newsletter on the business of football.">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#F5F2EB;--cream2:#EDE9E0;--cream3:#E2DDD4;
+  --ink:#1A1A1A;--ink2:#4A4845;--ink3:#4F545F;
+  --rule:#D0CBC0;--red:#C8251D;--green:#1B4332;
+  --dp:var(--va-font-display);
+  --sf:var(--va-font-text);
+  --mn:var(--va-font-mono);
+  --max:720px;
+}
+body{background:var(--cream);color:var(--ink);font-family:var(--sf);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.6}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:var(--cream);border-bottom:1px solid var(--rule);box-shadow:0 1px 12px rgba(0,0,0,.06)}
+.nav{max-width:var(--max);margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:50px}
+.nav-logo{font-family:var(--dp);font-size:17px;font-weight:800;letter-spacing:-.5px;color:var(--ink);text-decoration:none}
+.nav-back{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mn);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);text-decoration:none;transition:color .15s}
+.nav-back:hover{color:var(--red)}
+
+/* CONTENT */
+.wrap{max-width:var(--max);margin:0 auto;padding:56px 24px 80px}
+
+.page-label{font-family:var(--mn);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.page-title{font-family:var(--dp);font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:8px}
+.page-date{font-family:var(--mn);font-size:12px;color:var(--ink3);letter-spacing:.06em;margin-bottom:40px;padding-bottom:24px;border-bottom:2px solid var(--ink)}
+
+/* SOMMARIO */
+.summary{background:var(--cream2);border-left:4px solid var(--green);padding:20px 24px;margin-bottom:48px;border-radius:0 6px 6px 0}
+.summary-title{font-family:var(--mn);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+.summary p{font-family:var(--sf);font-size:15px;color:var(--ink2);font-weight:400;line-height:1.75}
+.summary strong{color:var(--ink);font-weight:400}
+
+/* SEZIONI */
+.section{margin-bottom:44px}
+.section h2{font-family:var(--dp);font-size:1.3rem;font-weight:800;letter-spacing:-.3px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.section h3{font-family:var(--dp);font-size:1rem;font-weight:800;margin:20px 0 8px}
+.section p{font-family:var(--sf);font-size:15px;color:var(--ink2);font-weight:400;line-height:1.8;margin-bottom:14px}
+.section p:last-child{margin-bottom:0}
+.section ul{list-style:none;margin:0 0 14px}
+.section ul li{font-family:var(--sf);font-size:15px;color:var(--ink2);font-weight:400;padding:7px 0;border-bottom:1px solid var(--rule);display:flex;gap:10px;align-items:flex-start;line-height:1.55}
+.section ul li:last-child{border-bottom:none}
+.section ul li::before{content:'→';color:var(--red);flex-shrink:0;font-family:var(--mn);font-size:12px;margin-top:2px}
+.section a{color:var(--red);text-decoration:none}
+.section a:hover{text-decoration:underline}
+
+/* TABELLA */
+.table-wrap{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-family:var(--mn);font-size:12px}
+th{background:var(--ink);color:#fff;padding:10px 14px;text-align:left;letter-spacing:.06em;font-weight:500}
+td{padding:10px 14px;border-bottom:1px solid var(--rule);color:var(--ink2);font-family:var(--sf);font-size:13px;font-weight:400;line-height:1.5}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--cream2)}
+
+/* CONTACT BOX */
+.contact-box{background:var(--ink);color:#fff;padding:28px;border-radius:6px;margin-top:48px}
+.contact-box .label{font-family:var(--mn);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:10px}
+.contact-box h3{font-family:var(--dp);font-size:1.2rem;font-weight:800;margin-bottom:12px}
+.contact-box p{font-family:var(--sf);font-size:14px;color:rgba(255,255,255,.65);font-weight:400;line-height:1.7;margin-bottom:8px}
+.contact-box a{display:inline-block;padding:11px 0;color:rgba(255,255,255,.85);text-decoration:underline}
+
+/* FOOTER */
+footer{border-top:3px double var(--rule);padding:24px;background:var(--cream2)}
+.footer-in{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-logo{font-family:var(--dp);font-size:16px;font-weight:800;letter-spacing:-.3px}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-family:var(--mn);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);text-decoration:none}
+.footer-links a:hover{color:var(--ink)}
+.footer-r{font-family:var(--mn);font-size:12px;color:var(--ink3);letter-spacing:.04em}
+</style>
+<link rel="canonical" href="https://www.valoreatteso.com/en/privacy">
+<link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/privacy">
+<link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/privacy">
+<link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/privacy">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Valore Atteso">
+<meta property="og:title" content="Privacy Policy | Valore Atteso">
+<meta property="og:description" content="How we handle your data. Simple and transparent.">
+<meta property="og:url" content="https://www.valoreatteso.com/en/privacy">
+<meta property="og:image" content="https://www.valoreatteso.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Valore Atteso. Football by the numbers, not the goals.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy Policy | Valore Atteso">
+<meta name="twitter:description" content="How we handle your data. Simple and transparent.">
+<meta name="twitter:image" content="https://www.valoreatteso.com/og.png">
+<meta name="twitter:image:alt" content="Valore Atteso. Football by the numbers, not the goals.">
+<meta property="og:locale" content="en_GB">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/va.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav">
+    <a class="nav-logo va-logo" href="/en/"><img src="/brand/svg/orizzontale-ink.svg" alt="Valore Atteso" width="96" height="32"></a>
+    <span class="va-lang-pair" style="display:inline-flex;align-items:center;gap:20px"><span class="va-lang-pair" style="display:inline-flex;align-items:center;gap:20px"><span class="va-lang-pair" style="display:inline-flex;align-items:center;gap:20px"><span class="va-lang-pair" style="display:inline-flex;align-items:center;gap:20px"><span class="va-lang-pair" style="display:inline-flex;align-items:center;gap:20px"><span class="va-lang-pair" style="display:inline-flex;align-items:center;gap:20px"><span class="va-lang-pair" style="display:inline-flex;align-items:center;gap:20px"><span class="va-lang-pair" style="display:inline-flex;align-items:center;gap:20px"><span class="va-lang-pair" style="display:inline-flex;align-items:center;gap:20px"><a class="nav-back" href="/en/">← Back to home</a><a class="nav-back" data-va-lang href="/privacy" hreflang="it" lang="it" title="Leggi questa pagina in italiano" aria-label="Leggi questa pagina in italiano">Italiano</a></span></span></span></span></span></span></span></span></span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="page-label">Legal notice</div>
+  <h1 class="page-title">Privacy Policy</h1>
+  <div class="page-date">Last updated: June 2026</div>
+
+  <div class="summary">
+    <div class="summary-title">In short</div>
+    <p>We handle your data with respect and transparency. (Courtesy translation: the Italian version prevails.) <strong>We never sell your data.</strong> We use your email address only to send the newsletter you asked for. You can unsubscribe at any time with one click.</p>
+  </div>
+
+  <div class="section">
+    <h2>1. Who we are</h2>
+    <p>Valore Atteso is an independent newsletter on the business of football, created and run by Paolo Ferrara.</p>
+    <p>For any privacy-related question:<br>
+    Email: <a href="mailto:info@valoreatteso.com">info@valoreatteso.com</a></p>
+  </div>
+
+  <div class="section">
+    <h2>2. What this notice applies to</h2>
+    <p>All data collected when you:</p>
+    <ul>
+      <li>visit valoreatteso.com</li>
+      <li>subscribe to the free Tuesday newsletter</li>
+      <li>subscribe by filling in an advertising form (Lead Ad) on Instagram/Meta</li>
+      <li>write to us by email</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>3. What data we collect</h2>
+    <h3>Data you give us</h3>
+    <ul>
+      <li>Email address (the only mandatory item to subscribe)</li>
+      <li>The content of the messages you send us</li>
+    </ul>
+    <h3>Data collected automatically</h3>
+    <ul>
+      <li>Technical data on email opens and clicks (through Resend)</li>
+      <li>IP address, collected temporarily at sign-up to prevent abuse and ensure security</li>
+    </ul>
+    <p>The site uses only essential technical cookies and no tracking or profiling tools: see the <a href="/en/cookie-policy">Cookie Policy</a>.</p>
+    <p>We do not collect sensitive data or data of minors under 18.</p>
+  </div>
+
+  <div class="section">
+    <h2>4. What we use your data for</h2>
+    <ul>
+      <li>Sending you the Tuesday newsletter and communications strictly related to the service</li>
+      <li>Managing subscriptions, unsubscriptions and technical security</li>
+      <li>Analysing email usage to improve content</li>
+      <li>Answering your requests</li>
+      <li>Complying with legal obligations</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>5. Legal basis for processing</h2>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Purpose</th>
+          <th>Legal basis</th>
+        </tr>
+        <tr>
+          <td>Sending the newsletter</td>
+          <td>Explicit, revocable consent</td>
+        </tr>
+        <tr>
+          <td>Technical management and security</td>
+          <td>Legitimate interest</td>
+        </tr>
+        <tr>
+          <td>Analysis and improvement</td>
+          <td>Legitimate interest (aggregated data)</td>
+        </tr>
+        <tr>
+          <td>Answering requests</td>
+          <td>Legitimate interest</td>
+        </tr>
+        <tr>
+          <td>Legal obligations</td>
+          <td>Compliance with a legal obligation</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>6. Newsletter and withdrawal of consent</h2>
+    <p>We send you a newsletter every Tuesday with an analysis of the business of football.</p>
+    <p>You can unsubscribe at any time:</p>
+    <ul>
+      <li>By clicking the "Unsubscribe" link at the bottom of every email</li>
+      <li>By writing to <a href="mailto:info@valoreatteso.com">info@valoreatteso.com</a></li>
+    </ul>
+    <p>Withdrawal is immediate. After you unsubscribe we keep only your email address on a suppression list, so that nothing is sent to you again by mistake.</p>
+  </div>
+
+  <div class="section">
+    <h2>7. Who we share your data with</h2>
+    <p>Only with providers essential to delivering the service, who act as data processors on our behalf:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Provider</th><th>Purpose</th><th>Data location</th></tr>
+        <tr><td>Supabase</td><td>Subscriber database</td><td>European Union (Ireland)</td></tr>
+        <tr><td>Resend</td><td>Email delivery and open/click statistics</td><td>United States</td></tr>
+        <tr><td>Vercel</td><td>Site hosting</td><td>United States / edge network</td></tr>
+        <tr><td>Anthropic</td><td>Generation of editorial content through AI (does not process subscribers' data)</td><td>United States</td></tr>
+        <tr><td>Meta Platforms</td><td>Lead Ads forms on Instagram, if you subscribe through an advertisement</td><td>United States</td></tr>
+        <tr><td>Google</td><td>Loading of the site's fonts (Google Fonts) and storage of internal documents</td><td>United States</td></tr>
+      </table>
+    </div>
+    <h3>Transfers outside the European Union</h3>
+    <p>Some providers are based in the United States. Transfers take place in compliance with Articles 44 et seq. of the GDPR, on the basis of adequate safeguards: the European Commission's Standard Contractual Clauses and/or EU-US Data Privacy Framework certification. The subscriber database (Supabase) is hosted within the European Union.</p>
+    <p><strong>We do not sell, transfer or share your data with third parties for marketing purposes.</strong></p>
+    <h3>Use of artificial intelligence in content</h3>
+    <p>Valore Atteso uses artificial intelligence systems (Anthropic) for research, analysis and drafting of editorial content, always under human review and editorial responsibility, pursuant to Article 50 of EU Regulation 2024/1689 (the AI Act). <strong>Your personal data are not used to generate content or to train artificial intelligence models.</strong> The AI works on public sources and documents about the business of football, not on subscribers' data.</p>
+  </div>
+
+  <div class="section">
+    <h2>8. How long we keep your data</h2>
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Type of data</th>
+          <th>Retention period</th>
+        </tr>
+        <tr>
+          <td>Newsletter subscriber emails</td>
+          <td>Until consent is withdrawn</td>
+        </tr>
+        <tr>
+          <td>Suppression list (unsub)</td>
+          <td>Indefinitely (to avoid future sends)</td>
+        </tr>
+        <tr>
+          <td>Technical logs and IP address (anti-abuse)</td>
+          <td>Up to 12 months</td>
+        </tr>
+        <tr>
+          <td>Contact messages</td>
+          <td>Time needed to reply + 12 months</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>9. Your rights (GDPR)</h2>
+    <p>At any time you can:</p>
+    <ul>
+      <li>Access your personal data</li>
+      <li>Ask for their correction or deletion</li>
+      <li>Restrict or object to the processing</li>
+      <li>Receive your data in a portable format</li>
+      <li>Withdraw your consent at any time</li>
+    </ul>
+    <p>To exercise your rights, write to <a href="mailto:info@valoreatteso.com">info@valoreatteso.com</a>. We will reply within 30 days.</p>
+  </div>
+
+  <div class="section">
+    <h2>10. Complaints</h2>
+    <p>If you believe the processing of your data violates the GDPR, you can lodge a complaint with the Italian supervisory authority:</p>
+    <p><strong>Garante per la protezione dei dati personali (the Italian Data Protection Authority)</strong><br>
+    <a href="https://www.garanteprivacy.it" target="_blank">www.garanteprivacy.it</a></p>
+    <p>We would still ask you to contact us first: we almost always resolve things quickly.</p>
+  </div>
+
+  <div class="section">
+    <h2>11. Changes to this Privacy Policy</h2>
+    <p>Any updates will be published here with the new date. We recommend checking periodically.</p>
+  </div>
+
+  <div class="contact-box">
+    <div class="label">Contact</div>
+    <h3>Valore Atteso</h3>
+    <p>Independent newsletter on the business of football</p>
+    <p>Email: <a href="mailto:info@valoreatteso.com">info@valoreatteso.com</a></p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-in">
+    <a class="footer-logo va-mono" href="/en/"><img src="/brand/svg/monogramma-ink.svg" alt="Valore Atteso" width="64" height="44"></a>
+    <div class="footer-links">
+      <a href="/en/">Home</a>
+      <a href="/en/privacy">Privacy</a>
+      <a href="mailto:info@valoreatteso.com">Contact</a>
+    </div>
+    <div class="footer-r"></div>
+  </div>
+</footer>
+
+</body>
+</html>

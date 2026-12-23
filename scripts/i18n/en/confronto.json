@@ -1,0 +1,56 @@
+{
+  "text": {
+    "Confronto tra club | Valore Atteso": "Club comparison | Valore Atteso",
+    "Due club a confronto sugli stessi numeri, come pubblicati nelle edizioni di Valore Atteso. La differenza compare solo tra valori esatti e calcolati allo stesso modo.": "Two clubs compared on the same numbers, as published in Valore Atteso's editions. The difference appears only between exact values calculated in the same way.",
+    "Valore Atteso. Il calcio dei numeri, non dei goal.": "Valore Atteso. Football by the numbers, not the goals.",
+    "Club Intelligence · Confronto": "Club Intelligence · Comparison",
+    "Due club, gli stessi numeri": "Two clubs, the same numbers",
+    "I valori sono quelli pubblicati nelle edizioni. La differenza compare solo quando i due numeri sono esatti e calcolati allo stesso modo; altrimenti restano affiancati, con il motivo.": "The values are those published in the editions. The difference appears only when the two numbers are exact and calculated in the same way; otherwise they stay side by side, with the reason.",
+    "Altri strumenti": "More tools",
+    "Esplora Club Intelligence →": "Explore Club Intelligence →",
+    "Tutte le edizioni →": "All editions →",
+    "Nessun confronto disponibile.": "No comparison available.",
+    "Scegli il confronto": "Choose a comparison",
+    "La nostra lettura": "Our reading",
+    "Differenza (valori esatti e omogenei)": "Difference (exact, like-for-like values)",
+    "Perdita": "Loss",
+    "Dati da": "Data from",
+    "vs": "vs",
+    "utile": "profit",
+    "perdita": "loss"
+  },
+  "keep": [],
+  "raw": {
+    "): niente differenza.</p>": "): no difference shown.</p>"
+  },
+  "patterns": [
+    [
+      "^Stagione (\\S+) · milioni di euro$",
+      "Season $1 · million euros"
+    ],
+    [
+      "^Da #(\\d+) · Il Bilancio →$",
+      "From #$1 · The Financials →"
+    ],
+    [
+      "^Da #(\\d+) · Il Deal →$",
+      "From #$1 · The Deal →"
+    ],
+    [
+      "^Da #(\\d+) · La Metrica →$",
+      "From #$1 · The Metric →"
+    ],
+    [
+      "^#(\\d+) · Il Bilancio$",
+      "#$1 · The Financials"
+    ],
+    [
+      "^#(\\d+) · Il Deal$",
+      "#$1 · The Deal"
+    ],
+    [
+      "^#(\\d+) · La Metrica$",
+      "#$1 · The Metric"
+    ]
+  ]
+}

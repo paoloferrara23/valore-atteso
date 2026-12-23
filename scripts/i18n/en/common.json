@@ -1,0 +1,51 @@
+{
+  "text": {
+    "Vai al contenuto": "Skip to content",
+    "Valore Atteso": "Valore Atteso",
+    "Newsletter": "Newsletter",
+    "Archivio": "Archive",
+    "Strumento interattivo · i bilanci dei club, leggibili": "Interactive tool · club financial statements, made readable",
+    "Club Intelligence": "Club Intelligence",
+    "Glossario": "Glossary",
+    "About": "About",
+    "Sponsorizza": "Sponsor",
+    "Iscriviti gratis": "Subscribe for free",
+    "Iscriviti": "Subscribe",
+    "Menu": "Menu",
+    "Home": "Home",
+    "Email": "Email",
+    "la tua email": "your email",
+    "La tua email": "Your email",
+    "Accetto la": "I accept the",
+    "Privacy Policy": "Privacy Policy",
+    "e il trattamento dati. Cancellabile in un click.": "and the processing of my data. Unsubscribe in one click.",
+    "e il trattamento dati.": "and the processing of my data.",
+    "Bilanci dei club": "Club financials",
+    "Chi siamo": "About us",
+    "Come lavoriamo": "How we work",
+    "Contatti": "Contact",
+    "Privacy": "Privacy",
+    "Cookie": "Cookies",
+    "Gestisci cookie": "Manage cookies",
+    "Disclaimer": "Disclaimer",
+    "Valore Atteso è una newsletter editoriale indipendente dedicata al business del calcio e dello sport. Le informazioni pubblicate hanno finalità esclusivamente informative e divulgative e non costituiscono consulenza finanziaria, legale, fiscale o di investimento. Le analisi sono elaborate a partire da fonti pubbliche ritenute affidabili, senza garanzia di completezza o accuratezza. Marchi, denominazioni e stemmi dei club e delle leghe appartengono ai rispettivi titolari, citati a soli fini identificativi ed editoriali; gli stemmi nello strumento Club Intelligence sono rielaborazioni originali stilizzate. Valore Atteso non è affiliata, sponsorizzata né approvata da alcun club o lega. Vedi il": "Valore Atteso is an independent editorial newsletter on the business of football and sport. The information published is for informational and educational purposes only and does not constitute financial, legal, tax or investment advice. Analyses are based on public sources believed to be reliable, with no guarantee of completeness or accuracy. Trademarks, names and crests of clubs and leagues belong to their respective owners and are cited for identification and editorial purposes only; the crests in the Club Intelligence tool are original stylised reinterpretations. Valore Atteso is not affiliated with, sponsored by or endorsed by any club or league. See the",
+    "disclaimer completo": "full disclaimer",
+    "Menu principale": "Main menu",
+    "Chiudi": "Close"
+  },
+  "keep": [
+    "PF",
+    "M&amp;A",
+    "UEFA & FFP",
+    "UEFA &amp; FFP",
+    "Private equity",
+    "Club finance",
+    "M&A"
+  ],
+  "raw": {
+    "Newsletter italiana sul business del calcio e banca dati dei bilanci ufficiali dei club di calcio italiani, con documento e pagina di ogni voce.": "Italian newsletter on the business of football and database of the official financial statements of Italian football clubs, with the document and page of every item.",
+    "\"bilanci dei club di calcio\"": "\"football club financial statements\"",
+    "\"finanza del calcio\"": "\"football finance\"",
+    "\"M&A nel calcio\"": "\"M&A in football\""
+  }
+}

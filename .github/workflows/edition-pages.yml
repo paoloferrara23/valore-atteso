@@ -1,6 +1,6 @@
 name: Edition Pages (SEO)
 
-# Genera una pagina statica indicizzabile per ogni edizione pubblicata
+# Genera una pagina statica indicizzabile per ogni edizione pubblicata (e la sua versione inglese in en/)
 # (anteprima + gate iscrizione), aggiorna sitemap.xml e la striscia KPI della home
 # (tra i marcatori va:home-kpi in index.html e iscriviti.html), la lista di /archivio (va:archivio)
 # e le immagini di condivisione in og/,
@@ -46,6 +46,17 @@ jobs:
           else
             node scripts/edition-pages-needed.js
           fi
+      # Traduzione in inglese delle edizioni pubblicate (editions.en): solo le nuove o cambiate. Non tocca il testo italiano.
+      # Se fallisce, le pagine inglesi di quelle edizioni non compaiono (restano online le altre): non blocca la generazione.
+      # Nel controllo leggero ogni 30 minuti non gira (niente costi ripetuti): lo fanno il giro delle 06:00 e l'avvio dalla Control Room.
+      - name: Traduci edizioni in inglese
+        if: steps.check.outputs.run == 'true' && (github.event_name != 'schedule' || github.event.schedule == '0 6 * * *')
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          ANTHROPIC_KEY: ${{ secrets.ANTHROPIC_KEY }}
+        run: node scripts/translate-editions.js
       # Immagini di condivisione per edizione (og/edizione-N.png): se questo passo fallisce le pagine
       # usano l'immagine generica /og.png, quindi non blocca la generazione delle pagine.
       - name: Genera immagini di condivisione
@@ -84,6 +95,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add edizione-*.html sitemap.xml index.html iscriviti.html archivio.html confronto.html llms.txt club-intelligence.html glossario.html
+          git add about.html sponsor.html come-lavoriamo.html privacy.html cookie-policy.html disclaimer.html
+          if [ -d en ]; then git add -A en/; fi
           if [ -f bilanci.html ]; then git add bilanci.html; fi
           if [ -d bilanci ]; then git add -A bilanci/; fi
           if [ -d og ]; then git add og/; fi

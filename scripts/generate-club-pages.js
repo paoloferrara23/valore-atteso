@@ -20,8 +20,16 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
+const { translateHtml } = require('./i18n/translate-html');
+const { decorateIt, decorateEn } = require('./i18n/decorate');
+const { loadDict } = require('./i18n/dict');
 const SITE = 'https://www.valoreatteso.com';
 const OUT_DIR = path.join(ROOT, 'bilanci');
+const OUT_DIR_EN = path.join(ROOT, 'en', 'financials');
+
+// Lingua della pagina in costruzione: si generano prima le pagine italiane, poi quelle inglesi con gli stessi dati.
+let EN = false;
+const T = (it, en) => (EN ? en : it);
 
 // ---------- dati ----------
 
@@ -57,14 +65,16 @@ function fmt(v, dec) {
   const n = num(v);
   if (n == null) return 'n/d';
   // Le cifre come sono in banca dati (fino a 2 decimali), mai arrotondate a una cifra diversa dal documento.
-  return n.toLocaleString('it-IT', { minimumFractionDigits: dec == null ? 1 : dec, maximumFractionDigits: dec == null ? 2 : dec });
+  return n.toLocaleString(EN ? 'en-GB' : 'it-IT', { minimumFractionDigits: dec == null ? 1 : dec, maximumFractionDigits: dec == null ? 2 : dec });
 }
-const mln = v => num(v) == null ? 'n/d' : fmt(v) + ' milioni di euro';
+const mln = v => num(v) == null ? 'n/d' : (EN ? (num(v) < 0 ? '-€' + fmt(-num(v)) : '€' + fmt(v)) + ' million' : fmt(v) + ' milioni di euro');
 const seasonLabel = s => String(s || '').replace('-', '/');
 function isoDate(s) { const m = /^(\d{4}-\d{2}-\d{2})/.exec(String(s || '')); return m ? m[1] : null; }
 function dateIt(s) {
   const d = isoDate(s); if (!d) return null;
-  const mesi = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+  const mesi = EN
+    ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    : ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
   const [y, m, g] = d.split('-').map(Number);
   return g + ' ' + mesi[m - 1] + ' ' + y;
 }
@@ -87,6 +97,12 @@ function wageRatio(f) {
 }
 const jsonLd = obj => '<script type="application/ld+json">' + JSON.stringify(obj).replace(/</g, '\\u003c') + '</script>';
 
+const ROWS_EN = {
+  revenue_total: 'Total revenue', revenue_broadcast: 'of which TV and media rights', revenue_commercial: 'of which commercial and sponsorship',
+  revenue_matchday: 'of which matchday', player_trading_income: 'Income from player sales', wages: 'Personnel costs', amortization: 'Amortisation',
+  ebitda: 'EBITDA (gross operating margin)', net_result: 'Net result', net_debt: 'Net debt (negative = net cash)', equity: 'Shareholders\' equity',
+};
+const perLabel = p => (EN ? ({ consolidato: 'consolidated', separato: 'separate' }[p] || p) : p);
 const ROWS = [
   ['revenue_total', 'Ricavi totali'],
   ['revenue_broadcast', 'di cui diritti TV e media'],
@@ -107,7 +123,7 @@ const ORG = { '@type': 'Organization', name: 'Valore Atteso', url: SITE + '/', e
 
 function head({ title, description, canonical }) {
   return `<!DOCTYPE html>
-<html lang="it">
+<html lang="${EN ? 'en' : 'it'}">
 <head>
 <meta charset="UTF-8">
 <link rel="preload" href="/fonts/playfair-display-800-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -123,8 +139,8 @@ function head({ title, description, canonical }) {
 <meta property="og:image" content="${SITE}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Valore Atteso. Il calcio dei numeri, non dei goal.">
-<meta property="og:locale" content="it_IT">
+<meta property="og:image:alt" content="${EN ? 'Valore Atteso. Football by the numbers, not the goals.' : 'Valore Atteso. Il calcio dei numeri, non dei goal.'}">
+<meta property="og:locale" content="${EN ? 'en_GB' : 'it_IT'}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png">
@@ -196,18 +212,33 @@ function clubPage(club, fins, others, today) {
   const f = fins[0]; // stagione più recente con bilancio verificato
   const s = seasonLabel(f.season);
   const per = perimetro(f);
-  const perTxt = per ? 'bilancio ' + per : 'perimetro non indicato';
+  const perTxt = per ? T('bilancio ' + per, perLabel(per) + ' accounts') : T('perimetro non indicato', 'perimeter not stated');
   const name = club.name;
   const full = club.full_name || club.name;
-  const url = `${SITE}/bilanci/${club.slug}`;
+  const url = EN ? `${SITE}/en/financials/${club.slug}` : `${SITE}/bilanci/${club.slug}`;
   const wr = wageRatio(f);
-  const title = `Bilancio ${name} ${s}: ricavi, risultato e debito | Valore Atteso`;
-  const descParts = [`${name}, bilancio ${s} (${per || 'perimetro n/d'})`, `ricavi ${fmt(f.revenue_total)} mln €`, `risultato netto ${fmt(f.net_result)} mln €`];
-  if (num(f.net_debt) != null) descParts.push(`debito netto ${fmt(f.net_debt)} mln €`);
-  const description = descParts.join(', ') + '. Numeri letti dal documento ufficiale, con fonte.';
+  const title = T(`Bilancio ${name} ${s}: ricavi, risultato e debito | Valore Atteso`, `${name} financial statements ${s}: revenue, result and debt | Valore Atteso`);
+  const descParts = EN
+    ? [`${name}, ${s} accounts (${per ? perLabel(per) : 'perimeter n/a'})`, `revenue €${fmt(f.revenue_total)}M`, `net result €${fmt(f.net_result)}M`]
+    : [`${name}, bilancio ${s} (${per || 'perimetro n/d'})`, `ricavi ${fmt(f.revenue_total)} mln €`, `risultato netto ${fmt(f.net_result)} mln €`];
+  if (num(f.net_debt) != null) descParts.push(EN ? `net debt €${fmt(f.net_debt)}M` : `debito netto ${fmt(f.net_debt)} mln €`);
+  const description = descParts.join(', ') + T('. Numeri letti dal documento ufficiale, con fonte.', '. Figures read from the official document, with source.');
 
   // Frasi in chiaro: le stesse cifre della tabella, citabili una per una.
   const facts = [];
+  if (EN) {
+    facts.push(`In the ${s} season (${perTxt}) ${esc(full)} recorded <strong>total revenue of ${mln(f.revenue_total)}</strong>.`);
+    if (num(f.revenue_broadcast) != null || num(f.revenue_commercial) != null || num(f.revenue_matchday) != null)
+      facts.push(`TV and media rights ${mln(f.revenue_broadcast)}, commercial revenue ${mln(f.revenue_commercial)}, matchday ${mln(f.revenue_matchday)}; income from player sales ${mln(f.player_trading_income)}.`);
+    facts.push(`<strong>Personnel costs</strong> were ${mln(f.wages)}` + (wr ? `, equal to ${fmt(wr.v)}% of revenue${wr.calc ? ' (ratio calculated by Valore Atteso)' : ''}.` : '.'));
+    facts.push(`EBITDA is ${mln(f.ebitda)}, amortisation ${mln(f.amortization)} and the <strong>net result ${mln(f.net_result)}</strong>` + (num(f.net_result) != null ? (num(f.net_result) < 0 ? ' (loss).' : ' (profit).') : '.'));
+    if (num(f.net_debt) != null)
+      facts.push(num(f.net_debt) < 0
+        ? `The net financial position is positive: <strong>net cash of €${fmt(-num(f.net_debt))} million</strong>.`
+        : `<strong>Net debt</strong> is ${mln(f.net_debt)}.`);
+    else facts.push('Net debt is not available in the database for this season.');
+    facts.push(`Shareholders' equity is ${mln(f.equity)}.`);
+  } else {
   facts.push(`Nella stagione ${s} (${perTxt}) ${esc(full)} ha registrato <strong>ricavi totali per ${mln(f.revenue_total)}</strong>.`);
   if (num(f.revenue_broadcast) != null || num(f.revenue_commercial) != null || num(f.revenue_matchday) != null)
     facts.push(`Diritti TV e media ${mln(f.revenue_broadcast)}, ricavi commerciali ${mln(f.revenue_commercial)}, stadio ${mln(f.revenue_matchday)}; proventi dalla cessione di calciatori ${mln(f.player_trading_income)}.`);
@@ -219,54 +250,63 @@ function clubPage(club, fins, others, today) {
       : `Il <strong>debito netto</strong> è di ${mln(f.net_debt)}.`);
   else facts.push('Il debito netto non è disponibile nella banca dati per questa stagione.');
   facts.push(`Il patrimonio netto è di ${mln(f.equity)}.`);
+  }
 
   const seasons = fins.map(x => seasonLabel(x.season));
   const table = `<div class="tbl-wrap"><table>
-<caption class="note" style="caption-side:bottom;text-align:left;padding-top:6px">Milioni di euro. «n/d» = dato non disponibile nel documento o non ancora verificato: non lo stimiamo.</caption>
-<thead><tr><th scope="col">Voce</th>${fins.map(x => `<th scope="col">${esc(seasonLabel(x.season))}<br><span style="text-transform:none;letter-spacing:0">${esc(perimetro(x) || 'n/d')}</span></th>`).join('')}</tr></thead>
+<caption class="note" style="caption-side:bottom;text-align:left;padding-top:6px">${T('Milioni di euro. «n/d» = dato non disponibile nel documento o non ancora verificato: non lo stimiamo.', 'Millions of euros. “n/d” = figure not available in the document or not yet verified: we do not estimate it.')}</caption>
+<thead><tr><th scope="col">${T('Voce', 'Item')}</th>${fins.map(x => `<th scope="col">${esc(seasonLabel(x.season))}<br><span style="text-transform:none;letter-spacing:0">${esc(perimetro(x) ? perLabel(perimetro(x)) : 'n/d')}</span></th>`).join('')}</tr></thead>
 <tbody>
-${ROWS.map(([k, label]) => `<tr${label.startsWith('di cui') ? ' class="sub"' : ''}><td>${esc(label)}</td>${fins.map(x => `<td>${fmt(x[k])}</td>`).join('')}</tr>`).join('\n')}
-<tr><td>Costo del personale / ricavi (%)</td>${fins.map(x => { const w = wageRatio(x); return `<td>${w ? fmt(w.v) + (w.calc ? '*' : '') : 'n/d'}</td>`; }).join('')}</tr>
+${ROWS.map(([k, labelIt]) => { const label = EN ? ROWS_EN[k] : labelIt; return `<tr${labelIt.startsWith('di cui') ? ' class="sub"' : ''}><td>${esc(label)}</td>${fins.map(x => `<td>${fmt(x[k])}</td>`).join('')}</tr>`; }).join('\n')}
+<tr><td>${T('Costo del personale / ricavi (%)', 'Personnel costs / revenue (%)')}</td>${fins.map(x => { const w = wageRatio(x); return `<td>${w ? fmt(w.v) + (w.calc ? '*' : '') : 'n/d'}</td>`; }).join('')}</tr>
 </tbody></table></div>
-<p class="note">* Rapporto calcolato da Valore Atteso dividendo il costo del personale per i ricavi totali.</p>`;
+<p class="note">${T('* Rapporto calcolato da Valore Atteso dividendo il costo del personale per i ricavi totali.', '* Ratio calculated by Valore Atteso by dividing personnel costs by total revenue.')}</p>`;
 
   const sources = fins.map(x => {
     const d = dateIt(x.source_date);
-    return `<div class="src"><p><strong>${esc(seasonLabel(x.season))}:</strong> ${esc(x.source || 'documento non indicato')}</p>${d ? `<p class="note">Data del documento indicata in banca dati: ${esc(d)}.</p>` : ''}</div>`;
+    return `<div class="src"><p><strong>${esc(seasonLabel(x.season))}:</strong> ${esc(x.source || T('documento non indicato', 'document not stated'))}</p>${d ? `<p class="note">${T('Data del documento indicata in banca dati', 'Document date recorded in the database')}: ${esc(d)}.</p>` : ''}</div>`;
   }).join('\n');
 
   const ctx = [];
-  if (club.owner) ctx.push(`<li>Proprietà: ${esc(club.owner)}</li>`);
-  if (club.stadium) ctx.push(`<li>Stadio: ${esc(club.stadium)}${num(club.capacity) ? ' (' + num(club.capacity).toLocaleString('it-IT') + ' posti)' : ''}</li>`);
-  if (num(club.founded)) ctx.push(`<li>Anno di fondazione: ${num(club.founded)}</li>`);
-  if (f.league || club.league) ctx.push(`<li>Campionato nella stagione ${s}: ${esc(f.league || club.league)}</li>`);
+  if (club.owner) ctx.push(`<li>${T('Proprietà', 'Ownership')}: ${esc(club.owner)}</li>`);
+  if (club.stadium) ctx.push(`<li>${T('Stadio', 'Stadium')}: ${esc(club.stadium)}${num(club.capacity) ? ' (' + num(club.capacity).toLocaleString(EN ? 'en-GB' : 'it-IT') + T(' posti)', ' seats)') : ''}</li>`);
+  if (num(club.founded)) ctx.push(`<li>${T('Anno di fondazione', 'Founded')}: ${num(club.founded)}</li>`);
+  if (f.league || club.league) ctx.push(`<li>${T('Campionato nella stagione', 'League in the')} ${s}${T('', ' season')}: ${esc(f.league || club.league)}</li>`);
 
   // Domande e risposte visibili in pagina (stesse parole del FAQPage JSON-LD).
   const qa = [];
+  if (EN) {
+    qa.push([`How much revenue did ${name} generate in the ${s} season?`, `According to the ${perTxt} for ${s}, ${full}'s total revenue was ${mln(f.revenue_total)}. Source: ${f.source || 'the club\'s official document'}.`]);
+    qa.push([`Did ${name} close the ${s} financial year with a profit or a loss?`, num(f.net_result) == null ? `The ${s} net result is not available in the database.` : `${num(f.net_result) < 0 ? 'A loss' : 'A profit'}: the net result is ${mln(f.net_result)} (${perTxt}).`]);
+    qa.push([`What is ${name}'s net debt?`, num(f.net_debt) == null ? `The ${s} net debt is not available in Valore Atteso's database.` : (num(f.net_debt) < 0 ? `At the end of the ${s} season ${name} has net cash of €${fmt(-num(f.net_debt))} million (negative net debt).` : `At the end of the ${s} season ${name}'s net debt is ${mln(f.net_debt)}.`)]);
+    qa.push([`How much does ${name} spend on personnel?`, `In ${s} personnel costs were ${mln(f.wages)}` + (wr ? `, ${fmt(wr.v)}% of revenue.` : '.')]);
+  } else {
   qa.push([`Quanto ha fatturato ${name} nella stagione ${s}?`, `Secondo il ${perTxt} ${s}, i ricavi totali di ${full} sono stati ${mln(f.revenue_total)}. Fonte: ${f.source || 'documento ufficiale del club'}.`]);
   qa.push([`${name} ha chiuso il bilancio ${s} in utile o in perdita?`, num(f.net_result) == null ? `Il risultato netto ${s} non è disponibile nella banca dati.` : `${num(f.net_result) < 0 ? 'In perdita' : 'In utile'}: il risultato netto è di ${mln(f.net_result)} (${perTxt}).`]);
   qa.push([`Qual è il debito netto di ${name}?`, num(f.net_debt) == null ? `Il debito netto ${s} non è disponibile nella banca dati di Valore Atteso.` : (num(f.net_debt) < 0 ? `A fine stagione ${s} ${name} ha una cassa netta di ${fmt(-num(f.net_debt))} milioni di euro (debito netto negativo).` : `A fine stagione ${s} il debito netto di ${name} è di ${mln(f.net_debt)}.`)]);
   qa.push([`Quanto spende ${name} per il personale?`, `Nel ${s} il costo del personale è stato di ${mln(f.wages)}` + (wr ? `, il ${fmt(wr.v)}% dei ricavi.` : '.')]);
+  }
 
-  const otherLinks = others.filter(o => o.slug !== club.slug).map(o => `<li><a href="/bilanci/${esc(o.slug)}">Bilancio ${esc(o.name)}</a></li>`).join('');
+  const base = EN ? '/en/financials/' : '/bilanci/';
+  const otherLinks = others.filter(o => o.slug !== club.slug).map(o => `<li><a href="${base}${esc(o.slug)}">${T('Bilancio', 'Financial statements')} ${esc(o.name)}</a></li>`).join('');
 
   const dataset = {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
-    name: `Bilancio ${full}: dati principali ${seasons.join(', ')}`,
-    description: `Ricavi, costo del personale, EBITDA, risultato netto, debito netto e patrimonio netto di ${full}, letti dal bilancio ufficiale (${seasons.join(', ')}). Milioni di euro.`,
+    name: T(`Bilancio ${full}: dati principali ${seasons.join(', ')}`, `${full} financial statements: key figures ${seasons.join(', ')}`),
+    description: T(`Ricavi, costo del personale, EBITDA, risultato netto, debito netto e patrimonio netto di ${full}, letti dal bilancio ufficiale (${seasons.join(', ')}). Milioni di euro.`, `Revenue, personnel costs, EBITDA, net result, net debt and shareholders' equity of ${full}, read from the official financial statements (${seasons.join(', ')}). Millions of euros.`),
     url,
-    inLanguage: 'it',
+    inLanguage: EN ? 'en' : 'it',
     isAccessibleForFree: true,
     creator: ORG,
     publisher: ORG,
     dateModified: today,
-    keywords: [`bilancio ${name}`, `ricavi ${name}`, `debito ${name}`, 'bilanci club calcio', 'Serie A'],
-    spatialCoverage: { '@type': 'Place', name: 'Italia' },
+    keywords: EN ? [`${name} financial statements`, `${name} revenue`, `${name} debt`, 'football club financials', 'Serie A'] : [`bilancio ${name}`, `ricavi ${name}`, `debito ${name}`, 'bilanci club calcio', 'Serie A'],
+    spatialCoverage: { '@type': 'Place', name: T('Italia', 'Italy') },
     temporalCoverage: fins.map(x => x.season).join(', '),
-    variableMeasured: ROWS.map(r => r[1]),
+    variableMeasured: ROWS.map(r => (EN ? ROWS_EN[r[0]] : r[1])),
     citation: fins.map(x => x.source).filter(Boolean),
-    about: { '@type': 'SportsTeam', name: full, sport: 'Calcio' },
+    about: { '@type': 'SportsTeam', name: full, sport: T('Calcio', 'Football') },
     usageInfo: SITE + '/mcp#condizioni',
   };
   const faq = {
@@ -276,8 +316,8 @@ ${ROWS.map(([k, label]) => `<tr${label.startsWith('di cui') ? ' class="sub"' : '
   const crumbs = {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Valore Atteso', item: SITE + '/' },
-      { '@type': 'ListItem', position: 2, name: 'Bilanci dei club', item: SITE + '/bilanci' },
+      { '@type': 'ListItem', position: 1, name: 'Valore Atteso', item: SITE + (EN ? '/en/' : '/') },
+      { '@type': 'ListItem', position: 2, name: T('Bilanci dei club', 'Club financials'), item: SITE + (EN ? '/en/financials' : '/bilanci') },
       { '@type': 'ListItem', position: 3, name: name, item: url },
     ],
   };
@@ -287,8 +327,8 @@ ${ROWS.map(([k, label]) => `<tr${label.startsWith('di cui') ? ' class="sub"' : '
 <main id="contenuto">
 <div class="wrap">
 <nav class="crumbs" aria-label="Percorso"><a href="/">Valore Atteso</a> / <a href="/bilanci">Bilanci dei club</a> / ${esc(name)}</nav>
-<div class="kicker">Bilancio ${esc(s)} · ${esc(per || 'perimetro n/d')}</div>
-<h1>Bilancio ${esc(name)} ${esc(s)}: i numeri principali</h1>
+<div class="kicker">${T('Bilancio', 'Financial statements')} ${esc(s)} · ${esc(per ? perLabel(per) : T('perimetro n/d', 'perimeter n/a'))}</div>
+<h1>${EN ? `${esc(name)} financial statements ${esc(s)}: key figures` : `Bilancio ${esc(name)} ${esc(s)}: i numeri principali`}</h1>
 <p class="lead">${facts.join(' ')}</p>
 
 <h2>I conti in tabella</h2>
@@ -296,7 +336,7 @@ ${table}
 
 <h2>Fonte</h2>
 ${sources}
-<p class="note">I numeri sono elaborazioni di Valore Atteso sul documento indicato: fa fede il documento originale. ${per === 'separato' ? 'Questo è il bilancio della sola società (separato): non va confrontato direttamente con i bilanci consolidati di altri club. ' : per === 'consolidato' ? 'Questo è il bilancio consolidato del gruppo: il confronto con club che pubblicano solo il bilancio separato va fatto con cautela. ' : ''}Pagina aggiornata il ${esc(dateIt(today))}. Se trovi un errore scrivi a <a href="mailto:info@valoreatteso.com">info@valoreatteso.com</a>.</p>
+<p class="note">${T('I numeri sono elaborazioni di Valore Atteso sul documento indicato: fa fede il documento originale. ', 'The figures are Valore Atteso\'s calculations on the document indicated: the original document prevails. ')}${per === 'separato' ? T('Questo è il bilancio della sola società (separato): non va confrontato direttamente con i bilanci consolidati di altri club. ', 'These are the accounts of the company alone (separate): they should not be compared directly with the consolidated accounts of other clubs. ') : per === 'consolidato' ? T('Questo è il bilancio consolidato del gruppo: il confronto con club che pubblicano solo il bilancio separato va fatto con cautela. ', 'These are the consolidated accounts of the group: comparison with clubs that publish only separate accounts should be made with caution. ') : ''}${T('Pagina aggiornata il', 'Page updated on')} ${esc(dateIt(today))}. ${T('Se trovi un errore scrivi a', 'If you find an error, write to')} <a href="mailto:info@valoreatteso.com">info@valoreatteso.com</a>.</p>
 
 ${ctx.length ? `<h2>Il club</h2>\n<ul>${ctx.join('')}</ul>` : ''}
 
@@ -304,7 +344,7 @@ ${ctx.length ? `<h2>Il club</h2>\n<ul>${ctx.join('')}</ul>` : ''}
 ${qa.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}
 
 <h2>Per citare questi dati</h2>
-<p>Valore Atteso, «Bilancio ${esc(name)} ${esc(s)}», elaborazione sul documento ufficiale del club, <a href="${url}">${url.replace('https://', '')}</a>.</p>
+<p>${EN ? `Valore Atteso, “${esc(name)} financial statements ${esc(s)}”, calculation on the club's official document,` : `Valore Atteso, «Bilancio ${esc(name)} ${esc(s)}», elaborazione sul documento ufficiale del club,`} <a href="${url}">${url.replace('https://', '')}</a>.</p>
 
 <h2>Altri bilanci</h2>
 <ul class="clubs">${otherLinks}</ul>
@@ -319,28 +359,28 @@ ${CTA}
 // ---------- indice /bilanci ----------
 
 function indexPage(rows, today) {
-  const url = SITE + '/bilanci';
-  const title = 'Bilanci dei club di calcio italiani: ricavi, perdite e debito | Valore Atteso';
-  const description = `I bilanci ufficiali di ${rows.length} club italiani in una tabella: ricavi, costo del personale, risultato netto e debito netto, con documento di origine e perimetro.`;
+  const url = SITE + (EN ? '/en/financials' : '/bilanci');
+  const title = T('Bilanci dei club di calcio italiani: ricavi, perdite e debito | Valore Atteso', 'Italian football clubs\' financial statements: revenue, losses and debt | Valore Atteso');
+  const description = T(`I bilanci ufficiali di ${rows.length} club italiani in una tabella: ricavi, costo del personale, risultato netto e debito netto, con documento di origine e perimetro.`, `The official financial statements of ${rows.length} Italian clubs in one table: revenue, personnel costs, net result and net debt, with source document and perimeter.`);
   const sorted = rows.slice().sort((a, b) => (num(b.f.revenue_total) || 0) - (num(a.f.revenue_total) || 0));
   const seasons = [...new Set(rows.map(r => seasonLabel(r.f.season)))];
   const table = `<div class="tbl-wrap"><table>
-<caption class="note" style="caption-side:bottom;text-align:left;padding-top:6px">Milioni di euro, ultima stagione con bilancio verificato per ogni club, ordinati per ricavi. «n/d» = non disponibile.</caption>
-<thead><tr><th scope="col">Club</th><th scope="col">Stagione</th><th scope="col">Perimetro</th><th scope="col">Ricavi</th><th scope="col">Personale</th><th scope="col">Risultato netto</th><th scope="col">Debito netto</th></tr></thead>
+<caption class="note" style="caption-side:bottom;text-align:left;padding-top:6px">${T('Milioni di euro, ultima stagione con bilancio verificato per ogni club, ordinati per ricavi. «n/d» = non disponibile.', 'Millions of euros, latest season with verified accounts for each club, ordered by revenue. “n/d” = not available.')}</caption>
+<thead><tr><th scope="col">Club</th><th scope="col">${T('Stagione', 'Season')}</th><th scope="col">${T('Perimetro', 'Perimeter')}</th><th scope="col">${T('Ricavi', 'Revenue')}</th><th scope="col">${T('Personale', 'Personnel')}</th><th scope="col">${T('Risultato netto', 'Net result')}</th><th scope="col">${T('Debito netto', 'Net debt')}</th></tr></thead>
 <tbody>
-${sorted.map(r => `<tr><td><a href="/bilanci/${esc(r.club.slug)}">${esc(r.club.name)}</a></td><td>${esc(seasonLabel(r.f.season))}</td><td>${esc(perimetro(r.f) || 'n/d')}</td><td>${fmt(r.f.revenue_total)}</td><td>${fmt(r.f.wages)}</td><td>${fmt(r.f.net_result)}</td><td>${fmt(r.f.net_debt)}</td></tr>`).join('\n')}
+${sorted.map(r => `<tr><td><a href="${EN ? '/en/financials/' : '/bilanci/'}${esc(r.club.slug)}">${esc(r.club.name)}</a></td><td>${esc(seasonLabel(r.f.season))}</td><td>${esc(perimetro(r.f) ? perLabel(perimetro(r.f)) : 'n/d')}</td><td>${fmt(r.f.revenue_total)}</td><td>${fmt(r.f.wages)}</td><td>${fmt(r.f.net_result)}</td><td>${fmt(r.f.net_debt)}</td></tr>`).join('\n')}
 </tbody></table></div>`;
   const dataset = {
     '@context': 'https://schema.org', '@type': 'Dataset',
-    name: 'Bilanci dei club di calcio italiani (Valore Atteso)',
-    description: 'Voci principali dei bilanci ufficiali dei club di calcio italiani (ricavi, costo del personale, EBITDA, risultato netto, debito netto, patrimonio netto), con documento di origine e perimetro (consolidato o separato). Solo valori verificati; un dato mancante non viene stimato.',
-    url, inLanguage: 'it', isAccessibleForFree: true, creator: ORG, publisher: ORG, dateModified: today,
-    keywords: ['bilanci Serie A', 'bilanci club calcio italiani', 'ricavi club calcio', 'debito club calcio', 'player trading'],
-    spatialCoverage: { '@type': 'Place', name: 'Italia' },
+    name: T('Bilanci dei club di calcio italiani (Valore Atteso)', 'Financial statements of Italian football clubs (Valore Atteso)'),
+    description: T('Voci principali dei bilanci ufficiali dei club di calcio italiani (ricavi, costo del personale, EBITDA, risultato netto, debito netto, patrimonio netto), con documento di origine e perimetro (consolidato o separato). Solo valori verificati; un dato mancante non viene stimato.', 'Main items of the official financial statements of Italian football clubs (revenue, personnel costs, EBITDA, net result, net debt, shareholders\' equity), with source document and perimeter (consolidated or separate). Verified values only; a missing figure is never estimated.'),
+    url, inLanguage: EN ? 'en' : 'it', isAccessibleForFree: true, creator: ORG, publisher: ORG, dateModified: today,
+    keywords: EN ? ['Serie A financial statements', 'Italian football club financials', 'football club revenue', 'football club debt', 'player trading'] : ['bilanci Serie A', 'bilanci club calcio italiani', 'ricavi club calcio', 'debito club calcio', 'player trading'],
+    spatialCoverage: { '@type': 'Place', name: T('Italia', 'Italy') },
     temporalCoverage: [...new Set(rows.map(r => r.f.season))].join(', '),
-    variableMeasured: ROWS.map(r => r[1]),
+    variableMeasured: ROWS.map(r => (EN ? ROWS_EN[r[0]] : r[1])),
     usageInfo: SITE + '/mcp#condizioni',
-    hasPart: rows.map(r => ({ '@type': 'Dataset', name: 'Bilancio ' + (r.club.full_name || r.club.name), url: SITE + '/bilanci/' + r.club.slug })),
+    hasPart: rows.map(r => ({ '@type': 'Dataset', name: T('Bilancio ', 'Financial statements ') + (r.club.full_name || r.club.name), url: SITE + (EN ? '/en/financials/' : '/bilanci/') + r.club.slug })),
     distribution: [{ '@type': 'DataDownload', name: 'Server MCP (Streamable HTTP)', contentUrl: SITE + '/api/mcp', encodingFormat: 'application/json' }],
   };
   return head({ title, description, canonical: url }) + jsonLd(dataset) + '\n</head>\n<body>\n' + HEADER + `
@@ -349,14 +389,14 @@ ${sorted.map(r => `<tr><td><a href="/bilanci/${esc(r.club.slug)}">${esc(r.club.n
 <nav class="crumbs" aria-label="Percorso"><a href="/">Valore Atteso</a> / Bilanci dei club</nav>
 <div class="kicker">Banca dati · ${esc(seasons.join(', '))}</div>
 <h1>I bilanci dei club di calcio italiani</h1>
-<p class="lead">Ricavi, costo del personale, risultato netto e debito netto di ${rows.length} club, letti dai bilanci ufficiali e controllati uno per uno. Per ogni club indichiamo il documento di origine e se il bilancio è consolidato (gruppo) o separato (sola società). Un valore che non abbiamo verificato non compare, e un dato che manca non viene stimato.</p>
+<p class="lead">${T(`Ricavi, costo del personale, risultato netto e debito netto di ${rows.length} club, letti dai bilanci ufficiali e controllati uno per uno. Per ogni club indichiamo il documento di origine e se il bilancio è consolidato (gruppo) o separato (sola società). Un valore che non abbiamo verificato non compare, e un dato che manca non viene stimato.`, `Revenue, personnel costs, net result and net debt of ${rows.length} clubs, read from the official financial statements and checked one by one. For each club we indicate the source document and whether the accounts are consolidated (group) or separate (the company alone). A value we have not verified does not appear, and a missing figure is never estimated.`)}</p>
 
 <h2>La tabella</h2>
 ${table}
-<p class="note">Attenzione: consolidato e separato non sono direttamente confrontabili. Il debito netto negativo indica una cassa netta. Pagina aggiornata il ${esc(dateIt(today))}.</p>
+<p class="note">${T('Attenzione: consolidato e separato non sono direttamente confrontabili. Il debito netto negativo indica una cassa netta. Pagina aggiornata il', 'Note: consolidated and separate accounts are not directly comparable. Negative net debt means net cash. Page updated on')} ${esc(dateIt(today))}.</p>
 
 <h2>Le schede per club</h2>
-<ul class="clubs">${rows.map(r => `<li><a href="/bilanci/${esc(r.club.slug)}">Bilancio ${esc(r.club.name)}</a></li>`).join('')}</ul>
+<ul class="clubs">${rows.map(r => `<li><a href="${EN ? '/en/financials/' : '/bilanci/'}${esc(r.club.slug)}">${T('Bilancio', 'Financial statements')} ${esc(r.club.name)}</a></li>`).join('')}</ul>
 <p>Lo stesso archivio, interattivo e con i confronti tra club, è in <a href="/club-intelligence">Club Intelligence</a>. Il metodo è spiegato in <a href="/come-lavoriamo">Come lavoriamo</a>.</p>
 ${CTA}
 </div>
@@ -393,16 +433,33 @@ async function main() {
   if (!rows.length) throw new Error('Nessun bilancio verificato letto: non scrivo nulla.');
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.mkdirSync(OUT_DIR_EN, { recursive: true });
   const keep = new Set();
+  const hasEn = new Set(rows.map(r => '/en/financials/' + r.club.slug).concat('/en/financials'));
+  const dict = loadDict('bilanci');
+  // Pagina inglese: stessi dati e frasi inglesi del generatore, testi fissi (intestazione, piè di pagina, titoli) dal dizionario.
+  const toEn = (html, itUrl, enUrl) => decorateEn(translateHtml(html, dict, { has: hasEn }).html, itUrl, enUrl);
+  const allClubs = rows.map(x => x.club);
   for (const r of rows) {
     const file = r.club.slug + '.html';
     keep.add(file);
-    fs.writeFileSync(path.join(OUT_DIR, file), clubPage(r.club, r.fins, rows.map(x => x.club), today));
+    EN = false;
+    const itPage = clubPage(r.club, r.fins, allClubs, today);
+    fs.writeFileSync(path.join(OUT_DIR, file), decorateIt(itPage, '/bilanci/' + r.club.slug, '/en/financials/' + r.club.slug));
+    EN = true;
+    const enPage = clubPage(r.club, r.fins, allClubs, today);
+    fs.writeFileSync(path.join(OUT_DIR_EN, file), toEn(enPage, '/bilanci/' + r.club.slug, '/en/financials/' + r.club.slug));
+    EN = false;
   }
-  // L'indice è bilanci.html in radice (/bilanci con cleanUrls), le schede in bilanci/ (/bilanci/<slug>).
-  fs.writeFileSync(path.join(ROOT, 'bilanci.html'), indexPage(rows, today));
+  // L'indice è bilanci.html in radice (/bilanci con cleanUrls), le schede in bilanci/ (/bilanci/<slug>); in inglese en/financials.html e en/financials/<slug>.
+  EN = false;
+  fs.writeFileSync(path.join(ROOT, 'bilanci.html'), decorateIt(indexPage(rows, today), '/bilanci', '/en/financials'));
+  EN = true;
+  fs.writeFileSync(path.join(ROOT, 'en', 'financials.html'), toEn(indexPage(rows, today), '/bilanci', '/en/financials'));
+  EN = false;
   // Un club che perde il bilancio verificato perde anche la pagina.
   for (const f of fs.readdirSync(OUT_DIR)) if (f.endsWith('.html') && !keep.has(f)) fs.unlinkSync(path.join(OUT_DIR, f));
+  for (const f of fs.readdirSync(OUT_DIR_EN)) if (f.endsWith('.html') && !keep.has(f)) fs.unlinkSync(path.join(OUT_DIR_EN, f));
 
   const llms = rows.map(r => `- [Bilancio ${r.club.name} ${seasonLabel(r.f.season)}](${SITE}/bilanci/${r.club.slug}): ricavi ${fmt(r.f.revenue_total)} mln €, risultato netto ${fmt(r.f.net_result)} mln €, ${perimetro(r.f) || 'perimetro n/d'}.`).join('\n');
   replaceBlock('llms.txt', '<!-- va:bilanci:start -->', '<!-- va:bilanci:end -->', llms);

@@ -10,6 +10,9 @@ const fs = require('fs');
 const path = require('path');
 
 const SITE = 'https://www.valoreatteso.com';
+const { translateHtml } = require('./i18n/translate-html');
+const { decorateIt, decorateEn } = require('./i18n/decorate');
+const { loadDict } = require('./i18n/dict');
 const ROOT = path.resolve(__dirname, '..');
 const PREVIEW_CHARS = 320;
 
@@ -185,6 +188,21 @@ function slug(num) {
   const n = parseInt(num, 10);
   return 'edizione-' + (Number.isFinite(n) ? n : String(num));
 }
+// Versione inglese: editions.en = { title, subtitle, opener, sections, tags, seo_title, seo_description, source_hash }.
+function enSlug(num) {
+  const n = parseInt(num, 10);
+  return 'edition-' + (Number.isFinite(n) ? n : String(num));
+}
+// L'edizione con i testi inglesi al posto di quelli italiani (stessi numero, data, struttura), o null se non è tradotta.
+function localizedEdition(ed) {
+  const e = ed && ed.en;
+  if (!e || typeof e !== 'object' || !e.title || !Array.isArray(e.sections) || !e.sections.length) return null;
+  return Object.assign({}, ed, {
+    title: e.title, subtitle: e.subtitle || '', opener: e.opener || '', sections: e.sections,
+    tags: Array.isArray(e.tags) ? e.tags : (ed.tags || []),
+    seo_title: e.seo_title || null, seo_description: e.seo_description || null,
+  });
+}
 
 // ---------- template pagina ----------
 
@@ -192,8 +210,11 @@ function slug(num) {
 const { isExcluded } = require('./edizioni-escluse.js');
 const { contentHash } = require('../api/_lib/content-hash');
 const ogFile = num => path.join(ROOT, 'og', slug(num) + '.png');
-function ogImageFor(ed) {
-  if (isExcluded(ed.num) || !fs.existsSync(ogFile(ed.num))) return null;
+const ogFileEn = num => path.join(ROOT, 'og', 'en', enSlug(num) + '.png');
+function ogImageFor(ed, en) {
+  if (isExcluded(ed.num)) return null;
+  if (en) return fs.existsSync(ogFileEn(ed.num)) ? `${SITE}/og/en/${enSlug(ed.num)}.png` : null;
+  if (!fs.existsSync(ogFile(ed.num))) return null;
   return `${SITE}/og/${slug(ed.num)}.png`;
 }
 
@@ -206,7 +227,7 @@ const ICON_LINK = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 2
 const ICON_CHAT = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-5A8 8 0 1 1 21 12Z"/></svg>';
 
 // Ancora della sezione dal suo tag (Il Bilancio → bilancio…); i tag diversi delle prime edizioni non ne ricevono.
-const SECTION_ANCHORS = [['bilancio', /bilancio/i], ['deal', /\bdeal\b/i], ['metrica', /metrica/i]];
+const SECTION_ANCHORS = [['bilancio', /bilancio|financials/i], ['deal', /\bdeal\b/i], ['metrica', /metrica|\bmetric\b/i]];
 function sectionAnchors(sections) {
   const used = new Set();
   return sections.map(s => {
@@ -222,11 +243,31 @@ const SUB_ON_NAVY_MAX = 135;
 
 // nav = { prev, next }: edizione precedente (più vecchia) e successiva (più recente), se esistono.
 function buildEditionHtml(ed, nav = {}) {
-  const url = SITE + '/' + slug(ed.num);
+  if (nav.lang === 'en') return buildEditionHtmlEn(ed, nav);
+  const out = buildEditionHtmlIt(ed, nav);
+  // hreflang e selettore verso l'inglese, solo se l'edizione è tradotta.
+  return decorateIt(out, '/' + slug(ed.num), nav.hasEn ? '/en/' + enSlug(ed.num) : null);
+}
+
+// Pagina inglese: lo stesso template con i testi inglesi dell'edizione; i testi fissi (etichette, bottoni, moduli)
+// si traducono con il dizionario «edizione» + common. Le voci dei dati (titoli, corpo, KPI) arrivano già in inglese.
+let EDITION_DICT = null;
+function buildEditionHtmlEn(ed, nav) {
+  let html = buildEditionHtmlIt(ed, Object.assign({}, nav, { lang: 'en' }));
+  EDITION_DICT = EDITION_DICT || loadDict('edizione');
+  html = translateHtml(html, EDITION_DICT, { has: nav.has }).html;
+  html = html.replace('<html lang="it"', '<html lang="en"').replace('<meta property="og:locale" content="it_IT">', '<meta property="og:locale" content="en_GB">');
+  html = html.replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + SITE + '/en/' + enSlug(ed.num) + '">');
+  return decorateEn(html, '/' + slug(ed.num), '/en/' + enSlug(ed.num));
+}
+
+function buildEditionHtmlIt(ed, nav = {}) {
+  const en = nav.lang === 'en';
+  const url = SITE + (en ? '/en/' + enSlug(ed.num) : '/' + slug(ed.num));
   const desc = metaDescription(ed); // JSON-LD: invariato
   const seo = seoMeta(ed);
   const sections = Array.isArray(ed.sections) ? ed.sections : [];
-  const og = ogImageFor(ed);
+  const og = ogImageFor(ed, en);
   const ogUrl = og || `${SITE}/og.png`;
   const ogAlt = og ? `Valore Atteso #${ed.num} · ${ed.title}` : 'Valore Atteso. Il calcio dei numeri, non dei goal.';
   const anchors = sectionAnchors(sections);
@@ -308,7 +349,7 @@ function buildEditionHtml(ed, nav = {}) {
     image: og || undefined,
     datePublished: iso,
     dateModified: iso,
-    inLanguage: 'it',
+    inLanguage: en ? 'en' : 'it',
     isAccessibleForFree: true,
     author: { '@type': 'Organization', name: 'Valore Atteso' },
     publisher: {
@@ -511,19 +552,36 @@ ${EDITION_JS}
 
 function buildSitemap(editions) {
   const today = new Date().toISOString().slice(0, 10);
-  const staticUrls = STATIC_PAGES.map(p =>
-    `  <url>\n    <loc>${SITE}${p.loc}</loc>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`
-  );
-  const edUrls = editions.map(ed =>
-    `  <url>\n    <loc>${SITE}/${slug(ed.num)}</loc>\n    <lastmod>${isoDate(ed.date) || today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`
-  );
+  const { PAGES, SITE: _s } = require('./i18n/pages');
+  const enExists = f => fs.existsSync(path.join(ROOT, f));
+  // Una voce con le alternative di lingua (hreflang) quando esiste la versione inglese.
+  const entry = (itLoc, enLoc, extra) => {
+    const alt = enLoc
+      ? `\n    <xhtml:link rel="alternate" hreflang="it" href="${SITE}${itLoc}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${enLoc}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${itLoc}"/>` : '';
+    return { it: `  <url>\n    <loc>${SITE}${itLoc}</loc>${alt}\n${extra}\n  </url>`, en: enLoc ? `  <url>\n    <loc>${SITE}${enLoc}</loc>${alt}\n${extra}\n  </url>` : null };
+  };
+  const out = [];
+  const add = e => { out.push(e.it); if (e.en) out.push(e.en); };
+  const noindex = new Set(PAGES.filter(p => p.noindex).map(p => p.enUrl));
+  STATIC_PAGES.forEach(p => {
+    const pg = PAGES.find(x => x.itUrl === p.loc);
+    const en = pg && enExists(pg.en) ? pg.enUrl : null;
+    add(entry(p.loc, en, `    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority}</priority>`));
+  });
   // Pagine dei bilanci per club (scritte da generate-club-pages.js in bilanci/): /bilanci e /bilanci/<slug>.
   const bilDir = path.join(ROOT, 'bilanci');
   const bilLocs = (fs.existsSync(path.join(ROOT, 'bilanci.html')) ? ['/bilanci'] : []).concat(fs.existsSync(bilDir)
     ? fs.readdirSync(bilDir).filter(f => /^[a-z0-9-]+\.html$/.test(f)).sort().map(f => '/bilanci/' + f.replace(/\.html$/, '')) : []);
-  const bilUrls = bilLocs
-    .map(loc => `  <url>\n    <loc>${SITE}${loc}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>${loc === '/bilanci' ? '0.8' : '0.7'}</priority>\n  </url>`);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${staticUrls.concat(bilUrls, edUrls).join('\n')}\n</urlset>\n`;
+  bilLocs.forEach(loc => {
+    const en = loc === '/bilanci' ? (enExists('en/financials.html') ? '/en/financials' : null)
+      : (enExists('en/financials/' + loc.slice(9) + '.html') ? '/en/financials/' + loc.slice(9) : null);
+    add(entry(loc, en, `    <changefreq>monthly</changefreq>\n    <priority>${loc === '/bilanci' ? '0.8' : '0.7'}</priority>`));
+  });
+  editions.forEach(ed => {
+    const en = localizedEdition(ed) ? '/en/' + enSlug(ed.num) : null;
+    add(entry('/' + slug(ed.num), en, `    <lastmod>${isoDate(ed.date) || today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>`));
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${out.join('\n')}\n</urlset>\n`;
 }
 
 // ---------- home e /iscriviti: striscia "In sintesi · 3 numeri" ----------
@@ -763,7 +821,9 @@ function cfSide(p, r, side, max) {
     + (ex ? `<span class="cf-ex" style="width:${ex.toFixed(1)}%"></span>` : '') + '</span></span></div>';
 }
 
-function buildConfronto(pairs) {
+function buildConfronto(pairs, en) {
+  // Versione inglese: i valori e le etichette sono tradotti, le citazioni restano quelle italiane dell'edizione (lang="it").
+  const q = txt => en ? `<span lang="it">${txt}</span>` : txt;
   if (!pairs.length) return '<p class="cf-empty">Nessun confronto disponibile.</p>';
   const tabs = `<div class="cf-tabs" role="tablist" aria-label="Scegli il confronto">${pairs.map((p, i) =>
     `<button type="button" role="tab" id="cf-tab-${p.id}" aria-controls="cf-${p.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(p.tab)}</button>`).join('')}</div>`;
@@ -774,14 +834,15 @@ function buildConfronto(pairs) {
       addRef(r.a.ed, r.a.sez); addRef(r.b.ed, r.b.sez);
       const max = Math.max(Math.abs(r.a.valore), Math.abs(r.b.valore));
       const note = r.diff
-        ? `<p class="cf-diff"><span class="cf-sw cf-sw-ex" aria-hidden="true"></span>${esc(r.diff.club)} +${esc(r.diff.text)} ${CF_UNIT} di ${esc(r.metrica.charAt(0).toLowerCase() + r.metrica.slice(1))} (${esc(p.stagione)})</p>`
+        ? (en ? `<p class="cf-diff"><span class="cf-sw cf-sw-ex" aria-hidden="true"></span>${esc(r.diff.club)} +${esc(r.diff.text)} million euros of ${esc(/^[A-Z]{2}/.test(r.metrica) ? r.metrica : r.metrica.charAt(0).toLowerCase() + r.metrica.slice(1))} (${esc(p.stagione)})</p>`
+          : `<p class="cf-diff"><span class="cf-sw cf-sw-ex" aria-hidden="true"></span>${esc(r.diff.club)} +${esc(r.diff.text)} ${CF_UNIT} di ${esc(r.metrica.charAt(0).toLowerCase() + r.metrica.slice(1))} (${esc(p.stagione)})</p>`)
         : r.nota
-          ? `<p class="cf-note">«${esc(r.nota.cit)}» (<a href="${cfHref(r.nota.ed, r.nota.sez)}">${cfRef(r.nota.ed, r.nota.sez)}</a>): niente differenza.</p>`
+          ? `<p class="cf-note">${q('«' + esc(r.nota.cit) + '»')} (<a href="${cfHref(r.nota.ed, r.nota.sez)}">${cfRef(r.nota.ed, r.nota.sez)}</a>): niente differenza.</p>`
           : r.motivo ? `<p class="cf-note">${esc(r.motivo)}</p>` : '';
       return `<div class="cf-row"><h3 class="cf-m">${esc(r.metrica)}</h3><div class="cf-bars">${cfSide(p, r, 'a', max)}${cfSide(p, r, 'b', max)}</div>${note}</div>`;
     }).join('');
     const read = p.lettura
-      ? `<figure class="cf-read"><figcaption>La nostra lettura</figcaption><blockquote>«${esc(p.lettura.cit)}»</blockquote>`
+      ? `<figure class="cf-read"><figcaption>La nostra lettura</figcaption><blockquote>${q('«' + esc(p.lettura.cit) + '»')}</blockquote>`
         + `<a href="${cfHref(p.lettura.ed, p.lettura.sez)}">Da ${cfRef(p.lettura.ed, p.lettura.sez)} →</a></figure>`
       : '';
     return `<section class="cf-pair" id="cf-${p.id}" role="tabpanel" aria-labelledby="cf-tab-${p.id}">`
@@ -793,6 +854,24 @@ function buildConfronto(pairs) {
       + `</ul></div>${rows}<p class="cf-src">Dati da ${refs.map(x => `<a href="${cfHref(x.ed, x.sez)}">${cfRef(x.ed, x.sez)}</a>`).join(', ')}</p></div>${read}</section>`;
   }).join('');
   return tabs + panels;
+}
+
+// Coppie per la pagina inglese: etichette, club, segni e numeri tradotti (formato inglese); le citazioni restano italiane.
+function localizeConfrontoPairs(pairs) {
+  const ov = JSON.parse(fs.readFileSync(path.join(__dirname, 'i18n', 'en', 'confronto-pairs.json'), 'utf8'));
+  const swap = t => String(t).replace(/circa/g, 'about').replace(/[.,]/g, c => (c === '.' ? ',' : '.'));
+  return pairs.filter(p => ov[p.id]).map(p => {
+    const o = ov[p.id];
+    const side = v => Object.assign({}, v, { testo: swap(v.testo), segno: v.segno ? (ov.segno[v.segno] || v.segno) : v.segno });
+    return Object.assign({}, p, {
+      tab: o.tab, a: o.a, b: o.b,
+      righe: p.righe.map(r => Object.assign({}, r, {
+        metrica: o.metrics[r.metrica] || r.metrica, a: side(r.a), b: side(r.b),
+        motivo: r.motivo ? (o.motivo[r.motivo] || r.motivo) : r.motivo,
+        diff: r.diff ? Object.assign({}, r.diff, { club: r.diff.side === 'a' ? o.a : o.b, text: swap(r.diff.text) }) : r.diff,
+      })),
+    });
+  });
 }
 
 function updateConfronto(editions, file = path.join(ROOT, 'confronto.html')) {
@@ -807,6 +886,33 @@ function updateConfronto(editions, file = path.join(ROOT, 'confronto.html')) {
   return pairs.length;
 }
 
+// ---------- blocchi della versione inglese (home, iscriviti, archivio, Terminale) ----------
+// Gli stessi costruttori dell'italiano, con le sole edizioni tradotte (editions.en). I marcatori non fanno parte
+// del blocco: build-en.js li tiene da sé. Restituisce { has, blocks } oppure null se nessuna edizione è tradotta.
+function englishBlocks(editions) {
+  const en = editions.map(localizedEdition).filter(Boolean);
+  if (!en.length) return null;
+  const strip = h => h.split(HOME_START).join('').split(HOME_END).join('').split(TERM_START).join('').split(TERM_END).join('');
+  const has = new Set(en.map(e => '/en/' + enSlug(e.num)));
+  return {
+    has,
+    blocks: {
+      'home-kpi': (inner, page) => {
+        const ed = en.find(e => !isExcluded(e.num) && homeKpis(e));
+        if (!ed) return inner;
+        const link = page && page.it === 'iscriviti.html' ? "Leggi l'ultima edizione →" : 'Leggi →';
+        return strip(buildHomeKpi(ed, homeKpis(ed), link));
+      },
+      terminale: () => strip(buildTerminal(en)),
+      archivio: () => buildArchiveCards(en),
+      confronto: () => {
+        const { pairs } = validateConfronto(editions.filter(e => e && e.num && e.title), require('./confronto-config.js'));
+        return buildConfronto(localizeConfrontoPairs(pairs), true);
+      },
+    },
+  };
+}
+
 // ---------- data ----------
 
 async function fetchEditions() {
@@ -819,12 +925,15 @@ async function fetchEditions() {
   const url = base + '/rest/v1/editions?published=eq.true&order=num.desc'
     + '&select=num,title,subtitle,date,tags,opener,sections';
   const headers = { apikey: key, Authorization: 'Bearer ' + key };
-  // seo_title e seo_description: se la chiave in uso non può leggerle (grant mancante) si ripiega sulle colonne di
-  // sempre, così la generazione delle pagine non si ferma e i metadati restano quelli attuali.
-  let r = await fetch(url + ',seo_title,seo_description', { headers });
-  if (!r.ok && (r.status === 400 || r.status === 401 || r.status === 403)) {
-    console.warn('[generate-edition-pages] seo_title/seo_description non leggibili (' + r.status + '): metadati attuali');
-    r = await fetch(url, { headers });
+  // Colonne in più, dalla più completa alla più semplice: `en` (testi inglesi), seo_title e seo_description.
+  // Se la chiave in uso non le può leggere (grant mancante) o la colonna non esiste ancora, si ripiega sulle
+  // colonne di sempre, così la generazione delle pagine non si ferma.
+  const tries = [',seo_title,seo_description,en', ',seo_title,seo_description', ''];
+  let r;
+  for (let i = 0; i < tries.length; i++) {
+    r = await fetch(url + tries[i], { headers });
+    if (r.ok || ![400, 401, 403].includes(r.status) || i === tries.length - 1) break;
+    console.warn('[generate-edition-pages] colonne ' + tries[i].slice(1) + ' non leggibili (' + r.status + '): ripiego su meno colonne');
   }
   if (!r.ok) throw new Error('Supabase ' + r.status + ' ' + (await r.text()));
   return r.json();
@@ -835,24 +944,39 @@ async function main() {
   const valid = editions.filter(e => e && e.num && e.title);
   valid.sort((a, b) => parseInt(b.num, 10) - parseInt(a.num, 10));
 
-  let written = 0;
+  let written = 0, writtenEn = 0;
+  // Edizioni tradotte (editions.en): hanno anche /en/edition-N. Le vicine di una pagina inglese sono solo tradotte.
+  const enList = valid.filter(e => localizedEdition(e));
+  const hasEnUrls = new Set(enList.map(e => '/en/' + enSlug(e.num)));
   valid.forEach((ed, i) => {
     const file = path.join(ROOT, slug(ed.num) + '.html');
     // valid è in ordine decrescente: la successiva (più recente) sta prima, la precedente dopo.
-    fs.writeFileSync(file, buildEditionHtml(ed, { next: valid[i - 1], prev: valid[i + 1] }));
+    fs.writeFileSync(file, buildEditionHtml(ed, { next: valid[i - 1], prev: valid[i + 1], hasEn: hasEnUrls.has('/en/' + enSlug(ed.num)) }));
     written++;
   });
+  fs.mkdirSync(path.join(ROOT, 'en'), { recursive: true });
+  enList.forEach((ed, i) => {
+    const loc = localizedEdition(ed), nx = enList[i - 1], pv = enList[i + 1];
+    fs.writeFileSync(path.join(ROOT, 'en', enSlug(ed.num) + '.html'),
+      buildEditionHtml(loc, { lang: 'en', has: hasEnUrls, next: nx && localizedEdition(nx), prev: pv && localizedEdition(pv) }));
+    writtenEn++;
+  });
+  // Una pagina inglese che non ha più la traduzione (colonna svuotata) non resta online.
+  const enDir = path.join(ROOT, 'en');
+  fs.readdirSync(enDir).filter(f => /^edition-\d+\.html$/.test(f)).forEach(f => { if (!hasEnUrls.has('/en/' + f.replace(/\.html$/, ''))) fs.unlinkSync(path.join(enDir, f)); });
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(valid));
   updateArchive(valid);
   updateTerminal(valid);
   updateConfronto(valid);
   let home = false;
   for (const t of HOME_TARGETS) home = updateHome(valid, path.join(ROOT, t.file), t.linkText) || home;
+  // Versione inglese delle pagine fisse (e dei blocchi generati sopra), dai dizionari in scripts/i18n/en/.
+  if (process.env.SKIP_EN !== '1') await require('./build-en.js').run(editions);
 
-  console.log(`[generate-edition-pages] ${written} pagine edizione + sitemap.xml (${valid.length} URL edizioni)` + (home ? ` + KPI home dalla #${home}` : ''));
+  console.log(`[generate-edition-pages] ${written} pagine edizione (+${writtenEn} in inglese) + sitemap.xml (${valid.length} URL edizioni)` + (home ? ` + KPI home dalla #${home}` : ''));
 }
 
-module.exports = { seoMeta, esc, buildEditionHtml, buildSitemap, teaser, metaDescription, slug, buildHomeKpi, homeKpis, updateHome, fetchEditions, isoDate, buildArchiveCards, updateArchive, terminalRows, buildTerminal, updateTerminal, validateConfronto, buildConfronto, updateConfronto };
+module.exports = { englishBlocks, enSlug, localizedEdition, seoMeta, esc, buildEditionHtml, buildSitemap, teaser, metaDescription, slug, buildHomeKpi, homeKpis, updateHome, fetchEditions, isoDate, buildArchiveCards, updateArchive, terminalRows, buildTerminal, updateTerminal, validateConfronto, buildConfronto, updateConfronto };
 
 if (require.main === module) {
   main().catch(e => { console.error(e); process.exit(1); });

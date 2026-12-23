@@ -22,32 +22,32 @@
    },
    "card": {
     "top": 496,
-    "bottom": 1107,
-    "h": 612
+    "bottom": 1127,
+    "h": 632
    },
    "kpi": [
     {
-     "v": "-€24M",
+     "v": "+€152,1M",
      "fits": true
     },
     {
-     "v": "42%",
+     "v": "£621,7M",
      "fits": true
     },
     {
-     "v": "€1.221M",
+     "v": "5%",
      "fits": true
     }
    ],
    "overflow": false,
    "h1": 1,
    "robots": "noindex, follow",
-   "inlineBytes": 10768,
+   "inlineBytes": 10805,
    "errors": [],
    "requests": [
     {
      "url": "/iscriviti",
-     "bytes": 10762
+     "bytes": 10799
     },
     {
      "url": "/fonts/playfair-display-800-latin.woff2",
@@ -59,10 +59,10 @@
     },
     {
      "url": "/va.js",
-     "bytes": 9541
+     "bytes": 11196
     }
    ],
-   "totalBytes": 53345
+   "totalBytes": 55037
   },
   "375": {
    "contrast": [],
@@ -86,47 +86,47 @@
    },
    "card": {
     "top": 461,
-    "bottom": 1049,
-    "h": 588
+    "bottom": 1073,
+    "h": 612
    },
    "kpi": [
     {
-     "v": "-€24M",
+     "v": "+€152,1M",
      "fits": true
     },
     {
-     "v": "42%",
+     "v": "£621,7M",
      "fits": true
     },
     {
-     "v": "€1.221M",
+     "v": "5%",
      "fits": true
     }
    ],
    "overflow": false,
    "h1": 1,
    "robots": "noindex, follow",
-   "inlineBytes": 10768,
+   "inlineBytes": 10805,
    "errors": [],
    "requests": [
     {
      "url": "/iscriviti",
-     "bytes": 10762
-    },
-    {
-     "url": "/fonts/playfair-display-800-latin.woff2",
-     "bytes": 23272
+     "bytes": 10799
     },
     {
      "url": "/brand/svg/monogramma-ink.svg",
      "bytes": 9770
     },
     {
+     "url": "/fonts/playfair-display-800-latin.woff2",
+     "bytes": 23272
+    },
+    {
      "url": "/va.js",
-     "bytes": 9541
+     "bytes": 11196
     }
    ],
-   "totalBytes": 53345
+   "totalBytes": 55037
   },
   "640": {
    "contrast": [],
@@ -155,27 +155,27 @@
    },
    "kpi": [
     {
-     "v": "-€24M",
+     "v": "+€152,1M",
      "fits": true
     },
     {
-     "v": "42%",
+     "v": "£621,7M",
      "fits": true
     },
     {
-     "v": "€1.221M",
+     "v": "5%",
      "fits": true
     }
    ],
    "overflow": false,
    "h1": 1,
    "robots": "noindex, follow",
-   "inlineBytes": 10768,
+   "inlineBytes": 10805,
    "errors": [],
    "requests": [
     {
      "url": "/iscriviti",
-     "bytes": 10762
+     "bytes": 10799
     },
     {
      "url": "/brand/svg/monogramma-ink.svg",
@@ -187,10 +187,10 @@
     },
     {
      "url": "/va.js",
-     "bytes": 9541
+     "bytes": 11196
     }
    ],
-   "totalBytes": 53345
+   "totalBytes": 55037
   },
   "1280": {
    "contrast": [],
@@ -219,42 +219,42 @@
    },
    "kpi": [
     {
-     "v": "-€24M",
+     "v": "+€152,1M",
      "fits": true
     },
     {
-     "v": "42%",
+     "v": "£621,7M",
      "fits": true
     },
     {
-     "v": "€1.221M",
+     "v": "5%",
      "fits": true
     }
    ],
    "overflow": false,
    "h1": 1,
    "robots": "noindex, follow",
-   "inlineBytes": 10768,
+   "inlineBytes": 10805,
    "errors": [],
    "requests": [
     {
      "url": "/iscriviti",
-     "bytes": 10762
-    },
-    {
-     "url": "/fonts/playfair-display-800-latin.woff2",
-     "bytes": 23272
+     "bytes": 10799
     },
     {
      "url": "/brand/svg/monogramma-ink.svg",
      "bytes": 9770
     },
     {
+     "url": "/fonts/playfair-display-800-latin.woff2",
+     "bytes": 23272
+    },
+    {
      "url": "/va.js",
-     "bytes": 9541
+     "bytes": 11196
     }
    ],
-   "totalBytes": 53345
+   "totalBytes": 55037
   }
  },
  "form": {
