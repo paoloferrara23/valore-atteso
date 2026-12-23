@@ -529,6 +529,18 @@
   </url>
   <url>
     <loc>https://www.valoreatteso.com/edizione-29</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/edizione-29"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/edition-29"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/edizione-29"/>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/edition-29</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/edizione-29"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/edition-29"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/edizione-29"/>
     <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -553,6 +565,18 @@
   </url>
   <url>
     <loc>https://www.valoreatteso.com/edizione-27</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/edizione-27"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/edition-27"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/edizione-27"/>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/edition-27</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/edizione-27"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/edition-27"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/edizione-27"/>
     <lastmod>2026-11-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -631,6 +655,18 @@
   </url>
   <url>
     <loc>https://www.valoreatteso.com/edizione-22</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/edizione-22"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/edition-22"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/edizione-22"/>
+    <lastmod>2026-09-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/edition-22</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/edizione-22"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/edition-22"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/edizione-22"/>
     <lastmod>2026-09-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -997,6 +1033,18 @@
   </url>
   <url>
     <loc>https://www.valoreatteso.com/edizione-1</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/edizione-1"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/edition-1"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/edizione-1"/>
+    <lastmod>2026-05-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.valoreatteso.com/en/edition-1</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/edizione-1"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/edition-1"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/edizione-1"/>
     <lastmod>2026-05-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
