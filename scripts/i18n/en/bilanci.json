@@ -1,0 +1,33 @@
+{
+  "text": {
+    "Valore Atteso. Il calcio dei numeri, non dei goal.": "Valore Atteso. Football by the numbers, not the goals.",
+    "Percorso": "Breadcrumb",
+    "/ Bilanci dei club": "/ Club financials",
+    "I bilanci dei club di calcio italiani": "Italian football clubs' financial statements",
+    "La tabella": "The table",
+    "Le schede per club": "Club pages",
+    "Lo stesso archivio, interattivo e con i confronti tra club, è in": "The same archive, interactive and with club comparisons, is in",
+    ". Il metodo è spiegato in": ". The method is explained in",
+    "I conti in tabella": "The accounts in a table",
+    "Fonte": "Source",
+    "Il club": "The club",
+    "Domande frequenti": "Frequently asked questions",
+    "Per citare questi dati": "How to cite this data",
+    "Altri bilanci": "Other financial statements",
+    "Confronta i club su ogni voce in": "Compare clubs on every item in",
+    "o vedi": "or see",
+    "tutti i bilanci": "all financial statements",
+    "Ogni martedì un bilancio, un deal e una metrica.": "Every Tuesday, one financial statement, one deal and one metric.",
+    "La newsletter di Valore Atteso è gratuita:": "The Valore Atteso newsletter is free:",
+    "iscriviti": "subscribe",
+    "Per sviluppatori e agenti AI: gli stessi dati sono disponibili dal": "For developers and AI agents: the same data are available from the",
+    "server MCP di Valore Atteso": "Valore Atteso MCP server",
+    ", con il dettaglio delle voci, il documento e la pagina di ogni valore.": ", with the item-level detail, the document and the page of every value.",
+    "Valore Atteso è una newsletter editoriale indipendente dedicata al business del calcio e dello sport. Le informazioni pubblicate hanno finalità esclusivamente informative e divulgative e non costituiscono consulenza finanziaria, legale, fiscale o di investimento. I numeri sono elaborazioni di Valore Atteso su documenti pubblici dei club: fa fede il documento originale. Marchi e denominazioni dei club appartengono ai rispettivi titolari, citati a soli fini identificativi. Valore Atteso non è affiliata, sponsorizzata né approvata da alcun club o lega. Vedi il": "Valore Atteso is an independent editorial newsletter on the business of football and sport. The information published is for informational and educational purposes only and does not constitute financial, legal, tax or investment advice. The figures are Valore Atteso's calculations on clubs' public documents: the original document prevails. Trademarks and names of clubs belong to their respective owners and are cited for identification purposes only. Valore Atteso is not affiliated with, sponsored by or endorsed by any club or league. See the",
+    "Club": "Club"
+  },
+  "patterns": [
+    ["^Banca dati · (.+)$", "Database · $1"]
+  ],
+  "keep": []
+}

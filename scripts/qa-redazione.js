@@ -424,6 +424,45 @@ process.argv.slice(2).forEach(file => {
   t('seo: il resto della pagina è identico (cambiano solo i 6 metadati)', strip(hp) === strip(hs));
 }
 
+{ // versione inglese: traduzione delle edizioni (estrazione, reinserimento, controlli) e pagina /en/edition-N
+  const tr = require('./translate-editions.js');
+  const g = require('./generate-edition-pages.js');
+  const it = Object.assign(clone(base), { num: '031', date: '2026-12-01', tags: ['Club finance'], seo_title: 'Titolo SEO 12', seo_description: 'Descrizione SEO 34',
+    sections: [{ label: 'Il Bilancio', title: 'Utile di 22,7 milioni', body: ['Primo paragrafo con 22,7 milioni.', 'Secondo paragrafo.'], verdict: 'Verdetto 2025/26', sources: ['Bilancio 2025/26'], kpis: [{ label: 'Utile Inter', value: '+€22,7M', sub: 'secondo anno' }] }] });
+  const items = tr.extract(it);
+  t('inglese: si estraggono titolo, sottotitolo, apertura, tag, SEO, sezioni e KPI', ['title', 'subtitle', 'opener', 'tag.0', 'seo_title', 'seo_description', 's0.label', 's0.title', 's0.body.0', 's0.body.1', 's0.verdict', 's0.src.0', 's0.kpis.0.value'].every(id => items.some(i => i.id === id)));
+  const good = {}; items.forEach(i => { good[i.id] = i.text.replace(/22,7/g, '22.7').replace(/^Il Bilancio$/, 'The Financials').replace(/[A-Za-z]+/g, w => w === 'The' || w === 'Financials' ? w : 'word'); });
+  good['s0.label'] = 'The Financials';
+  t('inglese: una traduzione con gli stessi numeri passa i controlli', tr.validate(items, good, it).length === 0, tr.validate(items, good, it).join(' | '));
+  const badNum = Object.assign({}, good, { 's0.body.0': 'First paragraph with 22.8 million.' });
+  t('inglese: un numero cambiato è BLOCCATO', tr.validate(items, badNum, it).some(e => /s0\.body\.0.*numeri/.test(e)));
+  const badDash = Object.assign({}, good, { title: 'Profit \u2014 22.7 million' });
+  t('inglese: il trattino lungo è BLOCCATO', tr.validate(items, badDash, it).some(e => /trattino/.test(e)));
+  const badIt = Object.assign({}, good, { subtitle: 'Il bilancio della società non ha dati' });
+  t('inglese: testo rimasto in italiano è BLOCCATO', tr.validate(items, badIt, it).some(e => /italiano/.test(e)));
+  const missing = Object.assign({}, good); delete missing['s0.verdict'];
+  t('inglese: una stringa mancante è BLOCCATA', tr.validate(items, missing, it).some(e => /mancante/.test(e)));
+  const en = tr.apply(it, good);
+  t('inglese: il reinserimento conserva la struttura (sezioni, paragrafi, KPI, fonti)', en.sections.length === 1 && en.sections[0].body.length === 2 && en.sections[0].kpis.length === 1 && en.sections[0].sources.length === 1 && en.sections[0].kpis[0].value === good['s0.kpis.0.value']);
+  t('inglese: il testo italiano originale non viene modificato', it.title === base.title && it.sections[0].title === 'Utile di 22,7 milioni');
+  t('inglese: l\'impronta cambia se cambia il testo o la SEO', tr.sourceHash(it) !== tr.sourceHash(Object.assign({}, it, { seo_title: 'altro' })) && tr.sourceHash(it) === tr.sourceHash(clone(it)));
+  const loc = g.localizedEdition(Object.assign({}, it, { en: { title: 'Profit of 22.7 million', subtitle: 'Sub', opener: 'Opener', tags: ['Club finance'], sections: [{ label: 'The Financials', title: 'T', body: ['One.'], kpis: [{ label: 'Inter profit', value: '+€22.7M', sub: 'second year' }], sources: ['Source'] }], seo_title: 'SEO EN', seo_description: 'SEO desc EN' } }));
+  t('inglese: localizedEdition usa i testi inglesi e tiene numero e data', loc && loc.title === 'Profit of 22.7 million' && loc.num === '031' && loc.date === '2026-12-01');
+  t('inglese: senza traduzione l\'edizione non ha pagina inglese', g.localizedEdition(it) === null && g.localizedEdition(Object.assign({}, it, { en: { title: 'x', sections: [] } })) === null);
+  const page = g.buildEditionHtml(loc, { lang: 'en', has: new Set(['/en/edition-31']) });
+  t('inglese: la pagina ha lang en, canonical /en/edition-31 e hreflang reciproci', /<html lang="en"/.test(page) && page.includes('<link rel="canonical" href="https://www.valoreatteso.com/en/edition-31">') && page.includes('hreflang="it" href="https://www.valoreatteso.com/edizione-31"') && page.includes('hreflang="en" href="https://www.valoreatteso.com/en/edition-31"'));
+  t('inglese: titolo SEO inglese nella scheda e H1 dal titolo inglese', page.includes('<title>SEO EN</title>') && /<h1>Profit of 22\.7 million<\/h1>/.test(page));
+  t('inglese: etichette fisse in inglese (nessun «Leggi», «Fonti», «Condividi»)', !/Leggi|Fonti:|Condividi|Iscriviti|Edizione #/.test(page.replace(/<a[^>]*data-va-lang[^>]*>/g, '')) && /Read ↓/.test(page) && /Sources:/.test(page) && /Edition #031/.test(page));
+  t('inglese: il selettore porta alla pagina italiana', /data-va-lang href="\/edizione-31" hreflang="it"/.test(page));
+  t('inglese: i moduli iscrizione hanno il testo inglese e la lingua letta da va.js', /Subscribe for free/.test(page) && /<script src="\/va\.js">/.test(page));
+  const pageIt = g.buildEditionHtml(it, { hasEn: true });
+  t('inglese: la pagina italiana ha hreflang e selettore verso l\'inglese solo se esiste la traduzione', pageIt.includes('hreflang="en" href="https://www.valoreatteso.com/en/edition-31"') && !g.buildEditionHtml(it, {}).includes('hreflang="en"'));
+  const sm = g.buildSitemap([Object.assign({}, it, { en: loc && { title: 'x', sections: [{ label: 'a' }] } })]);
+  t('inglese: il sitemap elenca la pagina inglese con le alternative di lingua', sm.includes('<loc>https://www.valoreatteso.com/en/edition-31</loc>') && sm.includes('xmlns:xhtml') && sm.includes('hreflang="x-default" href="https://www.valoreatteso.com/edizione-31"'));
+  const sv = require('fs').readFileSync(require('path').join(__dirname, '..', 'va.js'), 'utf8');
+  t('inglese: va.js sceglie i testi dalla lingua della pagina e marca la fonte «__en»', /VA_EN/.test(sv) && /__en/.test(sv) && /en-GB/.test(sv));
+}
+
 console.log(rows.join('\n'));
 console.log(`\n${pass} ok, ${fail} falliti`);
 process.exit(fail ? 1 : 0);

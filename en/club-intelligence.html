@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Club Intelligence | Valore Atteso</title>
+<meta name="description" content="Football club financial statements made readable: revenue, costs, player trading, net financial position and the FIGC liquidity indicator, explained clearly. A Valore Atteso tool.">
+<link rel="canonical" href="https://www.valoreatteso.com/en/club-intelligence">
+<link rel="alternate" hreflang="it" href="https://www.valoreatteso.com/club-intelligence">
+<link rel="alternate" hreflang="en" href="https://www.valoreatteso.com/en/club-intelligence">
+<link rel="alternate" hreflang="x-default" href="https://www.valoreatteso.com/club-intelligence">
+<meta name="robots" content="index,follow">
+<link rel="preload" href="/fonts/playfair-display-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/va.css">
+<style>
+  /* Club Intelligence nel brand VA (Fase 4): token e font da /va.css, fondo navy, testo crema, accenti oro.
+     Colori del render: --green = positivo (#86C29A), --red = negativo (#E9A08A), --gold = oro testo (#E5962E),
+     #D67F0D solo per filetti e barre. I colori dei club restano solo negli stemmi. Nessun testo sotto i 12px. */
+  :root{
+    --bg:#001D57; --bg2:#00266E; --panel:#00256C; --panel2:#00256C; --tile:#0F3173;
+    --line:rgba(243,239,230,.16); --line2:rgba(243,239,230,.55);
+    --txt:#F3EFE6; --txt2:#D7D3CB; --txt3:#A9B1CC;
+    --green:#86C29A; --red:#E9A08A; --gold:#E5962E; --gold2:#D67F0D;
+    /* nomi storici usati dal render: ora puntano all'oro del brand */
+    --inter-blue:#E5962E; --inter-cyan:#E5962E; --inter-navy:#00266E;
+    --acc:#E5962E; --acc2:#D67F0D;
+    --mono:var(--va-font-mono); --sans:var(--va-font-text); --disp:var(--va-font-display);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:linear-gradient(180deg,#00266E 0,#001D57 720px) #001D57;color:var(--txt);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:#E5962E;color:#1C1914}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid #E5962E;outline-offset:2px}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+  h1,h2,h3{font-weight:inherit}
+  .nd{color:var(--txt3);font-style:italic;font-weight:400}
+  .cnt{font-variant-numeric:tabular-nums}
+
+  .app{display:grid;grid-template-columns:248px 1fr;grid-template-rows:auto;align-content:start;min-height:100vh}
+  /* Lo spazio del contenuto (scritto dal JS) è riservato: il piede non salta giù al primo render. */
+  #stage{min-height:100vh}
+
+  /* ─── Sidebar ─── */
+  .side{background:#001D57;border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+  .brand{display:flex;align-items:center;gap:12px;padding:4px 8px 18px;min-height:44px}
+  .brand-logo{display:block;height:32px;width:auto;flex:none}
+  .brand-name{font-family:var(--disp);font-weight:800;font-size:17px;line-height:1.1}
+  .brand-sub{font-family:var(--mono);font-size:12px;color:var(--txt3);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+  .nav-cap{font-family:var(--mono);font-size:12px;color:var(--txt3);letter-spacing:.12em;text-transform:uppercase;padding:14px 10px 6px}
+  #nav{display:flex;flex-direction:column;gap:4px}
+  .nav-item{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 11px;border-radius:8px;color:var(--txt2);font-size:15px;font-weight:600;cursor:pointer;transition:background .15s,color .15s;position:relative;text-align:left}
+  .nav-item svg{width:22px;height:22px;flex:none}
+  .nav-item .nav-ic{width:18px;height:18px}
+  .nav-item:hover{background:var(--panel);color:var(--txt)}
+  .nav-item.active{background:var(--tile);color:var(--txt);box-shadow:inset 3px 0 0 #D67F0D}
+  .nav-item.soon{color:var(--txt3);cursor:default}
+  .nav-item.soon::after{content:'PRESTO';font-family:var(--mono);font-size:12px;letter-spacing:.08em;margin-left:auto;color:var(--txt3);border:1px solid var(--line2);padding:1px 6px;border-radius:5px}
+  .side-foot{margin-top:auto;border-top:1px solid var(--line);padding:13px 8px 2px}
+  .foot-line{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--txt2);display:flex;align-items:center;gap:8px}
+  .foot-sub{font-family:var(--mono);font-size:12px;color:var(--txt3);margin-top:5px}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+
+  /* ─── Main ─── */
+  .main{padding:0 0 70px;min-width:0}
+  .thead{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;background:rgba(0,29,87,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:13px 30px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  .thead-l{display:flex;align-items:center;gap:9px;color:var(--txt2)}
+  .thead-c{margin-left:auto;color:var(--txt);font-weight:600}
+  .thead-r{margin-left:auto;color:var(--green)}
+  .chead{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;background:rgba(0,29,87,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px 30px}
+  .chead-crest{flex:none}
+  .chead-name{font-family:var(--disp);font-weight:800;font-size:22px;line-height:1.1}
+  .chead-meta{font-family:var(--mono);font-size:12px;color:var(--txt2);letter-spacing:.04em;margin-top:6px;display:flex;gap:4px 14px;flex-wrap:wrap;text-transform:uppercase}
+  .chead-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+  .chead-season{font-family:var(--mono);font-size:13px;color:var(--gold);font-weight:600}
+  /* Perimetro del bilancio: etichetta nella testata del club e segno "sep." nella classifica (solo forma, nessun colore nuovo). */
+  .chead-per{border:1px solid currentColor;border-radius:999px;padding:0 9px}
+  .chead-per.sep{font-weight:700}
+  .pper{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:0 6px;margin-left:8px;opacity:.85;white-space:nowrap}
+  .vs-btn{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--txt);border:1.5px solid var(--line2);border-radius:999px;padding:0 16px;white-space:nowrap;transition:border-color .15s}
+  .vs-btn:hover{border-color:var(--txt)}
+
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);padding:0 30px;overflow-x:auto}
+  .tab{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;font-size:15px;font-weight:600;color:var(--txt2);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:color .15s}
+  .tab:hover{color:var(--txt)}
+  .tab.active{color:var(--txt);border-bottom-color:#D67F0D}
+
+  .wrap{padding:26px 30px;max-width:1240px}
+  #stage{animation:fade .28s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ─── Section labels ─── */
+  .sec-term,.sec-label{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin:32px 2px 14px;display:flex;align-items:center;gap:10px}
+  .sec-term::after,.sec-label::after{content:'';flex:1;height:1px;background:var(--line)}
+
+  /* ─── HOME · hero esplicativo ─── */
+  .hero{position:relative;border:1px solid var(--line);border-top:3px solid #D67F0D;border-radius:16px;padding:36px 34px 28px;margin-bottom:16px;background:var(--panel)}
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+  .hero-eye{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .hero-h1{font-family:var(--disp);font-weight:800;font-size:clamp(30px,4.1vw,48px);letter-spacing:-.01em;line-height:1.06;max-width:800px;margin-top:16px}
+  .hero-h1 .hl{color:var(--gold)}
+  .hero-p{color:var(--txt2);font-size:16px;line-height:1.6;max-width:620px;margin:16px 0 20px}
+  .hero-trust{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+  .trust{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--txt2);background:var(--tile);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+  .trust b{color:var(--txt);font-weight:600}
+  .trust svg{width:16px;height:16px;flex:none;color:var(--gold)}
+  .hero-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .btn-primary{display:inline-flex;align-items:center;min-height:48px;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#1C1914;background:#E5962E;border-radius:999px;padding:0 22px;transition:background .15s}
+  .btn-primary:hover{background:#F3EFE6}
+  .hero-hint{font-family:var(--mono);font-size:12px;color:var(--txt3)}
+  .cf-link{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+  .insight{margin-top:24px;border-top:1px solid var(--line);padding-top:15px;min-height:66px}
+  .insight-lab{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3)}
+  .insight-item{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;margin-top:6px;text-align:left;animation:fade .28s ease}
+  .insight-item .ic{display:inline-flex;color:var(--gold)}
+  .insight-item .ic svg{width:18px;height:18px}
+  .insight-item b{color:var(--txt);font-weight:600;font-size:15px}
+  .insight-item .ival{font-family:var(--mono);font-weight:600;margin-left:auto;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .insight-item:hover b{color:var(--gold)}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+  .stepc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .stepc .sn{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--gold);letter-spacing:.1em}
+  .stepc .st{font-weight:600;font-size:16px;margin:9px 0 6px}
+  .stepc .sd{font-size:14px;color:var(--txt2);line-height:1.5}
+  .stepc .sd a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+
+  /* ─── PEERS · classifica interattiva ─── */
+  .peers-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;min-height:44px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);border:1.5px solid var(--line2);border-radius:999px;padding:0 16px;transition:border-color .15s}
+  .chip:hover{border-color:var(--txt)}
+  .chip.active{color:#1C1914;background:#F3EFE6;border-color:#F3EFE6}
+  .ptable{display:flex;flex-direction:column;gap:8px}
+  .prow{display:grid;grid-template-columns:46px 176px 1fr 140px;align-items:center;gap:15px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;text-align:left;color:var(--txt);transition:border-color .15s,background .15s;will-change:transform}
+  .prow>span{display:block;min-width:0}
+  .prow:hover{border-color:var(--line2);background:var(--tile)}
+  .prow.first{border-color:#D67F0D;box-shadow:inset 3px 0 0 #D67F0D}
+  .prank{font-family:var(--mono);font-weight:600;font-size:16px;color:var(--txt3);text-align:center}
+  .prow.first .prank{color:var(--gold)}
+  .prow .pclub{display:flex;align-items:center;gap:11px;font-weight:600;font-size:16px}
+  .ptrack{height:12px;background:rgba(243,239,230,.08);border-radius:6px;overflow:hidden}
+  .pfill{display:block;height:100%;border-radius:6px;animation:growW .9s cubic-bezier(.2,.8,.2,1)}
+  .pval{font-family:var(--mono);font-size:16px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+  .pmeta{font-family:var(--mono);font-size:12px;color:var(--txt3);letter-spacing:.04em}
+  .board-note{margin-top:24px;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:14px;color:var(--txt2);line-height:1.6}
+
+  /* ─── club hero ─── */
+  .hero-club{display:flex;align-items:center;gap:26px;background:var(--panel);border:1px solid var(--line);border-top:3px solid #D67F0D;border-radius:16px;padding:26px 30px}
+  .hero-crest{flex:none}
+  .hero-eyebrow{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+  .hero-name{font-family:var(--disp);font-weight:800;font-size:28px;line-height:1.1;margin:8px 0 18px}
+  .hero-numbers{display:grid;grid-template-columns:repeat(4,auto);gap:30px}
+  .hn-l{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--txt3);text-transform:uppercase}
+  .hn-v{font-family:var(--disp);font-weight:800;font-size:clamp(24px,2.2vw,32px);line-height:1.1;margin-top:6px}
+  .hn-v,.hn-v .cnt{font-variant-numeric:lining-nums}
+  .hn-v.acc{color:var(--txt)} .hn-v.pos{color:var(--green)} .hn-v.neg{color:var(--red)}
+
+  /* ─── cards / generic ─── */
+  .row{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .card-h h3{font-size:16px;font-weight:600}
+  .card-h .hint{font-family:var(--mono);font-size:12px;color:var(--txt3)}
+  .card-sub{font-size:14px;color:var(--txt2);margin-bottom:18px}
+
+  /* split bars */
+  .split{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+  .split-row{display:flex;align-items:center;gap:11px}
+  .split-row .k{font-size:14px;color:var(--txt2);width:170px;flex:none}
+  .split-row .bar{flex:1;height:10px;background:rgba(243,239,230,.08);border-radius:6px;overflow:hidden}
+  .split-row .fill{height:100%;border-radius:6px;background:#D67F0D;animation:growW 1s cubic-bezier(.2,.8,.2,1)}
+  .split-row .v{font-family:var(--mono);font-size:13px;color:var(--txt);width:72px;text-align:right;flex:none}
+
+  /* statline */
+  .statline{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  .stat{background:var(--tile);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .stat .sl{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--txt3)}
+  .stat .sv{font-family:var(--disp);font-weight:800;font-size:22px;line-height:1.15;margin-top:7px;font-variant-numeric:lining-nums}
+  .stat .sd{font-size:13px;color:var(--txt2);margin-top:4px;line-height:1.4}
+
+  /* P&L */
+  .pnl{width:100%;border-collapse:collapse;margin-top:4px}
+  .pnl td{padding:11px 6px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+  .pnl td.lbl{color:var(--txt2)}
+  .pnl td.amt{text-align:right;font-family:var(--mono);font-size:14px;color:var(--txt);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pnl tr.sub td{font-size:13px;color:var(--txt3);padding:6px 6px 6px 24px;border-bottom:none}
+  .pnl tr.sub td.amt{color:var(--txt2)}
+  .pnl tr.total td{font-weight:600;color:var(--txt);font-size:15px;border-top:1px solid var(--line2);border-bottom:none;padding-top:13px}
+  .pnl.ce td{padding:7px 6px;font-size:14px}
+  .pnl.ce tr.total td{padding-top:9px;background:rgba(243,239,230,.04)}
+  .pnl.ce tr.sub td{padding:4px 6px 4px 22px}
+  .pnl tr.pctr td{font-style:italic;color:var(--txt3);font-size:12px;padding:2px 6px 7px 18px!important;border-bottom:none}
+  .pnl tr.pctr td.amt{color:var(--txt2)}
+  .pnl tr.cehead td{background:var(--tile);color:var(--txt);font-weight:600;font-size:12px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;border:none;padding:10px 8px}
+  .pnl tr.cehead td.amt{color:var(--gold)}
+
+  /* cascade */
+  .casc{display:flex;flex-direction:column;gap:13px;margin-top:6px}
+  .casc-row .ct{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px}
+  .casc-row .ct .cn{color:var(--txt2);font-weight:600}
+  .casc-row .ct .cv{font-family:var(--mono);font-size:13px}
+  .casc-row .ctrack{height:10px;background:rgba(243,239,230,.08);border-radius:6px;overflow:hidden}
+  .casc-row .cfill{height:100%;border-radius:6px;animation:growW 1s cubic-bezier(.2,.8,.2,1)}
+
+  /* gauges */
+  .gauges{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .gauge{text-align:center}
+  .gauge .ring{position:relative;width:128px;height:128px;margin:0 auto 8px}
+  .gauge .ringval{position:absolute;inset:0;display:grid;place-content:center}
+  .gauge .ringval .big{font-family:var(--disp);font-weight:800;font-size:26px;font-variant-numeric:lining-nums}
+  .gauge .ringval .lim{font-family:var(--mono);font-size:12px;color:var(--txt3)}
+  .gauge .gl{font-size:14px;font-weight:600;margin-top:2px}
+  .gauge .gd{font-size:13px;color:var(--txt2);margin-top:3px;line-height:1.4}
+  .ring-fg{animation:ringgrow 1.15s ease both}
+  @keyframes ringgrow{from{stroke-dashoffset:339}}
+  .status-pill{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:3px 8px;border-radius:6px;margin-top:8px;text-transform:uppercase}
+  .status-pill.ok{color:var(--green);background:rgba(134,194,154,.12)}
+  .status-pill.warn{color:var(--gold);background:rgba(229,150,46,.12)}
+  .status-pill.bad{color:var(--red);background:rgba(233,160,138,.12)}
+
+  /* deals */
+  .deals{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+  .deal{background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:16px 17px}
+  .deal .dt{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+  .deal .dh{font-size:16px;font-weight:600;margin:8px 0 6px;line-height:1.3}
+  .deal .dd{font-size:14px;color:var(--txt2);line-height:1.55}
+  .deal .dv{font-family:var(--mono);font-size:16px;font-weight:600;margin-top:11px;color:var(--gold)}
+
+  /* term sheet */
+  .terms{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:6px}
+  .terms .cell{padding:13px 16px;border-bottom:1px solid var(--line)}
+  .terms .cell:nth-child(odd){border-right:1px solid var(--line)}
+  .terms .tk{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--txt3)}
+  .terms .tv{font-size:15px;font-weight:600;margin-top:5px}
+
+  /* jump */
+  .jumpgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  .jump{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px 18px;color:var(--txt);transition:border-color .18s}
+  .jump:hover{border-color:var(--line2)}
+  .jump .jt,.jump .jd{display:flex}
+  .jump .jt{font-weight:600;font-size:16px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between}
+  .jump .jt .arr{color:var(--gold);font-size:16px}
+  .jump .jd{font-size:14px;color:var(--txt2);line-height:1.5}
+
+  .footnote{margin-top:28px;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:10px;font-size:14px;color:var(--txt2);line-height:1.6}
+  .footnote b{color:var(--green)}
+  .footnote.warn{border-left-color:var(--gold)}
+  .footnote.warn b{color:var(--gold)}
+
+  @keyframes growW{from{width:0}}
+  /* Movimento ridotto: niente dissolvenze, barre e anelli già pieni (oltre al controllo JS dei contatori). */
+  @media(prefers-reduced-motion:reduce){
+    #stage,.insight-item,.pfill,.split-row .fill,.casc-row .cfill,.ring-fg{animation:none!important}
+    .prow,.nav-item,.chip,.tab,.jump,.btn-primary,.vs-btn{transition:none!important}
+  }
+
+  /* Sotto i 1280px la sidebar diventa uno scroller orizzontale in alto (unico overflow voluto, con sfumatura). */
+  @media(max-width:1279.98px){
+    .app{grid-template-columns:minmax(0,1fr)}
+    .side{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;border-right:none;border-bottom:1px solid var(--line);padding:8px 12px;gap:8px;z-index:30;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+    .side::-webkit-scrollbar{display:none}
+    .side .brand{padding:0 4px 0 0;flex:none;scroll-snap-align:start}
+    .side .brand>div{display:none}
+    .nav-cap,.nav-item.soon,.side-foot{display:none}
+    #nav{flex-direction:row;gap:8px;padding-right:40px}
+    .nav-item{width:auto;flex:none;white-space:nowrap;padding:0 14px;border-radius:999px;border:1px solid var(--line2);scroll-snap-align:start}
+    .nav-item.active{box-shadow:none;border-color:#E5962E}
+    .thead,.chead{position:static}
+    .steps{grid-template-columns:1fr 1fr}
+    .row{grid-template-columns:minmax(0,1fr)!important}
+    .hero-numbers{grid-template-columns:repeat(2,minmax(0,auto))}
+  }
+  @media(max-width:639.98px){
+    .deals,.gauges,.terms,.steps{grid-template-columns:1fr}
+    .terms .cell:nth-child(odd){border-right:none}
+    .jumpgrid,.hero-numbers{grid-template-columns:1fr 1fr}
+    .hero-club{flex-direction:column;align-items:flex-start;gap:18px;padding:22px 18px}
+    .hero{padding:26px 18px 22px}
+    .hero-top{flex-direction:column}
+    .chead{flex-wrap:wrap}
+    .thead{flex-wrap:wrap;gap:4px 14px;padding-top:10px;padding-bottom:10px}
+    .thead-l{display:none}
+    .thead-c{margin-left:0}
+    .chead-right{margin-left:0}
+    .prow{grid-template-columns:38px minmax(0,1fr) auto;gap:11px;padding:12px 14px}
+    .prow .ptrack{grid-column:1 / -1;order:5;margin-top:4px}
+    .split-row .k{width:120px}
+    .statline{grid-template-columns:1fr 1fr!important}
+    .wrap,.thead,.chead,.tabs{padding-left:16px;padding-right:16px}
+  }
+  .ci-signup{max-width:600px;margin:36px auto 8px;background:var(--panel);border:1px solid var(--line);border-top:3px solid #D67F0D;border-radius:14px;padding:28px 24px;text-align:center}
+  .ci-signup h3{margin:0 0 8px;font-family:var(--disp);font-weight:800;font-size:24px;line-height:1.2;color:var(--txt)}
+  .ci-signup p{margin:0 0 16px;font-size:15px;color:var(--txt2);line-height:1.55}
+  .ci-signup .row{display:flex;gap:8px;max-width:440px;margin:0 auto}
+  .ci-signup input[type="email"]{flex:1;min-width:0;box-sizing:border-box;height:48px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(243,239,230,.6);background:rgba(243,239,230,.06);color:#F3EFE6;font-size:16px;outline:none;transition:border-color .15s}
+  .ci-signup input::placeholder{color:#A9B1CC}
+  .ci-signup input[type="email"]:focus{border-color:#E5962E}
+  .ci-signup button.va-btn-primary{flex:none;box-sizing:border-box;height:48px;padding:0 22px;border:none;border-radius:999px;background:#E5962E;color:#1C1914;font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background .15s}
+  .ci-signup button.va-btn-primary:hover{background:#F3EFE6;border-color:#F3EFE6;color:#1C1914}
+  .ci-signup button:disabled{opacity:.7;cursor:default}
+  .ci-signup .note{margin-top:12px;font-size:13px;color:var(--txt2)}
+  .ci-signup .note a{display:inline-flex;align-items:center;min-height:44px;color:#F3EFE6;text-decoration:underline}
+  .ci-signup .va-consent.va-consent{max-width:440px;margin:10px auto 0;text-align:left;font-size:14px;color:var(--txt2)}
+  .ci-signup .va-consent.va-consent input{accent-color:#E5962E}
+  .ci-signup .va-consent a{color:#F3EFE6}
+  .ci-signup .va-err-msg{max-width:440px;margin-left:auto;margin-right:auto;text-align:left}
+  .ci-signup .ok{display:none;color:var(--green);font-size:15px;font-weight:600;margin-top:10px}
+  .ci-signup .ok.show{display:block}
+  .ci-legal{max-width:1080px;margin:40px auto 0;padding:18px 22px 34px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;line-height:1.7;letter-spacing:.02em;color:var(--txt3)}
+  .ci-legal a{display:inline-flex;align-items:center;min-height:44px;color:var(--txt2);text-decoration:underline}
+  @media(max-width:639.98px){.ci-signup{padding:22px 16px}.ci-signup .row{flex-direction:column;gap:11px;max-width:none}.ci-signup input[type="email"],.ci-signup button{flex:none;width:100%;height:52px}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Valore Atteso">
+<meta property="og:title" content="Club Intelligence | Valore Atteso">
+<meta property="og:description" content="Football club financial statements made readable: revenue, costs, player trading, net financial position and the FIGC liquidity indicator, explained clearly.">
+<meta property="og:url" content="https://www.valoreatteso.com/en/club-intelligence">
+<meta property="og:image" content="https://www.valoreatteso.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Valore Atteso. Football by the numbers, not the goals.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Club Intelligence | Valore Atteso">
+<meta name="twitter:description" content="Football club financial statements made readable. A Valore Atteso tool.">
+<meta name="twitter:image" content="https://www.valoreatteso.com/og.png">
+<meta name="twitter:image:alt" content="Valore Atteso. Football by the numbers, not the goals.">
+<meta property="og:locale" content="en_GB">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/va-ci-light.css">
+<!-- va:bilanci-ld:start -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Club Intelligence: bilanci dei club di calcio italiani","description":"Strumento interattivo di Valore Atteso con i bilanci ufficiali dei club di calcio italiani: ricavi, costi, player trading, debito netto. Versione testuale per club su /bilanci.","url":"https://www.valoreatteso.com/club-intelligence","inLanguage":"en","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Valore Atteso","url":"https://www.valoreatteso.com/","email":"info@valoreatteso.com","logo":"https://www.valoreatteso.com/icon-512x512.png"},"publisher":{"@type":"Organization","name":"Valore Atteso","url":"https://www.valoreatteso.com/","email":"info@valoreatteso.com","logo":"https://www.valoreatteso.com/icon-512x512.png"},"dateModified":"2026-12-23","isBasedOn":"https://www.valoreatteso.com/bilanci","usageInfo":"https://www.valoreatteso.com/mcp#condizioni"}</script>
+<!-- va:bilanci-ld:end -->
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="/en/" title="Back to Valore Atteso">
+      <img class="brand-logo" src="/brand/svg/monogramma-crema.svg" alt="Valore Atteso" width="46" height="32">
+      <div><div class="brand-name">Club Intelligence</div><div class="brand-sub">by Valore Atteso</div></div>
+    </a>
+    <nav id="nav" aria-label="Ranking and clubs"></nav>
+    <div class="side-foot" id="foot"></div>
+    <a class="side-lang" data-va-lang href="/club-intelligence" hreflang="it" lang="it" title="Leggi questa pagina in italiano" aria-label="Leggi questa pagina in italiano">Italiano</a>
+    
+    
+    
+    
+    
+    
+    
+    
+  </aside>
+
+  <main class="main">
+    <div id="head"></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Club page sections"></div>
+    <div class="wrap"><div id="stage"></div></div>
+    <footer class="ci-legal">
+      Stylised crests: original graphic reinterpretations, not reproductions of the official marks. Trademarks, names and logos belong to their respective clubs; Valore Atteso is not affiliated with, sponsored by or endorsed by any club or league. Data extracted from filed financial statements and public sources, for informational purposes only; it does not constitute financial or investment advice. Analysis assisted by AI systems, under human editorial supervision and responsibility. <a href="/en/disclaimer">Full disclaimer →</a>
+          <!-- va:bilanci-links:start -->
+<p class="ci-text-links">Text version of the financial statements: <a href="/en/financials/inter">Inter</a> · <a href="/en/financials/juventus">Juventus</a> · <a href="/en/financials/napoli">Napoli</a> · <a href="/en/financials/as-roma">AS Roma</a> · <a href="/en/financials/milan">AC Milan</a> · <a href="/en/financials/atalanta">Atalanta</a> · <a href="/en/financials/lazio">Lazio</a> · <a href="/en/financials/genoa">Genoa</a> · <a href="/en/financials/parma">Parma</a> · <a href="/en/financials/fiorentina">Fiorentina</a> · <a href="/en/financials/torino">Torino</a> · <a href="/en/financials/bologna">Bologna</a> · <a href="/en/financials/udinese">Udinese</a> · <a href="/en/financials/sassuolo">Sassuolo</a> · <a href="/en/financials/hellas-verona">Hellas Verona</a> · <a href="/en/financials">all clubs</a>.</p>
+<!-- va:bilanci-links:end -->
+    </footer>
+  </main>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   DATI REALI: snapshot verificato da Supabase (tabelle
+   clubs / club_financials / club_deals, season 2024-25).
+   Ogni numero ha fonte tracciabile nel campo `source`.
+   ════════════════════════════════════════════════════════════ */
+let LIVE = false;
+let SEASON = '2024/25', SEASONS = [], RAW = null, LEAGUE = 'Serie A', LEAGUE_EMPTY = false;
+const LEAGUES = ['Serie A','Serie B','Serie C'];
+const ALL_SEASONS = ['2026/27','2025/26','2024/25'], CURRENT_SEASON = '2026/27';
+const DATA_TR = {"Bilancio Consolidato FC Internazionale 2024/25": "Consolidated financial statements FC Internazionale 2024/25", "Bilancio Consolidato Juventus FC 2024/25 (verificato su documento ufficiale, Relazione Finanziaria Annuale al 30/06/2025, rev. Deloitte)": "Consolidated financial statements Juventus FC 2024/25 (verified against the official document, Annual Financial Report at 30/06/2025, audited by Deloitte)", "Bilancio Consolidato Juventus FC 2024/25": "Consolidated financial statements Juventus FC 2024/25", "Bilancio Consolidato Gruppo AS Roma al 30/06/2025": "Consolidated financial statements AS Roma Group at 30/06/2025", "Bilancio d'Esercizio SSC Napoli al 30/06/2025": "Separate financial statements SSC Napoli at 30/06/2025", "Bilancio Consolidato Gruppo AC Milan S.p.A. al 30/06/2025": "Consolidated financial statements AC Milan S.p.A. Group at 30/06/2025", "Bilancio Consolidato di Gruppo Atalanta al 30/06/2025": "Group consolidated financial statements Atalanta at 30/06/2025", "Relazione finanziaria annuale S.S. Lazio S.p.A. al 30/06/2025, Parte II bilancio consolidato di gruppo (IFRS) · perimetro: consolidato": "Annual financial report S.S. Lazio S.p.A. at 30/06/2025, Part II group consolidated financial statements (IFRS) · perimeter: consolidated", "Bilancio consolidato Gruppo Genoa CFC al 30/06/2025 (OIC) · perimetro: consolidato": "Consolidated financial statements Genoa CFC Group at 30/06/2025 (OIC) · perimeter: consolidated", "Bilancio consolidato Gruppo Parma Calcio 1913 al 31/12/2025 (OIC) · perimetro: consolidato": "Consolidated financial statements Parma Calcio 1913 Group at 31/12/2025 (OIC) · perimeter: consolidated", "Bilancio d'esercizio ACF Fiorentina S.r.l. al 30/06/2025 (OIC) · perimetro: separato": "Separate financial statements ACF Fiorentina S.r.l. at 30/06/2025 (OIC) · perimeter: separate", "Bilancio d'esercizio Torino Football Club S.p.A. al 31/12/2025 (OIC) · perimetro: separato": "Separate financial statements Torino Football Club S.p.A. at 31/12/2025 (OIC) · perimeter: separate", "Bilancio d'esercizio Bologna F.C. 1909 S.p.A. al 30/06/2025 (OIC) · perimetro: separato": "Separate financial statements Bologna F.C. 1909 S.p.A. at 30/06/2025 (OIC) · perimeter: separate", "Bilancio d'esercizio Udinese Calcio S.p.A. al 30/06/2025 (OIC) · perimetro: separato": "Separate financial statements Udinese Calcio S.p.A. at 30/06/2025 (OIC) · perimeter: separate", "Bilancio d'esercizio U.S. Sassuolo Calcio S.r.l. al 31/12/2025 (OIC) · perimetro: separato": "Separate financial statements U.S. Sassuolo Calcio S.r.l. at 31/12/2025 (OIC) · perimeter: separate", "Bilancio d'esercizio Hellas Verona Football Club S.p.A. al 30/06/2025 (OIC) · perimetro: separato": "Separate financial statements Hellas Verona Football Club S.p.A. at 30/06/2025 (OIC) · perimeter: separate", "Banca dati VA: nessun bilancio 2024/25 registrato": "VA database: no 2024/25 financial statements recorded", "Banca dati VA: solo pro-forma di gruppo al 30/06/2025 (non confrontabile, stato «da verificare»): nessun numero pubblicato": "VA database: only a group pro-forma at 30/06/2025 (not comparable, status “to be verified”): no number published", "Primo utile netto in 15 anni. Media: Serie A €91.4M + UCL €136.6M + FIFA CWC €31.4M. Bond €350M a 4.52% emesso giu 2025 (scad. 2030). Equity consolidato negativo ma in forte recupero da -99.7M.": "First net profit in 15 years. Media: Serie A €91.4M + UCL €136.6M + FIFA CWC €31.4M. €350M bond at 4.52% issued June 2025 (maturing 2030). Consolidated equity negative but recovering strongly from -99.7M.", "Primo utile netto in 15 anni. Ricavi media: Serie A €91,4M + UCL €136,6M + FIFA CWC €31,4M. Patrimonio netto consolidato negativo (−€12,3M) ma in forte recupero da −€99,7M.": "First net profit in 15 years. Media revenue: Serie A €91.4M + UCL €136.6M + FIFA CWC €31.4M. Consolidated equity negative (−€12.3M) but recovering strongly from −€99.7M.", "Assenza sponsor front jersey gran parte stagione (ricavi comm. giù da 160.5M a 115.9M). Media: Serie A €81.3M + UCL €67.5M + FIFA CWC €27M. Plusvalenze €89.7M driver principale miglioramento. Ammort. cartellini €124.9M su €153.9M totali.": "No front-of-shirt sponsor for much of the season (commercial revenue down from 160.5M to 115.9M). Media: Serie A €81.3M + UCL €67.5M + FIFA CWC €27M. Player-sale gains of €89.7M the main driver of the improvement. Player registration amortisation €124.9M out of €153.9M total.", "RICONCILIATO 2026-07-31 su bilancio ufficiale (Drive): totale 529,6M, ammort. 153,9M, EBIT -29,9M, netto -58,1M, PN 13,2M, IFN post-IFRS16 280,2M, plusvalenze 89,7M CONFERMATI. Scomposizione ricavi legacy (broadcast 177,4/comm 115,9) NON conforme al bilancio: voci ufficiali salvate in pnl.ricavi_ufficiali_2024_25.": "RECONCILED 2026-07-31 against the official financial statements (Drive): total 529.6M, amortisation 153.9M, EBIT -29.9M, net -58.1M, equity 13.2M, net financial debt post-IFRS16 280.2M, player-sale gains 89.7M CONFIRMED. The legacy revenue breakdown (broadcast 177.4 / commercial 115.9) does NOT match the financial statements: official items saved in pnl.ricavi_ufficiali_2024_25.", "Assenza sponsor di maglia per gran parte della stagione: ricavi commerciali giù da €160,5M a €115,9M. Ricavi media: Serie A €81,3M + UCL €67,5M + FIFA CWC €27M. Plusvalenze €89,7M = driver principale del miglioramento. Ammortamento cartellini €124,9M su €153,9M totali.": "No shirt sponsor for much of the season: commercial revenue down from €160.5M to €115.9M. Media revenue: Serie A €81.3M + UCL €67.5M + FIFA CWC €27M. Player-sale gains of €89.7M = the main driver of the improvement. Player registration amortisation €124.9M out of €153.9M total.", "L'esercizio 2024-25 si e chiuso con una perdita consolidata di 53,9M, in miglioramento di 27,5M rispetto alla perdita di 81,4M del 2023-24, grazie alla riduzione dei costi operativi (-69,6M). Il patrimonio netto consolidato resta negativo per 316,6M.": "The 2024-25 year closed with a consolidated loss of 53.9M, an improvement of 27.5M on the 81.4M loss of 2023-24, thanks to lower operating costs (-69.6M). Consolidated equity remains negative at 316.6M.", "Stagione senza coppe europee dopo il 10° posto 2023/24: diritti TV da €142,2M a €78,1M e ricavi da €326,2M a €290,8M, perdita −€21,4M dopo l'utile record +€63,0M dell'anno scudetto. Plusvalenze €102,6M a bilanciare. Patrimonio netto €190,2M e posizione finanziaria netta positiva: cassa €174,4M contro €37,4M di soli debiti bancari (cassa netta +€137,0M), nessun bond.": "A season without European competitions after finishing 10th in 2023/24: TV rights down from €142.2M to €78.1M and revenue from €326.2M to €290.8M, loss of −€21.4M after the record profit of +€63.0M in the title-winning year. Player-sale gains of €102.6M to offset. Equity €190.2M and a positive net financial position: cash €174.4M against only €37.4M of bank debt (net cash +€137.0M), no bonds.", "Stagione senza coppe europee dopo il 10° posto 2023/24: diritti TV da €142,2M a €78,1M e ricavi da €326,2M a €290,8M, perdita −€21,4M dopo l'utile record +€63,0M dell'anno scudetto. Plusvalenze €102,6M a bilanciare. Patrimonio netto €190,2M e cassa netta +€137,0M (liquidità €174,4M vs €37,4M debiti bancari, nessun bond).": "A season without European competitions after finishing 10th in 2023/24: TV rights down from €142.2M to €78.1M and revenue from €326.2M to €290.8M, loss of −€21.4M after the record profit of +€63.0M in the title-winning year. Player-sale gains of €102.6M to offset. Equity €190.2M and net cash +€137.0M (liquidity €174.4M vs €37.4M of bank debt, no bonds).", "Il Gruppo Milan chiude il consolidato 2024/2025 con utile di 2,9M e valore della produzione di 494,5M (+10%), trainato dalle plusvalenze di giugno 2025 (Reijnders, Kalulu, Pellegrino). Posizione finanziaria netta in peggioramento a -92,6M.": "The Milan Group closes its 2024/2025 consolidated accounts with a profit of 2.9M and value of production of 494.5M (+10%), driven by the June 2025 player-sale gains (Reijnders, Kalulu, Pellegrino). Net financial position worsening to -92.6M.", "Bilancio Consolidato di Gruppo al 30/06/2025 (stagione 2024/25), primo anno di Champions League. Ricavi da 243,7M a 320,8M (+32%), trainati dai diritti TV 129,3M (di cui 67,1M dalla Champions, 53,7M Serie A) e da plusvalenze record 100,9M. Utile netto 37,9M dopo 20,7M di imposte. EBITDA 135,7M (42,3%). Patrimonio netto 248,2M, indebitamento finanziario netto contenuto (debiti bancari 54,8M contro 43,7M di liquidità, leva 0,04x il patrimonio). Costo del lavoro 123,2M, ammortamenti e svalutazioni 76,6M. A differenza del Napoli, l'Atalanta ha una PFN a debito ma minima, e chiude in forte utile grazie al player trading.": "Group consolidated financial statements at 30/06/2025 (2024/25 season), first Champions League year. Revenue up from 243.7M to 320.8M (+32%), driven by TV rights of 129.3M (of which 67.1M from the Champions League, 53.7M Serie A) and record player-sale gains of 100.9M. Net profit 37.9M after 20.7M of taxes. EBITDA 135.7M (42.3%). Equity 248.2M, contained net financial debt (bank debt 54.8M against 43.7M of cash, leverage 0.04x equity). Labour cost 123.2M, amortisation and write-downs 76.6M. Unlike Napoli, Atalanta has net financial debt but minimal, and closes with a strong profit thanks to player trading.", "fonte in banca dati: progetto di bilancio consolidato, stato «da verificare»": "source in the database: draft consolidated financial statements, status “to be verified”", "altri ricavi: calcolati per differenza (ricavi totali meno diritti TV, commerciali, gare e plusvalenze)": "other revenue: calculated by difference (total revenue minus TV rights, commercial, matchday and player-sale gains)", "altri ricavi: calcolati per differenza (ricavi totali meno diritti TV, commerciali e gare; le plusvalenze sono fuori dai ricavi nello schema IFRS)": "other revenue: calculated by difference (total revenue minus TV rights, commercial and matchday; player-sale gains are outside revenue in the IFRS layout)", "Perimetro consolidato di gruppo (IFRS); la stessa Relazione finanziaria annuale contiene anche il bilancio separato. I ricavi del conto economico IFRS non includono le plusvalenze, esposte in una riga a parte. EBITDA e indebitamento finanziario netto sono quelli indicati dal club nella relazione sulla gestione (definizione del club; l'EBITDA è prima dei proventi da cessione contratti calciatori). Patrimonio netto negativo.": "Group consolidated perimeter (IFRS); the same annual financial report also contains the separate financial statements. Revenue in the IFRS income statement does not include player-sale gains, which are shown on a separate line. EBITDA and net financial debt are those stated by the club in the management report (club definition; EBITDA is before income from player contract disposals). Shareholders’ equity negative.", "Perimetro consolidato di gruppo (Genoa Cricket and Football Club S.p.A. e controllate). Il valore della produzione include le plusvalenze. EBITDA = MOL del gruppo (definizione del club). Indebitamento finanziario netto non disponibile. Patrimonio netto negativo.": "Group consolidated perimeter (Genoa Cricket and Football Club S.p.A. and subsidiaries). The value of production includes player-sale gains. EBITDA = the group’s gross operating margin (club definition). Net financial debt not available. Shareholders’ equity negative.", "Bilancio al 31/12/2025 (esercizio solare), usato come stagione 2024/25 per i club con esercizio solare. Perimetro consolidato di gruppo. I ricavi includono le plusvalenze da cessione diritti calciatori. Diritti audiovisivi su due semestri, entrambi in Serie A. EBITDA = definizione del club (accantonamenti esclusi dal margine). Indebitamento finanziario netto e valore netto dei diritti calciatori non disponibili.": "Financial statements at 31/12/2025 (calendar year), used as the 2024/25 season for clubs with a calendar financial year. Group consolidated perimeter. Revenue includes gains on player registration disposals. Audiovisual rights over two half-years, both in Serie A. EBITDA = club definition (provisions excluded from the margin). Net financial debt and net value of player registrations not available.", "Perimetro: bilancio separato. I ricavi includono le plusvalenze. EBITDA = definizione del club (prospetto riclassificato della relazione sulla gestione). Posizione finanziaria netta: il club indica un saldo positivo di circa 7,3 milioni (cassa netta, nessun debito finanziario), valore arrotondato nel testo.": "Perimeter: separate financial statements. Revenue includes player-sale gains. EBITDA = club definition (reclassified statement in the management report). Net financial position: the club states a positive balance of about 7.3 million (net cash, no financial debt), a value rounded in the text.", "Bilancio al 31/12/2025 (esercizio solare), usato come stagione 2024/25 per i club con esercizio solare. Perimetro: bilancio separato. I ricavi includono le plusvalenze. EBITDA = margine operativo lordo del club: gestione ordinaria −9,8 milioni più gestione calciatori +36,3 milioni.": "Financial statements at 31/12/2025 (calendar year), used as the 2024/25 season for clubs with a calendar financial year. Perimeter: separate financial statements. Revenue includes player-sale gains. EBITDA = the club’s gross operating margin: ordinary operations −9.8 million plus player trading +36.3 million.", "Perimetro: bilancio separato; il club dichiara di non redigere più il consolidato. I ricavi includono le plusvalenze. EBITDA = definizione del club, comprensivo della gestione calciatori. Posizione finanziaria netta indicata dal club nella relazione sulla gestione.": "Perimeter: separate financial statements; the club states that it no longer prepares consolidated accounts. Revenue includes player-sale gains. EBITDA = club definition, including player trading. Net financial position stated by the club in the management report.", "Perimetro: bilancio separato. EBITDA = margine operativo lordo del club: include le plusvalenze da gestione calciatori; a valori omogenei il club indica −46,0 milioni. Indebitamento finanziario netto non esposto come voce: non disponibile.": "Perimeter: separate financial statements. EBITDA = the club’s gross operating margin: it includes player-trading gains; on a like-for-like basis the club states −46.0 million. Net financial debt not shown as a line item: not available.", "Bilancio al 31/12/2025 (esercizio solare), usato come stagione 2024/25 per i club con esercizio solare. Perimetro: bilancio separato. L'esercizio copre 6 mesi in Serie B e 6 in Serie A: i diritti televisivi riflettono mezzo esercizio in B. I ricavi includono le plusvalenze. Indebitamento finanziario netto = definizione del club, include il debito verso la controllante Mapei per cash pooling.": "Financial statements at 31/12/2025 (calendar year), used as the 2024/25 season for clubs with a calendar financial year. Perimeter: separate financial statements. The year covers 6 months in Serie B and 6 in Serie A: TV rights reflect half a year in B. Revenue includes player-sale gains. Net financial debt = club definition, includes the debt to the parent company Mapei under cash pooling.", "Perimetro: bilancio separato (consolidato non redatto: partecipazioni irrilevanti). I ricavi includono le plusvalenze da cessione diritti calciatori. EBITDA e posizione finanziaria netta sono quelli indicati dal club nella relazione sulla gestione.": "Perimeter: separate financial statements (no consolidated accounts prepared: immaterial investments). Revenue includes gains on player registration disposals. EBITDA and net financial position are those stated by the club in the management report.", "bilancio non ancora in banca dati": "financial statements not yet in the database", "bilancio civilistico non disponibile; esiste solo un pro-forma di gruppo, non confrontabile": "statutory financial statements not available; only a group pro-forma exists, not comparable", "Plusvalenze record €102,6M": "Record player-sale gains of €102.6M", "Le cessioni dei diritti calciatori generano €102,6M di plusvalenze nel 2024/25: la voce ribalta la perdita operativa (EBIT −€24,7M) e contiene il rosso d'esercizio a −€21,4M dopo l'anno dello scudetto.": "Player registration sales generate €102.6M of gains in 2024/25: the item offsets the operating loss (EBIT −€24.7M) and limits the loss for the year to −€21.4M after the title-winning year.", "€102,6M": "€102.6M", "Crisi sponsor: assenza front jersey per 10 mesi": "Sponsor crisis: no front-of-shirt sponsor for 10 months", "Juve inizia la stagione 2024/25 senza sponsor principale sulla maglia dopo la fine del contratto con Jeep (12 anni, €45M/anno). DP World firma solo nella seconda metà della stagione. Impatto diretto: ricavi commerciali crollano da €160.5M a €115.9M (-27.8%).": "Juve starts the 2024/25 season without a main shirt sponsor after the end of the Jeep contract (12 years, €45M a year). DP World signs only in the second half of the season. Direct impact: commercial revenue falls from €160.5M to €115.9M (-27.8%).", "Stagione 2024/25 iniziata senza sponsor principale dopo la fine di Jeep (12 anni, €45M/anno). DP World firma solo nella seconda metà. Impatto diretto: ricavi commerciali da €160,5M a €115,9M (−27,8%).": "The 2024/25 season started without a main sponsor after Jeep ended (12 years, €45M a year). DP World signed only in the second half. Direct impact: commercial revenue from €160.5M to €115.9M (−27.8%).", "−€44,6M ricavi commerciali": "−€44.6M commercial revenue", "Oaktree Capital prende il controllo": "Oaktree Capital takes control", "A maggio 2024, Zhang Jindong non rimborsa il prestito da $395M garantito sul 99.6% delle azioni Inter. Oaktree, già creditore, acquisisce la proprietà esecutiva del club, trasformandosi da hedge fund a proprietario calcistico.": "In May 2024, Zhang Jindong does not repay the $395M loan secured on 99.6% of Inter’s shares. Oaktree, already a creditor, acquires enforced ownership of the club, turning from a hedge fund into a football owner.", "Maggio 2024: Zhang Jindong non rimborsa il prestito da $395M garantito sul 99,6% delle azioni Inter. Oaktree, già creditore, acquisisce la proprietà esecutiva, da hedge fund a proprietario calcistico.": "May 2024: Zhang Jindong does not repay the $395M loan secured on 99.6% of Inter’s shares. Oaktree, already a creditor, acquires enforced ownership, from hedge fund to football owner.", "$395M (debito originario)": "$395M (original debt)", "$395M · debito originario": "$395M · original debt", "Prestito obbligazionario MediaCo 2022": "MediaCo bond issue 2022", "Obbligazioni emesse da ASR Media and Sponsorship S.r.l. il 26 ottobre 2022, successivamente trasformate in titoli di debito ex art. 2483 c.c., sottoscritte integralmente da investitori qualificati, da rimborsare alla scadenza del 30 ottobre 2027.": "Bonds issued by ASR Media and Sponsorship S.r.l. on 26 October 2022, later converted into debt securities under Art. 2483 of the Italian Civil Code, fully subscribed by qualified investors, to be repaid at maturity on 30 October 2027.", "€175M, cedola fissa 6,04%, scadenza 30/10/2027": "€175M, fixed coupon 6.04%, maturity 30/10/2027", "Factoring diritti audiovisivi Banco BPM e Banca Sistema": "Audiovisual rights factoring with Banco BPM and Banca Sistema", "Contratti di factoring con cessione pro solvendo dei crediti relativi ai diritti audiovisivi nazionali di Serie A per le stagioni 2024/2025-2028/2029, in sostituzione di analogo finanziamento estinto a giugno 2024.": "Factoring contracts with recourse assignment of receivables on Serie A domestic audiovisual rights for the 2024/2025-2028/2029 seasons, replacing a similar financing repaid in June 2024.", "Banco BPM €23,3M + Banca Sistema €9,3M": "Banco BPM €23.3M + Banca Sistema €9.3M", "Bond €350M al 4,52%: rifinanziamento debito": "€350M bond at 4.52%: debt refinancing", "Giugno 2025: Inter emette un nuovo high-yield bond da €350M con cedola 4.52% e scadenza 2030, sostituendo il precedente bond da €415M emesso nel 2022. Tasso più basso segnala migliorata percezione di rischio da parte del mercato.": "June 2025: Inter issues a new €350M high-yield bond with a 4.52% coupon maturing in 2030, replacing the previous €415M bond issued in 2022. A lower rate signals an improved perception of risk by the market.", "Giugno 2025: Inter emette un nuovo high-yield bond da €350M con cedola 4,52% e scadenza 2030, sostituendo il precedente bond da €415M emesso nel 2022. Tasso più basso = migliorata percezione di rischio dal mercato.": "June 2025: Inter issues a new €350M high-yield bond with a 4.52% coupon maturing in 2030, replacing the previous €415M bond issued in 2022. Lower rate = improved perception of risk by the market.", "€350M, cedola 4,52%": "€350M, 4.52% coupon", "€350M · cedola 4,52%": "€350M · 4.52% coupon", "Plusvalenze €89,7M: cessioni strategiche": "Player-sale gains of €89.7M: strategic sales", "La Juventus genera €89.7M netti da cessioni di diritti calciatori nella stagione 2024/25, confermando la cessione come leva strutturale di bilancio. La voce copre quasi interamente la perdita operativa e riduce il rosso a -€58.1M vs -€199.2M anno precedente.": "Juventus generates €89.7M net from player registration sales in the 2024/25 season, confirming sales as a structural lever of the accounts. The item almost fully covers the operating loss and cuts the loss to -€58.1M vs -€199.2M the previous year.", "€89,7M netti da cessioni di diritti calciatori nel 2024/25: la cessione resta leva strutturale di bilancio. Copre quasi interamente la perdita operativa e riduce il rosso a −€58,1M vs −€199,2M dell’anno precedente.": "€89.7M net from player registration sales in 2024/25: sales remain a structural lever of the accounts. They almost fully cover the operating loss and cut the loss to −€58.1M vs −€199.2M the previous year.", "€89,7M netti": "€89.7M net", "Bond quotato su Borsa Italiana: struttura debitoria": "Bond listed on Borsa Italiana: debt structure", "Juventus FC S.p.A. è quotata su Borsa Italiana (segmento MTA) ed emette obbligazioni quotate per finanziare operazioni straordinarie. PFN al 30/06/2025: -€280.2M. Patrimonio netto consolidato: +€13.2M, al limite della soglia di sostenibilità.": "Juventus FC S.p.A. is listed on Borsa Italiana (MTA segment) and issues listed bonds to finance extraordinary transactions. Net financial position at 30/06/2025: -€280.2M. Consolidated equity: +€13.2M, at the limit of the sustainability threshold.", "Juventus FC S.p.A. è quotata su Borsa Italiana (MTA) ed emette obbligazioni quotate per operazioni straordinarie. PFN al 30/06/2025: −€280,2M. Patrimonio netto consolidato: +€13,2M, al limite della soglia di sostenibilità.": "Juventus FC S.p.A. is listed on Borsa Italiana (MTA) and issues listed bonds for extraordinary transactions. Net financial position at 30/06/2025: −€280.2M. Consolidated equity: +€13.2M, at the limit of the sustainability threshold.", "PFN −€280,2M": "NFP −€280.2M", "Cassa netta +€137,0M: zero bond": "Net cash +€137.0M: zero bonds", "Modello De Laurentiis: €174,4M di liquidità contro €37,4M di soli debiti bancari e nessun prestito obbligazionario. Posizione finanziaria netta positiva (+€137,0M di cassa netta), tra le strutture più solide della Serie A.": "The De Laurentiis model: €174.4M of liquidity against only €37.4M of bank debt and no bond loans. Positive net financial position (+€137.0M of net cash), among the most solid structures in Serie A.", "Modello De Laurentiis: €174,4M di liquidità contro €37,4M di soli debiti bancari e nessun prestito obbligazionario. Posizione finanziaria netta positiva, tra le strutture più solide della Serie A.": "The De Laurentiis model: €174.4M of liquidity against only €37.4M of bank debt and no bond loans. Positive net financial position, among the most solid structures in Serie A.", "+€137,0M cassa netta": "+€137.0M net cash", "Finanziamenti soci RRI/NEEP": "Shareholder loans RRI/NEEP", "Romulus and Remus Investments LLC, tramite NEEP, ha erogato nell'esercizio 82,3M come finanziamenti soci e convertito 145M in Riserva azionisti c/aumento di capitale. Debiti verso soci per finanziamenti pari a 234,8M al 30/06/2025.": "Romulus and Remus Investments LLC, through NEEP, provided 82.3M in shareholder loans during the year and converted 145M into a shareholders’ reserve for capital increase. Debts to shareholders for loans amount to 234.8M at 30/06/2025.", "€82,3M erogati + €145M convertiti; debito residuo €234,8M": "€82.3M provided + €145M converted; remaining debt €234.8M", "Finanziamento committed Factorit su contratto Puma": "Committed Factorit financing on the Puma contract", "Linea committed fino al 30/09/2025 per la cessione dei crediti del contratto Sponsoring and Licensing con Puma International (annualita 2024-25, 2025-26, 2026-27).": "Committed line until 30/09/2025 for the assignment of receivables from the Sponsoring and Licensing contract with Puma International (2024-25, 2025-26, 2026-27 instalments).", "€25,3M": "€25.3M", "Factoring Banca IFIS su sponsorizzazione Emirates": "Banca IFIS factoring on the Emirates sponsorship", "Contratto di factoring con cessione pro-solvendo dei crediti rivenienti dal contratto di sponsorizzazione ufficiale Emirates (residuo annualita 2024-25 e annualita 2025-26).": "Factoring contract with recourse assignment of receivables from the official Emirates sponsorship contract (remainder of the 2024-25 instalment and the 2025-26 instalment).", "€20,3M": "€20.3M", "◆ Finanziamento · Bond": "◆ Financing · Bond", "◆ Finanziamento · Struttura debito": "◆ Financing · Debt structure", "◆ Finanziamento · Struttura": "◆ Financing · Structure", "◆ Mercato · Plusvalenze": "◆ Market · Player-sale gains", "◆ Commerciale · Sponsor": "◆ Commercial · Sponsor", "◆ Proprietà": "◆ Ownership", "Exor N.V. (Famiglia Agnelli)": "Exor N.V. (Agnelli family)", "Stephen Pagliuca e famiglia Percassi": "Stephen Pagliuca and the Percassi family", "U.T. Communications S.p.A. (socio unico)": "U.T. Communications S.p.A. (sole shareholder)", "BFC 1909 LUX SPV S.A. (controllante)": "BFC 1909 LUX SPV S.A. (parent company)", "Mapei S.p.A. (socio unico)": "Mapei S.p.A. (sole shareholder)", "Stadio Diego Armando Maradona": "Diego Armando Maradona Stadium", "Stadio Luigi Ferraris": "Luigi Ferraris Stadium", "Stadio Tardini": "Tardini Stadium", "Stadio Artemio Franchi": "Artemio Franchi Stadium", "Stadio Olimpico Grande Torino": "Olimpico Grande Torino Stadium", "Stadio Dall'Ara": "Dall’Ara Stadium", "Stadio Friuli - Dacia Arena": "Friuli Stadium - Dacia Arena", "Stadio Olimpico": "Olimpico Stadium"};
+function trTxt(s){ if(!s) return s; if(DATA_TR[s]!=null) return DATA_TR[s]; if(s.indexOf(' | ')>0) return s.split(' | ').map(function(p){ return DATA_TR[p]!=null ? DATA_TR[p] : p; }).join(' | '); return s; }
+let CLUBS = {
+  inter: {
+    slug:'inter', name:'Inter', full:'F.C. Internazionale Milano', short:'IM',
+    league:'Serie A', owner:'Oaktree Capital Management', stadium:'Giuseppe Meazza',
+    capacity:75923, founded:1908, accent:'#0099E5', accent2:'#19E0C8',
+    fin:{
+      season:'2024/25',
+      revenue_total:567.0, broadcast:264.4, commercial:142.3, matchday:98.8,
+      revenue_other:39.9, player_trading:21.5, wages:253.2,
+      amortization:82.1, ebitda:175.9, ebit:85.0, net_result:35.4,
+      net_debt:279.7, equity:-12.3, wage_ratio:44.7,
+      source:'Bilancio Consolidato FC Internazionale 2024/25', source_date:'15 ott 2025',
+      notes:'Primo utile netto in 15 anni. Ricavi media: Serie A €91,4M + UCL €136,6M + FIFA CWC €31,4M. Patrimonio netto consolidato negativo (−€12,3M) ma in forte recupero da −€99,7M.',
+      pnl:{ricavi_vendita:98.8,variazione_prodotti:2.0,altri_ricavi:466.2,valore_produzione:567.0,valore_produzione_prev:473.2,costo_materie:16.7,costo_servizi:80.0,costo_personale:253.2,oneri_diversi:15.3,accantonamenti:8.9,affitti_noleggi:17.0,ebitda:175.9,amm_immateriali:79.9,amm_materiali:2.2,ammortamenti:82.1,svalut_immobiliari:6.3,svalut_crediti:2.6,svalutazioni:8.9,ebit:85.0,proventi_finanziari:6.4,oneri_finanziari:42.5,utili_cambi:0.2,saldo_finanziaria:-35.9,proventi_straordinari:0.8,oneri_straordinari:0,saldo_straordinaria:0.8,ebt:49.9,imposte:14.5,reddito_netto:35.4,attivita_correnti:231.1,passivita_correnti:267.4}
+    },
+    deals:[
+      {type:'financing', label:'◆ Finanziamento · Bond', title:'Bond €350M al 4,52%: rifinanziamento debito',
+       desc:'Giugno 2025: Inter emette un nuovo high-yield bond da €350M con cedola 4,52% e scadenza 2030, sostituendo il precedente bond da €415M emesso nel 2022. Tasso più basso = migliorata percezione di rischio dal mercato.',
+       value:'€350M · cedola 4,52%'},
+      {type:'ownership', label:'◆ Proprietà', title:'Oaktree Capital prende il controllo',
+       desc:'Maggio 2024: Zhang Jindong non rimborsa il prestito da $395M garantito sul 99,6% delle azioni Inter. Oaktree, già creditore, acquisisce la proprietà esecutiva, da hedge fund a proprietario calcistico.',
+       value:'$395M · debito originario'}
+    ]
+  },
+  juventus: {
+    slug:'juventus', name:'Juventus', full:'Juventus Football Club S.p.A.', short:'JU',
+    league:'Serie A', owner:'Exor N.V. (Famiglia Agnelli)', stadium:'Allianz Stadium',
+    capacity:41507, founded:1897, accent:'#E2B53C', accent2:'#F4F4F4',
+    fin:{
+      season:'2024/25',
+      revenue_total:529.6, broadcast:177.4, commercial:115.9, matchday:65.4,
+      revenue_other:81.2, player_trading:89.7, wages:244.0,
+      amortization:153.9, ebitda:124.0, ebit:-29.9, net_result:-58.1,
+      net_debt:280.2, equity:13.2, wage_ratio:46.1,
+      source:'Bilancio Consolidato Juventus FC 2024/25', source_date:'26 set 2025',
+      notes:'Assenza sponsor di maglia per gran parte della stagione: ricavi commerciali giù da €160,5M a €115,9M. Ricavi media: Serie A €81,3M + UCL €67,5M + FIFA CWC €27M. Plusvalenze €89,7M = driver principale del miglioramento. Ammortamento cartellini €124,9M su €153,9M totali.',
+      pnl:{ricavi_vendita:65.4,altri_ricavi:464.2,valore_produzione:529.6,valore_produzione_prev:394.6,costo_materie:7.0,costo_servizi:94.7,costo_personale:244.7,oneri_diversi:59.4,ebitda:124.0,amm_immateriali:124.9,amm_materiali:12.2,ammortamenti:137.1,svalutazioni:16.8,ebit:-29.9,proventi_finanziari:6.4,oneri_finanziari:26.8,saldo_finanziaria:-20.4,proventi_straordinari:0.4,oneri_straordinari:0,saldo_straordinaria:0.4,ebt:-50.0,imposte:8.2,reddito_netto:-58.1}
+    },
+    deals:[
+      {type:'financing', label:'◆ Finanziamento · Struttura debito', title:'Bond quotato su Borsa Italiana: struttura debitoria',
+       desc:'Juventus FC S.p.A. è quotata su Borsa Italiana (MTA) ed emette obbligazioni quotate per operazioni straordinarie. PFN al 30/06/2025: −€280,2M. Patrimonio netto consolidato: +€13,2M, al limite della soglia di sostenibilità.',
+       value:'PFN −€280,2M'},
+      {type:'transfer', label:'◆ Mercato · Plusvalenze', title:'Plusvalenze €89,7M: cessioni strategiche',
+       desc:'€89,7M netti da cessioni di diritti calciatori nel 2024/25: la cessione resta leva strutturale di bilancio. Copre quasi interamente la perdita operativa e riduce il rosso a −€58,1M vs −€199,2M dell’anno precedente.',
+       value:'€89,7M netti'},
+      {type:'commercial', label:'◆ Commerciale · Sponsor', title:'Crisi sponsor: assenza front jersey per 10 mesi',
+       desc:'Stagione 2024/25 iniziata senza sponsor principale dopo la fine di Jeep (12 anni, €45M/anno). DP World firma solo nella seconda metà. Impatto diretto: ricavi commerciali da €160,5M a €115,9M (−27,8%).',
+       value:'−€44,6M ricavi commerciali'}
+    ]
+  },
+  napoli: {
+    slug:'napoli', name:'Napoli', full:'Società Sportiva Calcio Napoli S.p.A.', short:'NA',
+    league:'Serie A', owner:'Aurelio De Laurentiis (Filmauro S.r.l.)', stadium:'Stadio Diego Armando Maradona',
+    capacity:54726, founded:1926, accent:'#12A0D7', accent2:'#5CC8F2',
+    fin:{
+      season:'2024/25',
+      revenue_total:290.8, broadcast:78.1, commercial:68.1, matchday:24.1,
+      revenue_other:18.0, player_trading:102.6, wages:142.1,
+      amortization:118.2, ebitda:93.5, ebit:-24.7, net_result:-21.4,
+      net_debt:-137.0, equity:190.2, wage_ratio:48.8,
+      source:'Bilancio d\'Esercizio SSC Napoli al 30/06/2025', source_date:'',
+      notes:'Stagione senza coppe europee dopo il 10° posto 2023/24: diritti TV da €142,2M a €78,1M e ricavi da €326,2M a €290,8M, perdita −€21,4M dopo l\'utile record +€63,0M dell\'anno scudetto. Plusvalenze €102,6M a bilanciare. Patrimonio netto €190,2M e cassa netta +€137,0M (liquidità €174,4M vs €37,4M debiti bancari, nessun bond).',
+      pnl:{ricavi_vendita:24.1,variazione_prodotti:0,altri_ricavi:266.7,valore_produzione:290.8,valore_produzione_prev:326.2,costo_materie:6.5,costo_servizi:36.0,costo_personale:142.1,oneri_diversi:6.2,accantonamenti:0,affitti_noleggi:6.7,ebitda:93.5,amm_immateriali:115.4,amm_materiali:0.2,ammortamenti:115.6,svalut_immobiliari:1.2,svalut_crediti:1.5,svalutazioni:2.7,ebit:-24.7,proventi_finanziari:5.0,oneri_finanziari:0.9,utili_cambi:0,saldo_finanziaria:4.1,proventi_straordinari:0,oneri_straordinari:0,saldo_straordinaria:0,ebt:-20.6,imposte:0.8,reddito_netto:-21.4,attivita_correnti:278.9,passivita_correnti:179.2}
+    },
+    deals:[
+      {type:'transfer', label:'◆ Mercato · Plusvalenze', title:'Plusvalenze record €102,6M',
+       desc:'Le cessioni dei diritti calciatori generano €102,6M di plusvalenze nel 2024/25: la voce ribalta la perdita operativa (EBIT −€24,7M) e contiene il rosso d\'esercizio a −€21,4M dopo l\'anno dello scudetto.',
+       value:'€102,6M'},
+      {type:'financing', label:'◆ Finanziamento · Struttura', title:'Cassa netta +€137,0M: zero bond',
+       desc:'Modello De Laurentiis: €174,4M di liquidità contro €37,4M di soli debiti bancari e nessun prestito obbligazionario. Posizione finanziaria netta positiva, tra le strutture più solide della Serie A.',
+       value:'+€137,0M cassa netta'}
+    ]
+  }
+};
+
+
+(function(){ Object.keys(CLUBS).forEach(function(k){ var c=CLUBS[k]; c.owner=trTxt(c.owner); c.stadium=trTxt(c.stadium); c.fin.source=trTxt(c.fin.source); c.fin.notes=trTxt(c.fin.notes); (c.deals||[]).forEach(function(d){ d.label=trTxt(d.label); d.title=trTxt(d.title); d.desc=trTxt(d.desc); d.value=trTxt(d.value); }); }); })();
+const CLUB_TABS = [['panoramica','Overview'],['conto','Income statement'],['sostenibilita','Sustainability'],['deal','Deals & Bonds']];
+
+let mode = 'home';   // 'home' (intro + classifica) | 'club'
+let cur  = 'inter';
+let tab  = 'panoramica';
+let metric = 'revenue_total';
+let insightTimer = null, insightIx = 0;
+const prefersReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const METRICS = [
+  {key:'revenue_total', short:'Revenue',      label:'Total revenue',                type:'eur', better:'high',
+   verdetto:'The club’s economic engine. More revenue = more room to compete within UEFA constraints. The top is whoever generates the most, net of player-sale gains.'},
+  {key:'net_result',    short:'Result',   label:'Net result',              type:'sig', better:'high',
+   verdetto:'Profit or loss for the year. In football a loss is the norm: what matters is the trend over time and who covers it (shareholders or player-sale gains). Green = profit, red = loss.'},
+  {key:'net_debt',      short:'NFP',         label:'Net financial position',  type:'pfn', better:'lowdebt',
+   verdetto:'How much the club depends on financing. Net cash (green, +€) = more liquidity than debt; net debt (red, −€) = financial exposure to be serviced.'},
+  {key:'wage_ratio',    short:'Wage/Rev',    label:'Personnel costs / Revenue',     type:'pct', better:'low',
+   verdetto:'Sustainability of the wage bill. UEFA reference for the Squad Cost Rule: below 70% of revenue. The lower it is, the more room the club has to invest and stay compliant.'},
+  {key:'player_trading',short:'Player gains', label:'Gains on player sales',      type:'eur', better:'high',
+   verdetto:'Revenue from selling player registrations. Useful but volatile: whoever depends on it too much has a fragile model, because it does not repeat every year.'},
+  {key:'equity',        short:'Equity',  label:'Shareholders’ equity',             type:'sig', better:'high',
+   verdetto:'The capital cushion that absorbs losses. If it falls or turns negative, shareholders need to recapitalise for the club to keep operating.'}
+];
+
+/* ── helpers numerici ── */
+function num(v,maxDec){ if(v==null) return null;
+  return Number(v).toLocaleString('en-GB',{minimumFractionDigits:0,maximumFractionDigits:(maxDec==null?1:maxDec)}); }
+function fmt(v,dec){ return Number(v).toLocaleString('en-GB',{minimumFractionDigits:dec,maximumFractionDigits:dec}); }
+function eur(v){ return v==null ? '<span class="nd">n/d</span>' : '€'+num(v)+'M'; }
+function eurSigned(v){ if(v==null) return '<span class="nd">n/d</span>';
+  const sign = v>0?'+':(v<0?'−':''); const col = v>0?'var(--green)':(v<0?'var(--red)':'var(--txt)');
+  return '<span style="color:'+col+'">'+sign+'€'+num(Math.abs(v))+'M</span>'; }
+function pct(v){ return v==null ? '<span class="nd">n/d</span>' : num(v)+'%'; }
+function pfn(v){ if(v==null) return '<span class="nd">n/d</span>';
+  if(v>0) return '<span style="color:var(--red)">−€'+num(v)+'M</span>';
+  if(v<0) return '<span style="color:var(--green)">+€'+num(Math.abs(v))+'M</span>';
+  return '€0M'; }
+function intnum(v){ return Number(v).toLocaleString('en-GB'); }
+/* Schema IFRS con plusvalenze fuori dai ricavi (es. Lazio): pnl.plusvalenze_fuori_ricavi = true. */
+function plusFuori(f){ return !!(f && f.pnl && f.pnl.plusvalenze_fuori_ricavi); }
+/* Perimetro del bilancio (consolidato o separato): dal campo pnl.perimetro, altrimenti dal testo della fonte. */
+function perimetro(f){
+  var p = f.pnl && f.pnl.perimetro; if(p==='consolidato' || p==='separato') return p;
+  var s = f.source || '', m = /perimetro:\s*(consolidato|separato)/i.exec(s); if(m) return m[1].toLowerCase();
+  if(/consolidat/i.test(s)) return 'consolidato';
+  if(/separat|d.esercizio/i.test(s)) return 'separato';
+  return '';
+}
+function perimetriMisti(){
+  var seen={}; Object.keys(CLUBS).forEach(function(k){ var p=perimetro(CLUBS[k].fin); if(p) seen[p]=1; });
+  return !!(seen.consolidato && seen.separato);
+}
+function perimetroNota(c){
+  var p=perimetro(c.fin); if(p!=='separato' || !perimetriMisti()) return '';
+  return '<div class="footnote warn"><b>◆ Accounts perimeter.</b> '+c.name+' reports <b>separate accounts</b> (the company alone), while other clubs in the ranking report <b>group consolidated</b> accounts. The numbers are not fully comparable: differences in perimeter can shift revenue, costs and debt.</div>';
+}
+/* count-up span */
+function dataNum(value,opts){
+  opts=opts||{}; var dec=opts.dec!=null?opts.dec:1;
+  if(value==null) return '<span class="nd">n/d</span>';
+  var pre=opts.prefix||'', suf=opts.suffix||'';
+  return '<span class="cnt" data-count="'+value+'" data-dec="'+dec+'" data-prefix="'+pre+'" data-suffix="'+suf+'">'+pre+fmt(value,dec)+suf+'</span>';
+}
+function animateCounts(root){
+  root.querySelectorAll('.cnt[data-count]').forEach(function(el){
+    var target=parseFloat(el.dataset.count); if(isNaN(target)) return;
+    var dec=parseInt(el.dataset.dec||'0'), pre=el.dataset.prefix||'', suf=el.dataset.suffix||'';
+    if(prefersReduced){ el.textContent=pre+fmt(target,dec)+suf; return; }
+    var dur=950, t0=performance.now();
+    function frame(t){ var p=Math.min(1,(t-t0)/dur); var e=1-Math.pow(1-p,3);
+      el.textContent=pre+fmt(target*e,dec)+suf;
+      if(p<1) requestAnimationFrame(frame); else el.textContent=pre+fmt(target,dec)+suf; }
+    requestAnimationFrame(frame);
+  });
+}
+
+/* ── crest su misura (stilizzati, originali, nessun marchio ufficiale) ── */
+const CREST = {
+  inter:function(c){ return ''+
+    '<defs><linearGradient id="gi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A1A4A"/><stop offset=".5" stop-color="#0099E5"/><stop offset="1" stop-color="#19E0C8"/></linearGradient><radialGradient id="gic" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#0c1430"/><stop offset="1" stop-color="#05070d"/></radialGradient></defs>'+
+    '<circle cx="50" cy="50" r="47" fill="url(#gic)" stroke="url(#gi)" stroke-width="3.5"/>'+
+    '<circle cx="50" cy="50" r="40" fill="none" stroke="#0099E5" stroke-width="1.4" opacity=".55"/>'+
+    '<circle cx="50" cy="50" r="33" fill="none" stroke="#19E0C8" stroke-width="1" opacity=".35"/>'+
+    '<circle cx="50" cy="50" r="26" fill="none" stroke="#0099E5" stroke-width="1" opacity=".2"/>'+
+    '<text x="50" y="61" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="26" letter-spacing="-1" fill="url(#gi)">IM</text>'; },
+  juventus:function(c){ return ''+
+    '<defs><clipPath id="jc"><path d="M50 7 L86 19 V50 C86 76 50 93 50 93 C50 93 14 76 14 50 V19 Z"/></clipPath></defs>'+
+    '<g clip-path="url(#jc)">'+
+      '<rect x="14" y="5" width="72" height="90" fill="#0a0a0a"/>'+
+      '<rect x="22" y="5" width="11" height="90" fill="#f2f2f2"/>'+
+      '<rect x="44.5" y="5" width="11" height="90" fill="#f2f2f2"/>'+
+      '<rect x="67" y="5" width="11" height="90" fill="#f2f2f2"/>'+
+    '</g>'+
+    '<path d="M50 7 L86 19 V50 C86 76 50 93 50 93 C50 93 14 76 14 50 V19 Z" fill="none" stroke="#E2B53C" stroke-width="3.5"/>'+
+    '<path d="M50 15 l2.2 4.6 5.1 .7 -3.7 3.6 .9 5.1 -4.5-2.4 -4.5 2.4 .9-5.1 -3.7-3.6 5.1-.7 Z" fill="#E2B53C"/>'+
+    '<text x="50" y="66" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="40" fill="#E2B53C">J</text>'; },
+  napoli:function(c){ return ''+
+    '<defs><linearGradient id="gn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a3b6b"/><stop offset=".5" stop-color="#12A0D7"/><stop offset="1" stop-color="#5CC8F2"/></linearGradient><radialGradient id="gnc" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#0a2540"/><stop offset="1" stop-color="#04121f"/></radialGradient></defs>'+
+    '<circle cx="50" cy="50" r="47" fill="url(#gnc)" stroke="url(#gn)" stroke-width="3.5"/>'+
+    '<circle cx="50" cy="50" r="40" fill="none" stroke="#12A0D7" stroke-width="1.3" opacity=".5"/>'+
+    '<path d="M50 17 l2.2 4.6 5.1 .7 -3.7 3.6 .9 5.1 -4.5-2.4 -4.5 2.4 .9-5.1 -3.7-3.6 5.1-.7 Z" fill="#E8C87A"/>'+
+    '<text x="50" y="67" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="34" fill="url(#gn)">N</text>'; },
+  'ac-milan':function(c){ return ''+
+    '<defs><clipPath id="mcl"><path d="M50 7 L86 19 V50 C86 76 50 93 50 93 C50 93 14 76 14 50 V19 Z"/></clipPath>'+
+    '<linearGradient id="gmr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0203A"/><stop offset="1" stop-color="#9E0B22"/></linearGradient></defs>'+
+    '<g clip-path="url(#mcl)">'+
+      '<rect x="14" y="5" width="72" height="90" fill="#0b0b0b"/>'+
+      '<rect x="14" y="5" width="12" height="90" fill="url(#gmr)"/>'+
+      '<rect x="38" y="5" width="12" height="90" fill="url(#gmr)"/>'+
+      '<rect x="62" y="5" width="12" height="90" fill="url(#gmr)"/>'+
+    '</g>'+
+    '<path d="M50 7 L86 19 V50 C86 76 50 93 50 93 C50 93 14 76 14 50 V19 Z" fill="none" stroke="#E2B53C" stroke-width="3.5"/>'+
+    '<text x="50" y="65" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="36" fill="#fff" stroke="#0b0b0b" stroke-width="1.1" paint-order="stroke">M</text>'; }
+};
+// alias: il bilancio puo produrre slug 'milan' o 'ac-milan' — stesso crest rossonero
+CREST['milan'] = CREST['ac-milan'];
+function crestGeneric(c){
+  var id='g_'+c.slug;
+  return '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c.accent+'"/><stop offset="1" stop-color="'+c.accent2+'"/></linearGradient></defs>'+
+    '<circle cx="50" cy="50" r="46" fill="#06080E" stroke="url(#'+id+')" stroke-width="3"/>'+
+    '<circle cx="50" cy="50" r="37" fill="none" stroke="'+c.accent+'" stroke-width="1" opacity=".45"/>'+
+    '<text x="50" y="62" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="30" fill="url(#'+id+')">'+c.short+'</text>';
+}
+function crest(c,size){
+  size=size||64;
+  var inner = CREST[c.slug] ? CREST[c.slug](c) : crestGeneric(c);
+  return '<svg class="crest" viewBox="0 0 100 100" width="'+size+'" height="'+size+'">'+inner+'</svg>';
+}
+
+/* ════════ RENDER ════════ */
+function el(id){ return document.getElementById(id); }
+// Fase 4: l'interfaccia usa i colori del brand (definiti in :root); i colori dei club restano negli stemmi.
+function setTheme(){}
+function render(){
+  if(insightTimer){ clearInterval(insightTimer); insightTimer=null; }
+  if(LEAGUE_EMPTY){
+    el('nav').innerHTML = leaguePick()+seasonPick();
+    el('foot').innerHTML='<div class="foot-sub">'+LEAGUE+' · coming soon</div>';
+    el('head').innerHTML='<div class="thead-c">'+LEAGUE+' · coming soon</div>';
+    el('tabs').style.display='none';
+    el('stage').removeAttribute('role'); el('stage').removeAttribute('aria-labelledby');
+    setStage('<p style="padding:24px 4px;max-width:46ch;line-height:1.5">The financial statements of '+LEAGUE+' clubs are not yet in the database. We add them only from clubs’ official documents, club by club.</p>');
+    var ss=document.getElementById('season-sel'); if(ss) ss.onchange=function(){ SEASON=ss.value; applySeason(); render(); };
+    document.querySelectorAll('[data-league]').forEach(function(b){ b.onclick=function(){ LEAGUE=b.dataset.league; mode='home'; applySeason(); render(); }; });
+    return;
+  }
+  const ks=Object.keys(CLUBS);
+  if(!CLUBS[cur]) cur=ks[0];
+
+  // sidebar nav
+  el('nav').innerHTML =
+    '<button type="button" class="nav-item vs'+(mode==='home'?' active':'')+'" data-go="home"'+(mode==='home'?' aria-current="true"':'')+'>'+
+      '<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="20" x2="4" y2="11"/><line x1="10" y1="20" x2="10" y2="4"/><line x1="16" y1="20" x2="16" y2="8"/><line x1="20" y1="20" x2="20" y2="14"/></svg>'+
+      'Ranking</button>'+
+    leaguePick()+seasonPick()+'<div class="nav-cap">Club · '+LEAGUE+' · accounts '+SEASON+(ks.some(function(k){return CLUBS[k].nodata;})?' · '+ks.filter(function(k){return !CLUBS[k].nodata;}).length+' of '+ks.length+' available':'')+'</div>'+
+    ks.map(function(k){ const cl=CLUBS[k];
+      var on=(mode==='club'&&k===cur);
+      return '<button type="button" class="nav-item'+(on?' active':'')+'" data-club="'+k+'"'+(cl.nodata?' style="opacity:.5"':'')+'"'+(on?' aria-current="true"':'')+'>'+crest(cl,22)+'<span>'+cl.name+'</span></button>';
+    }).join('');
+
+  el('foot').innerHTML='<div class="foot-line"><span class="live-dot"></span>'+(LIVE?'Verified data · accounts '+SEASON:'VERIFIED SNAPSHOT')+'</div>'+
+    '<div class="foot-sub">'+ks.length+' clubs · '+LEAGUE+(LEAGUE==='Serie A'?' 2026/27':'')+' · accounts '+SEASON+'</div>';
+
+  if(mode==='home'){
+    setTheme();
+    el('head').innerHTML = termHead();
+    el('tabs').style.display='none';
+    el('stage').removeAttribute('role'); el('stage').removeAttribute('aria-labelledby');
+    setStage(renderHome(ks));
+    paintPeers(false);
+    startInsight();
+  } else {
+    const c=CLUBS[cur];
+    setTheme();
+    el('head').innerHTML = clubHead(c);
+    el('tabs').style.display='flex';
+    var tb = c.nodata ? 'panoramica' : tab;   // club senza bilancio: una sola scheda
+    el('tabs').innerHTML = (c.nodata?CLUB_TABS.slice(0,1):CLUB_TABS).map(function(t){ var on=t[0]===tb; return '<button type="button" role="tab" class="tab'+(on?' active':'')+'" id="tab-'+t[0]+'" data-tab="'+t[0]+'" aria-selected="'+on+'" aria-controls="stage" tabindex="'+(on?0:-1)+'">'+t[1]+'</button>'; }).join('');
+    el('stage').setAttribute('role','tabpanel'); el('stage').setAttribute('aria-labelledby','tab-'+tb);
+    const r = c.nodata ? viewNoData : ({panoramica:viewPanoramica, conto:viewConto, sostenibilita:viewSosten, deal:viewDeal}[tb] || viewPanoramica);
+    setStage(r(c));
+  }
+  bind();
+}
+function setStage(html){
+  const s=el('stage'); s.style.animation='none'; void s.offsetWidth; s.style.animation='';
+  s.innerHTML=html; animateCounts(s);
+}
+function bind(){
+  document.querySelectorAll('[data-go]').forEach(function(x){ x.onclick=function(){ var f=x.closest('#nav'); mode=x.dataset.go; render(); scrollTop(); if(f) refocus('#nav [data-go="home"]'); }; });
+  document.querySelectorAll('[data-club]').forEach(function(x){ x.onclick=function(){ var f=x.closest('#nav'); mode='club'; cur=x.dataset.club; render(); scrollTop(); refocus(f?'#nav [data-club="'+cur+'"]':'#tabs [data-tab="'+tab+'"]'); }; });
+  document.querySelectorAll('[data-tab]').forEach(function(x){ x.onclick=function(){ tab=x.dataset.tab; render(); scrollTop(); refocus('#tabs [data-tab="'+tab+'"]'); }; });
+  document.querySelectorAll('[role="tablist"]').forEach(function(list){
+    list.onkeydown=function(e){
+      var ts=[].slice.call(list.querySelectorAll('[role="tab"]')), i=ts.indexOf(document.activeElement), j=null;
+      if(i<0) return;
+      if(e.key==='ArrowRight') j=(i+1)%ts.length; else if(e.key==='ArrowLeft') j=(i-1+ts.length)%ts.length;
+      else if(e.key==='Home') j=0; else if(e.key==='End') j=ts.length-1;
+      if(j===null) return;
+      e.preventDefault(); var key=ts[j].dataset.metric||ts[j].dataset.tab; ts[j].click();
+      var t=document.querySelector('[role="tab"][data-metric="'+key+'"],#tabs [data-tab="'+key+'"]'); if(t) t.focus({preventScroll:true});
+    };
+  });
+  document.querySelectorAll('[data-metric]').forEach(function(x){ x.onclick=function(){ metric=x.dataset.metric; paintPeers(true); }; });
+  var ss=document.getElementById('season-sel'); if(ss) ss.onchange=function(){ SEASON=ss.value; applySeason(); render(); };
+  document.querySelectorAll('[data-league]').forEach(function(b){ b.onclick=function(){ LEAGUE=b.dataset.league; mode='home'; applySeason(); render(); }; });
+  document.querySelectorAll('[data-scroll]').forEach(function(x){ x.onclick=function(){ var t=el(x.dataset.scroll); if(t) t.scrollIntoView({behavior:prefersReduced?'auto':'smooth',block:'start'}); }; });
+}
+function scrollTop(){ window.scrollTo({top:0,behavior:prefersReduced?'auto':'smooth'}); }
+function refocus(sel){ var t=document.querySelector(sel); if(t) t.focus({preventScroll:true}); }
+
+/* ── header bars ── */
+function termHead(){
+  return '<div class="thead"><div class="thead-l"><span class="live-dot"></span> Valore Atteso · Club Intelligence</div>'+
+    '<div class="thead-c">Ranking · '+LEAGUE+(LEAGUE==='Serie A'?' 2026/27':'')+' · accounts '+SEASON+'</div>'+
+    '<div class="thead-r">● Verified</div></div>';
+}
+function clubHead(c){
+  var per=perimetro(c.fin);
+  return '<div class="chead">'+
+    '<div class="chead-crest">'+crest(c,52)+'</div>'+
+    '<div class="chead-id"><h2 class="chead-name">'+c.full+'</h2>'+
+      '<div class="chead-meta"><span>'+c.league+'</span>'+
+        (c.owner&&c.owner!=='n/d'?'<span>'+c.owner+'</span>':'')+
+        (c.stadium?'<span>'+c.stadium+(c.capacity>0?' · '+intnum(c.capacity):'')+'</span>':'')+
+        (c.founded?'<span>Founded '+c.founded+'</span>':'')+
+        (per?'<span class="chead-per'+(per==='separato'?' sep':'')+'">'+({consolidato:'Consolidated',separato:'Separate'}[per]||per)+' accounts</span>':'')+'</div></div>'+
+    '<div class="chead-right"><button class="vs-btn" data-go="home">↩ Ranking</button><div class="chead-season">'+c.fin.season+'</div></div>'+
+  '</div>';
+}
+
+/* ════════ HOME: intro esplicativo + classifica interattiva ════════ */
+function signupHTML(){
+  return '<div class="ci-signup va-on-dark">'+
+    '<h3>Get the analysis in your inbox</h3>'+
+    '<p>Every Tuesday, one football financial statement, one deal and one metric, read like an analyst. Free, in 8 minutes.</p>'+
+    '<div class="row">'+
+      '<input id="ci-email" type="email" placeholder="your email" autocomplete="email" inputmode="email" aria-label="Email">'+
+      '<button id="ci-sub-btn" class="va-btn-primary" onclick="ciSubscribe()">Subscribe for free &rarr;</button>'+
+    '</div>'+
+    '<label class="va-consent"><input type="checkbox" id="ci-check"><span>I accept the <a href="/en/privacy" target="_blank">Privacy Policy</a> and the processing of my data.</span></label>'+
+    '<div class="ok" id="ci-ok">&#10003; Check your inbox to confirm your subscription.</div>'+
+    '<div class="note">No spam. Unsubscribe in one click. <a href="/en/privacy" target="_blank" style="color:inherit;text-decoration:underline">Privacy</a></div>'+
+  '</div>';
+}
+async function ciSubscribe(){
+  var el=document.getElementById('ci-email'), btn=document.getElementById('ci-sub-btn'), ok=document.getElementById('ci-ok');
+  var email=(el.value||'').trim();
+  if(typeof vaCheckSignup==='function'){ if(!vaCheckSignup(el, document.getElementById('ci-check'))) return; }
+  else if(!email||email.indexOf('@')<1){ el.style.borderColor='#E9A08A'; el.focus(); return; }
+  el.style.borderColor=''; btn.disabled=true; var old=btn.textContent; btn.textContent='Subscribing…';
+  try{
+    var r=await fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,source:'club-intelligence__en'})});
+    var d=await r.json().catch(function(){return {};});
+    if(!r.ok||!d.ok) throw new Error((d&&d.error)||'Errore');
+    ok.classList.add('show'); el.value=''; btn.textContent='Done ✓'; btn.disabled=true;
+  }catch(e){ btn.disabled=false; btn.textContent=old; el.style.borderColor='#E9A08A'; }
+}
+function renderHome(ks){
+  return heroHTML(ks) + '<h2 class="sec-label">How it works</h2>' + stepsHTML() + peersShellHTML(ks) + signupHTML();
+}
+function heroHTML(ks){
+  return '<div class="hero">'+
+    '<div class="hero-top">'+
+      '<div class="hero-eye">◆ by Valore Atteso · Club Intelligence</div>'+
+    '</div>'+
+    '<h1 class="hero-h1">The <span class="hl">financial health</span> of football, readable in 30 seconds.</h1>'+
+    '<p class="hero-p">We turn filed financial statements, hundreds of pages of numbers, into clear, comparable profiles. The same verified data that feeds the Valore Atteso newsletter, now interactive: compare, explore, understand.</p>'+
+    '<div class="hero-trust">'+
+      '<span class="trust">'+ico('doc')+'<span><b>Official financial statements</b>, filed</span></span>'+
+      '<span class="trust">'+ico('search')+'<span>Every number <b>traceable</b></span></span>'+
+      '<span class="trust">'+ico('scale')+'<span><b>'+ks.length+' clubs</b> · '+LEAGUE+(LEAGUE==='Serie A'?' 2026/27':'')+', accounts '+SEASON+'</span></span>'+
+    '</div>'+
+    '<div class="hero-cta">'+
+      '<button class="btn-primary" data-scroll="peersAnchor">Explore the ranking ↓</button>'+
+      '<span class="hero-hint">every club is clickable in the ranking</span>'+
+      '<a class="cf-link" href="/en/compare">Compare two clubs →</a>'+
+    '</div>'+
+    '<div class="insight"><div class="insight-lab">Did you know…</div><div id="insightSlot"></div></div>'+
+  '</div>';
+}
+function stepsHTML(){
+  return '<div class="steps">'+
+    '<div class="stepc"><div class="sn">01 · WHAT IT IS</div><h3 class="st">A financial X-ray</h3><div class="sd">Revenue, costs, debt and player-sale gains of every club, summarised in a few readable indicators.</div></div>'+
+    '<div class="stepc"><div class="sn">02 · SOURCES</div><h3 class="st">Verified data only</h3><div class="sd">Numbers extracted from filed financial statements. No estimates: every item has a traceable source.</div></div>'+
+    '<div class="stepc"><div class="sn">03 · HOW TO USE IT</div><h3 class="st">Compare or dig deeper</h3><div class="sd">Sort the ranking by any metric, then open a club for the full detail.</div></div>'+
+    '<div class="stepc"><div class="sn">04 · WHO</div><h3 class="st">by Valore Atteso</h3><div class="sd">The Italian newsletter on the business of football. <a href="/en/" style="color:var(--gold)">Discover →</a></div></div>'+
+  '</div>';
+}
+function peersShellHTML(ks){
+  const chips = METRICS.map(function(m){ var on=m.key===metric; return '<button type="button" role="tab" class="chip'+(on?' active':'')+'" id="chip-'+m.key+'" data-metric="'+m.key+'" aria-selected="'+on+'" aria-controls="peersBody" tabindex="'+(on?0:-1)+'">'+m.short+'</button>'; }).join('');
+  return '<div id="peersAnchor"></div>'+
+    '<h2 class="sec-label">Ranking '+LEAGUE+' · choose the metric</h2>'+
+    '<div class="peers-head"><div class="chips" role="tablist" aria-label="Ranking metric">'+chips+'</div><div class="pmeta" id="metricNote"></div></div>'+
+    '<div id="metricVerdict" style="font-family:var(--sans);font-size:13px;color:var(--txt2);line-height:1.55;margin:2px 0 16px;padding:11px 14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--inter-cyan);border-radius:8px"></div>'+
+    '<div class="ptable" id="peersBody" role="tabpanel"></div>'+
+    '<div class="board-note"><b style="color:var(--inter-cyan)">▲ Tap a metric</b> to re-sort the ranking, or <b style="color:var(--inter-cyan)">a club</b> for the full page. Data from filed financial statements, extracted into the Valore Atteso database.'+
+      (perimetriMisti()?'<br><b style="color:var(--inter-cyan)">sep.</b> = separate accounts (the company alone); the other clubs report group consolidated accounts. The perimeter is different, so comparisons are not fully like-for-like. Where a figure is not available, <span class="nd">n/d</span> appears and the club stays at the bottom of the ranking.':'')+
+    '</div>';
+}
+/* Icone monocromatiche (Fase 4) al posto delle emoji: aria-hidden, colore del testo. */
+function ico(name){
+  var P={
+    doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+    search:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',
+    scale:'<path d="M12 4v16M6 20h12M5 8h14M5 8l-3 6a3 3 0 0 0 6 0zM19 8l-3 6a3 3 0 0 0 6 0z"/>',
+    cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+    up:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+    down:'<path d="M3 7l6 6 4-4 8 8M15 17h6v-6"/>',
+    ball:'<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 5h-5L8 10z"/>'
+  };
+  return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+P[name]+'</svg>';
+}
+function insights(){
+  return Object.keys(CLUBS).filter(function(k){ return !CLUBS[k].nodata; }).map(function(k){
+    var c=CLUBS[k], f=c.fin;
+    if(f.net_debt!=null && f.net_debt<0) return {k:k,ic:ico('cash'),t:c.name+' · positive net cash',v:'+€'+num(Math.abs(f.net_debt))+'M'};
+    if(f.net_result!=null && f.net_result>0) return {k:k,ic:ico('up'),t:c.name+' · closes the year in profit',v:'+€'+num(f.net_result)+'M'};
+    if(f.net_result!=null && f.net_result<0) return {k:k,ic:ico('down'),t:c.name+' · loss, player-sale gains to offset',v:'−€'+num(Math.abs(f.net_result))+'M'};
+    return {k:k,ic:ico('ball'),t:c.name+' · revenue',v:'€'+num(f.revenue_total)+'M'};
+  });
+}
+function startInsight(){
+  if(insightTimer){ clearInterval(insightTimer); insightTimer=null; }
+  var slot=el('insightSlot'); if(!slot) return;
+  var arr=insights(); if(!arr.length) return; insightIx=0;
+  function show(){
+    var it=arr[insightIx%arr.length];
+    var col = /\+/.test(it.v) ? 'var(--green)' : (/−/.test(it.v) ? 'var(--red)' : 'var(--inter-cyan)');
+    slot.innerHTML='<button type="button" class="insight-item" data-club="'+it.k+'"><span class="ic">'+it.ic+'</span><b>'+it.t+'</b><span class="ival" style="color:'+col+'">'+it.v+'</span></button>';
+    var node=slot.querySelector('[data-club]');
+    if(node) node.onclick=function(){ mode='club'; cur=it.k; render(); scrollTop(); };
+    insightIx++;
+  }
+  show();
+  // Fase 4: un solo giro (si ferma tornando al primo), in pausa con mouse o focus sopra; niente rotazione con movimento ridotto.
+  var paused=false;
+  slot.onmouseenter=function(){ paused=true; }; slot.onmouseleave=function(){ paused=false; };
+  slot.onfocusin=function(){ paused=true; }; slot.onfocusout=function(){ paused=false; };
+  if(!prefersReduced && arr.length>1) insightTimer=setInterval(function(){
+    if(paused) return;
+    show();
+    if(insightIx>arr.length){ clearInterval(insightTimer); insightTimer=null; }
+  },3200);
+}
+function dataNumMetric(m,v){
+  if(v==null) return '<span class="nd">n/d</span>';
+  if(m.type==='eur') return dataNum(v,{prefix:'€',suffix:'M'});
+  if(m.type==='pct') return dataNum(v,{suffix:'%'});
+  if(m.type==='sig'){ var col=v>0?'var(--green)':(v<0?'var(--red)':'var(--txt)'); return '<span style="color:'+col+'">'+dataNum(Math.abs(v),{prefix:(v>0?'+€':'−€'),suffix:'M'})+'</span>'; }
+  if(m.type==='pfn'){ var d=-v; var c2=d>=0?'var(--green)':'var(--red)'; return '<span style="color:'+c2+'">'+dataNum(Math.abs(d),{prefix:(d>=0?'+€':'−€'),suffix:'M'})+'</span>'; }
+  return dataNum(v,{});
+}
+function peerRows(mk){
+  var m = METRICS.filter(function(x){return x.key===mk;})[0] || METRICS[0];
+  var ks = Object.keys(CLUBS).slice();
+  ks.sort(function(a,b){
+    var va=CLUBS[a].fin[m.key], vb=CLUBS[b].fin[m.key];
+    // Dato non disponibile: sempre in fondo, qualunque sia il verso della metrica.
+    if(va==null && vb==null) return 0;
+    if(va==null) return 1;
+    if(vb==null) return -1;
+    var sa=(m.better==='high')?va:-va, sb=(m.better==='high')?vb:-vb;
+    return sb-sa;
+  });
+  var maxAbs=Math.max.apply(null, ks.map(function(k){ var v=CLUBS[k].fin[m.key]; return v==null?0:Math.abs(v); }))||1;
+  return ks.map(function(k,i){
+    var c=CLUBS[k], v=c.fin[m.key];
+    var w=v==null?0:Math.abs(v)/maxAbs*100;
+    var neg=(v!=null&&v<0);
+    var fill;
+    if(m.key==='net_debt') fill=(v<0?'var(--green)':'var(--red)');
+    else if(m.key==='net_result'||m.key==='equity') fill=(neg?'var(--red)':'var(--gold2)');
+    else fill='var(--gold2)';
+    return '<button type="button" class="prow'+(i===0?' first':'')+'" data-row="'+k+'" data-club="'+k+'">'+
+      '<span class="prank">'+(i+1)+'°</span>'+
+      '<span class="pclub">'+crest(c,28)+'<span>'+c.name+(perimetriMisti()&&perimetro(c.fin)==='separato'?'<span class="pper" title="Separate accounts: the company alone, not the group">sep.</span>':'')+'</span></span>'+
+      '<span class="ptrack" aria-hidden="true"><span class="pfill" style="width:'+w.toFixed(1)+'%;background:'+fill+'"></span></span>'+
+      '<span class="pval">'+dataNumMetric(m,v)+'</span>'+
+    '</button>';
+  }).join('');
+}
+function paintPeers(flip){
+  var body=el('peersBody'); if(!body) return;
+  var m = METRICS.filter(function(x){return x.key===metric;})[0] || METRICS[0];
+  var prev={};
+  if(flip && !prefersReduced){ body.querySelectorAll('[data-row]').forEach(function(r){ prev[r.dataset.row]=r.getBoundingClientRect().top; }); }
+  body.innerHTML = peerRows(metric);
+  document.querySelectorAll('[data-metric]').forEach(function(ch){ var on=ch.dataset.metric===metric; ch.classList.toggle('active', on); ch.setAttribute('aria-selected', on); ch.tabIndex=on?0:-1; });
+  body.setAttribute('aria-labelledby','chip-'+metric);
+  var note=el('metricNote'); if(note) note.textContent = m.label + (m.better==='low'?' · lower is better' : (m.better==='lowdebt'?' · net cash in green' : ' · higher is better'));
+  var vd=el('metricVerdict'); if(vd) vd.innerHTML = m.verdetto ? ('<b style="color:var(--inter-cyan)">◆ How to read it: </b>'+m.verdetto) : '';
+  if(flip && !prefersReduced){
+    body.querySelectorAll('[data-row]').forEach(function(r){
+      var now=r.getBoundingClientRect().top; var d=(prev[r.dataset.row]!=null?prev[r.dataset.row]:now)-now;
+      if(d){ r.style.transform='translateY('+d+'px)'; r.style.transition='none';
+        requestAnimationFrame(function(){ r.style.transition='transform .5s cubic-bezier(.2,.8,.2,1)'; r.style.transform=''; }); }
+    });
+  }
+  animateCounts(body);
+  body.querySelectorAll('[data-club]').forEach(function(x){ x.onclick=function(){ mode='club'; cur=x.dataset.club; render(); scrollTop(); }; });
+}
+
+/* ════════ VIEW: club ════════ */
+function srcLine(f){
+  var dt = f.source_date ? ' (filed '+f.source_date+')' : '';
+  return '<div class="footnote"><b>◆ Verified data.</b> Source: '+f.source+dt+'. '+
+    'Extracted from the Valore Atteso database, with the same traceability logic as the newsletter. '+f.notes+'</div>';
+}
+function viewNoData(c){
+  const f=c.fin; const nota=(f.notes||'Financial statements not yet in the database').replace(/^./,function(x){return x.toUpperCase();});
+  return ''+
+  '<div class="hero-club">'+
+    '<div class="hero-crest">'+crest(c,118)+'</div>'+
+    '<div class="hero-info">'+
+      '<div class="hero-eyebrow">'+c.league+' · Accounts '+f.season+'</div>'+
+      '<div class="hero-name">'+c.full+'</div>'+
+      '<div class="hero-numbers">'+
+        heroNum('Revenue', dataNum(null), 'acc')+
+        heroNum('Net result', dataNum(null), 'neg')+
+        heroNum('Net fin. position', dataNum(null), 'neg')+
+        heroNum('Wage / Revenue', dataNum(null), 'neg')+
+      '</div>'+
+    '</div>'+
+  '</div>'+
+  '<div class="footnote warn"><b>◆ No verified data.</b> '+nota+'. No number is published: the club stays in the ranking, at the bottom, with n/d data, until the official financial statements enter the database and are verified.</div>';
+}
+function heroNum(lab,val,cls){ return '<div class="hn"><div class="hn-l">'+lab+'</div><div class="hn-v '+cls+'">'+val+'</div></div>'; }
+
+function viewPanoramica(c){
+  const f=c.fin; const disp=(f.net_debt==null?null:-f.net_debt);
+  return ''+
+  '<div class="hero-club">'+
+    '<div class="hero-crest">'+crest(c,118)+'</div>'+
+    '<div class="hero-info">'+
+      '<div class="hero-eyebrow">'+c.league+' · Accounts '+f.season+'</div>'+
+      '<div class="hero-name">'+c.full+'</div>'+
+      '<div class="hero-numbers">'+
+        heroNum('Revenue', dataNum(f.revenue_total,{prefix:'€',suffix:'M'}), 'acc')+
+        heroNum('Net result', dataNum(f.net_result==null?null:Math.abs(f.net_result),{prefix:(f.net_result>0?'+€':'−€'),suffix:'M'}), f.net_result>0?'pos':'neg')+
+        heroNum('Net fin. position', dataNum(disp==null?null:Math.abs(disp),{prefix:(disp!=null&&disp>=0?'+€':'−€'),suffix:'M'}), (disp!=null&&disp>=0)?'pos':'neg')+
+        heroNum('Wage / Revenue', dataNum(f.wage_ratio,{suffix:'%'}), f.wage_ratio<=70?'pos':'neg')+
+      '</div>'+
+    '</div>'+
+  '</div>'+
+
+  '<h2 class="sec-label">Revenue breakdown · '+f.season+'</h2>'+
+  '<div class="row">'+
+    '<div class="card">'+
+      '<div class="card-h"><h3>Where the '+eur(f.revenue_total)+' comes from</h3><span class="hint">€M</span></div>'+
+      '<div class="card-sub">'+(plusFuori(f)?'The revenue items (IFRS layout): they add up to the total without the player-sale gains, which are shown outside revenue.':'The items of the value of production.')+'</div>'+
+      '<div class="split">'+
+        splitRow('TV / UEFA rights', f.broadcast, f.revenue_total)+
+        splitRow('Commercial / sponsors', f.commercial, f.revenue_total)+
+        splitRow('Stadium / matchday', f.matchday, f.revenue_total)+
+        (plusFuori(f)?'':splitRow('Player trading', f.player_trading, f.revenue_total))+
+        splitRow('Other revenue', f.revenue_other, f.revenue_total)+
+        (plusFuori(f)?
+          '<div class="split-row"><div class="k"><b>Total revenue</b></div><div class="bar"></div><div class="v"><b>'+eur(f.revenue_total)+'</b></div></div>'+
+          '<div class="split-row"><div class="k">Player-sale gains (outside revenue)</div><div class="bar"></div><div class="v">'+eur(f.player_trading)+'</div></div>':'')+
+      '</div>'+
+    '</div>'+
+    '<div class="card">'+
+      '<div class="card-h"><h3>Balance sheet structure</h3><span class="hint">at year end</span></div>'+
+      '<div class="card-sub">Debt, equity and leverage on trading.</div>'+
+      '<div class="statline" style="grid-template-columns:1fr 1fr;margin-top:6px">'+
+        stat('NFP', pfn(f.net_debt), (f.net_debt!=null&&f.net_debt<0?'net cash (liquidity > debt)':'net financial debt'))+
+        stat('Shareholders’ equity', (f.equity<0?'−':'+')+'€'+num(Math.abs(f.equity))+'M', f.equity<0?'negative':'positive')+
+        stat('Player gains', '€'+num(f.player_trading)+'M', 'income from player trading')+
+        stat('EBITDA', eur(f.ebitda), f.ebitda==null?'not reported in the accounts':'gross operating margin')+
+      '</div>'+
+      '<div class="footnote" style="margin-top:10px">NFP (Net Financial Position) = financial debt − cash − liquid financial assets. <b style="color:var(--green)">+€ = net cash</b> (more liquidity than debt) · <b style="color:var(--red)">−€ = net debt</b>.</div>'+
+    '</div>'+
+  '</div>'+
+
+  '<h2 class="sec-label">Dig deeper</h2>'+
+  '<div class="jumpgrid">'+
+    jump('conto','Income statement','The path from revenue to net result, line by line.')+
+    jump('sostenibilita','Sustainability','Wage/revenue, debt and equity against the thresholds.')+
+    jump('deal','Deals & Bonds','Bonds, sponsors, ownership: the transactions of the year.')+
+  '</div>'+
+  perimetroNota(c)+
+  srcLine(f);
+}
+
+function viewConto(c){
+  var f=c.fin, p=f.pnl||{};
+  function gv(k,fb){ var v=(p[k]!=null)?p[k]:(fb===undefined?null:fb); return v==null?null:v; }
+  var vp=gv('valore_produzione',f.revenue_total), ebitda=gv('ebitda',f.ebitda), ebit=gv('ebit',f.ebit),
+      net=gv('reddito_netto',f.net_result), amm=gv('ammortamenti',f.amortization), pers=gv('costo_personale',f.wages),
+      ebt=gv('ebt'), prev=gv('valore_produzione_prev');
+  var yoy=(prev!=null && vp!=null && prev)?(vp-prev)/prev*100:null;
+  // EBITDA = Valore della Produzione − costi operativi (materie, servizi, per godimento
+  // di beni di terzi, personale, oneri diversi, accantonamenti). Esclude ammortamenti e
+  // svalutazioni. Calcolato qui se non valorizzato a bilancio, così quadra sempre con le
+  // voci di costo mostrate sopra l'EBITDA.
+  if(ebitda==null && vp!=null && p.costo_materie!=null){
+    var _costiOp=(p.costo_materie||0)+(p.costo_servizi||0)+(p.affitti_noleggi||0)+(pers||0)+(p.oneri_diversi||0)+(p.accantonamenti||0);
+    ebitda=Math.round((vp-_costiOp)*10)/10;
+  }
+
+  function mC(v){ return v==null?'<span class="nd">n/d</span>':(v===0?'€0.0M':(v<0?'+€'+num(Math.abs(v))+'M':'−€'+num(v)+'M')); }
+  function mR(v){ return v==null?'<span class="nd">n/d</span>':'€'+num(v)+'M'; }
+  function mS(v){ return v==null?'<span class="nd">n/d</span>':eurSigned(v); }
+  function pB(v){ return (v==null||vp==null||!vp)?'<span class="nd">n/d</span>':num(v/vp*100)+'%'; }
+  function pSign(v){ if(v==null) return '<span class="nd">n/d</span>'; var s=v>0?'+':(v<0?'−':''); var col=v>0?'var(--green)':(v<0?'var(--red)':'var(--txt2)'); return '<span style="color:'+col+'">'+s+num(Math.abs(v))+'%</span>'; }
+  function R(l,v){ return '<tr><td class="lbl">'+l+'</td><td class="amt">'+v+'</td></tr>'; }
+  function RI(l,v){ return '<tr class="sub"><td class="lbl">'+l+'</td><td class="amt">'+v+'</td></tr>'; }
+  function RT(l,v){ return '<tr class="total"><td class="lbl">'+l+'</td><td class="amt" style="color:#fff">'+v+'</td></tr>'; }
+  function RP(l,v){ return '<tr class="pctr"><td class="lbl">'+l+'</td><td class="amt">'+v+'</td></tr>'; }
+
+  var rows=
+    '<tr class="cehead"><td class="lbl">Income statement (€M)</td><td class="amt">'+f.season+'</td></tr>'+
+    R('TV / audiovisual rights', mR(f.broadcast))+
+    R('Commercial / sponsors', mR(f.commercial))+
+    R('Matchday / stadium revenue', mR(f.matchday))+
+    (plusFuori(f)?'':R('Player rights trading', mR(f.player_trading)))+
+    R('Other revenue', mR(f.revenue_other))+
+    RT(plusFuori(f)?'Revenue (IFRS layout)':'Value of Production', mS(vp))+
+    RP('% YoY', pSign(yoy))+
+    (plusFuori(f)?RI('Player-sale gains (outside revenue)', mR(f.player_trading)):'')+
+    R('Cost of raw materials', mC(p.costo_materie))+
+    R('Services', mC(p.costo_servizi))+
+    R('Rents and leases', mC(p.affitti_noleggi))+
+    R('Personnel costs', mC(pers))+
+    R('Other operating charges', mC(p.oneri_diversi))+
+    R('Provisions', mC(p.accantonamenti))+
+    RT('EBITDA', mS(ebitda))+
+    RP('EBITDA %', pB(ebitda))+
+    R('Amortisation', mC(amm))+
+    R('Write-downs', mC(p.svalutazioni))+
+    RT('EBIT', mS(ebit))+
+    RP('% of Value of Production', pB(ebit))+
+    R('Net financial result', mS(p.saldo_finanziaria))+
+    R('Net extraordinary result', mS(p.saldo_straordinaria))+
+    RT('EBT', mS(ebt))+
+    RP('% of Value of Production', pB(ebt))+
+    R('Taxes', mC(p.imposte))+
+    RT('Net income', mS(net))+
+    RP('% of Value of Production', pB(net));
+
+  var steps=[['Value of production', vp],['EBITDA', ebitda],['EBIT', ebit],['Net income', net]].filter(function(s){return s[1]!=null;});
+  var casc=steps.map(function(s){ var v=s[1]; var w=Math.max(2,Math.min(100,Math.abs(v)/vp*100));
+    var col=v<0?'var(--red)':'linear-gradient(90deg,color-mix(in srgb,var(--acc) 40%,#000),var(--acc))';
+    return '<div class="casc-row"><div class="ct"><span class="cn">'+s[0]+'</span>'+
+      '<span class="cv" style="color:'+(v<0?'var(--red)':'var(--txt)')+'">'+eurSigned(v)+' · '+num(v/vp*100)+'%</span></div>'+
+      '<div class="ctrack"><div class="cfill" style="width:'+w+'%;background:'+col+'"></div></div></div>'; }).join('');
+
+  var detailMissing = (p.costo_materie==null);
+  var note = detailMissing
+    ? '<div class="footnote warn"><b>◆ Detail coming.</b> For '+c.name+' we have only the summary figures from the financial statements so far. The full reclassified statement, with all cost items and the financial and extraordinary results, will be filled in when the detailed accounts are loaded. Missing items are marked <span class="nd">n/d</span>.</div>'
+    : '';
+
+  return ''+
+  '<h2 class="sec-label">Reclassified income statement · '+f.season+'</h2>'+
+  '<div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:start">'+
+    '<div class="card" style="padding:14px 18px"><table class="pnl ce">'+rows+'</table></div>'+
+    '<div class="card">'+
+      '<div class="card-h"><h3>Margin waterfall</h3><span class="hint">% of value of production</span></div>'+
+      '<div class="card-sub">How much is left going from the value of production down to the net result.</div>'+
+      '<div class="casc">'+casc+'</div>'+
+      note+
+    '</div>'+
+  '</div>'+
+  srcLine(f);
+}
+
+function viewSosten(c){
+  const f=c.fin;
+  const wr=f.wage_ratio;
+  const wrStatus = wr<=60?'ok':(wr<=70?'warn':'bad');
+  const p = f.pnl||{};
+  const liqCA = p.attivita_correnti, liqPL = p.passivita_correnti;
+  const liqRatio = (liqCA!=null && liqPL) ? liqCA/liqPL : null;
+  const liqSoglia = ((f.season||'').indexOf('2025/26')>=0) ? 0.8 : 0.7;
+  const liqStatus = (liqRatio==null) ? 'warn' : (liqRatio>=liqSoglia ? 'ok' : (liqRatio>=liqSoglia-0.1 ? 'warn' : 'bad'));
+  const liqDesc = 'Current assets ÷ current liabilities.<br>FIGC threshold ' + (liqSoglia===0.8 ? '25/26 ≥ 0.80' : '24/25 ≥ 0.70');
+  let lettura = 'Personnel costs at <b style="color:'+(wr<=70?'var(--green)':'var(--red)')+'">'+num(wr)+'%</b> of revenue'+(wr<=70?', below the sustainability threshold.':', above the reference threshold.');
+  if(f.net_result!=null) lettura += f.net_result>0
+    ? ' The year closes in <b style="color:var(--green)">profit (+€'+num(f.net_result)+'M)</b>: it generates self-financing.'
+    : ' The year closes in <b style="color:var(--red)">loss (−€'+num(Math.abs(f.net_result))+'M)</b>'+(f.player_trading?', largely covered by player-sale gains (€'+num(f.player_trading)+'M).':'.');
+  if(f.net_debt!=null && f.net_debt<0) lettura += ' <b style="color:var(--green)">Positive net financial position</b> (cash > debt): high solidity.';
+  else if(f.equity!=null && f.equity<0) lettura += ' Shareholders’ equity still negative: balance to be rebuilt.';
+  return ''+
+  '<h2 class="sec-label">Financial sustainability · '+f.season+'</h2>'+
+  '<div class="row" style="grid-template-columns:1fr 1fr">'+
+    '<div class="card">'+
+      '<div class="card-h"><h3>Sustainability indicators</h3><span class="hint">indicative thresholds</span></div>'+
+      '<div class="card-sub">Labour cost (UEFA reference: 70%) and liquidity (FIGC indicator for domestic licences).</div>'+
+      '<div class="gauges">'+
+        gauge('Personnel costs / Revenue', wr, 70, '%', wrStatus, 'Wage bill over revenue.<br>Sustainability reference ~70%')+
+        (liqRatio==null
+          ? '<div class="gauge"><div class="ring"><svg width="128" height="128" viewBox="0 0 128 128"><circle cx="64" cy="64" r="54" fill="none" stroke="var(--line)" stroke-width="11"/></svg><div class="ringval"><div class="big" style="color:var(--txt3)">n/d</div><div class="lim">min threshold '+num(liqSoglia,2)+'</div></div></div><div class="gl">Liquidity Indicator</div><div class="gd">'+liqDesc+'<br><span class="nd">awaiting balance sheet data</span></div></div>'
+          : gauge('Liquidity Indicator', liqRatio, liqSoglia, '', liqStatus, liqDesc, {dec:2, limitLabel:'min threshold'}))+
+      '</div>'+
+    '</div>'+
+    '<div class="card">'+
+      '<div class="card-h"><h3>Reading</h3><span class="hint">'+c.name+'</span></div>'+
+      '<div class="card-sub">What the numbers say.</div>'+
+      '<div class="statline" style="grid-template-columns:1fr 1fr;margin-top:6px">'+
+        stat('Wage bill', '€'+num(f.wages)+'M', 'personnel costs')+
+        stat('Shareholders’ equity', (f.equity<0?'−':'+')+'€'+num(Math.abs(f.equity))+'M', f.equity<0?'negative, to be monitored':'positive')+
+        stat('NFP', pfn(f.net_debt), (f.net_debt!=null&&f.net_debt<0?'net cash':'net financial debt'))+
+        stat('Net result', (f.net_result>0?'+':'−')+'€'+num(Math.abs(f.net_result))+'M', f.net_result>0?'self-financing':'absorbs equity')+
+      '</div>'+
+      '<div style="margin-top:18px;font-size:11.5px;color:var(--txt2);line-height:1.6;border-top:1px solid var(--line);padding-top:14px">'+lettura+'</div>'+
+    '</div>'+
+  '</div>'+
+  '<div class="footnote warn"><b>◆ Methodological note.</b> The full UEFA Squad Cost Ratio (squad cost + player amortisation + agent fees ÷ revenue, 70% limit from 2025/26) requires items that are not always shown in the financial statements loaded. Here we show the <b>personnel costs / revenue</b> ratio, a verified and comparable item. <b>Liquidity Indicator</b> (FIGC): current assets (cash + receivables within 12 months) ÷ current liabilities (debts within 12 months), minimum threshold 0.7 (2024/25) and 0.8 (2025/26). <b>NFP</b>: <b style="color:var(--green)">+€ = net cash</b>, <b style="color:var(--red)">−€ = net debt</b>.</div>'+
+  srcLine(f);
+}
+
+function viewDeal(c){
+  const f=c.fin;
+  const cards = c.deals.length ? c.deals.map(function(d){
+    return '<div class="deal"><div class="dt">'+d.label+'</div>'+
+      '<div class="dh">'+d.title+'</div><div class="dd">'+d.desc+'</div>'+
+      '<div class="dv">'+d.value+'</div></div>';
+  }).join('') : '<div class="card"><div class="card-sub" style="margin:0">No transactions recorded for this financial year.</div></div>';
+
+  let terms='';
+  if(c.slug==='inter'){
+    terms='<h2 class="sec-label">Bond term sheet · Senior Secured Notes</h2>'+
+      '<div class="card"><div class="terms">'+
+        cell('Issuer','Inter Media and Communication')+ cell('Amount','€350M')+
+        cell('Coupon','4.52% fixed')+ cell('Maturity','2030')+
+        cell('Issued','June 2025')+ cell('Bond refinanced','€415M (2022)')+
+      '</div>'+
+      '<div style="margin-top:14px;font-size:11.5px;color:var(--txt2);line-height:1.6">The new bond reduces the amount (from €415M to €350M) and improves the cost of debt: a sign that the market sees Inter as less risky after Oaktree’s takeover and the return to profit.</div>'+
+      '</div>';
+  } else {
+    const pfnTxt = f.net_debt==null ? 'n/d' : (f.net_debt<0 ? '+€'+num(Math.abs(f.net_debt))+'M · net cash' : '−€'+num(f.net_debt)+'M');
+    const eqTxt = f.equity==null ? 'n/d' : ((f.equity<0?'−':'+')+'€'+num(Math.abs(f.equity))+'M');
+    const nota = (f.net_debt!=null && f.net_debt<0)
+      ? 'Liquidity exceeds financial debt: positive net financial position, among the most solid structures in the category.'
+      : 'Shareholders’ equity '+(f.equity!=null&&f.equity<0?'thin/negative: balance dependent on capital increases and player-sale gains':'positive')+'; sustainability tied to operating management and player trading.';
+    terms='<h2 class="sec-label">Financial structure · '+f.season+'</h2>'+
+      '<div class="card"><div class="terms">'+
+        cell('Ownership', c.owner)+ cell('Net fin. position', pfnTxt)+
+        cell("Shareholders’ equity", eqTxt)+ cell('Stadium', c.stadium?c.stadium+(c.capacity>0?' · '+intnum(c.capacity):''):'<span class="nd">n/d</span>')+
+      '</div>'+
+      '<div style="margin-top:14px;font-size:11.5px;color:var(--txt2);line-height:1.6">'+nota+'</div>'+
+      '</div>';
+  }
+
+  return ''+
+  '<h2 class="sec-label">Transactions of the year · '+f.season+'</h2>'+
+  '<div class="deals">'+cards+'</div>'+ terms+ srcLine(f);
+}
+
+/* ── component helpers ── */
+function splitRow(k,v,tot){
+  const w=(v==null||!tot)?0:Math.max(0,v/tot*100); return '<div class="split-row"><div class="k">'+k+'</div>'+
+    '<div class="bar"><div class="fill" style="width:'+w.toFixed(0)+'%"></div></div>'+
+    '<div class="v">'+(v==null?'<span class="nd">n/d</span>':'€'+num(v)+'M')+'</div></div>';
+}
+function stat(l,v,d){ return '<div class="stat"><div class="sl">'+l+'</div><div class="sv">'+v+'</div><div class="sd">'+d+'</div></div>'; }
+function jump(v,t,d){ return '<button type="button" class="jump" data-tab="'+v+'"><span class="jt">'+t+'<span class="arr" aria-hidden="true">→</span></span><span class="jd">'+d+'</span></button>'; }
+function row(l,v,total,strong){
+  const cls = total?' class="total"':''; const amtcls = strong?' style="color:#fff;font-weight:700"':'';
+  return '<tr'+cls+'><td class="lbl">'+l+'</td><td class="amt"'+amtcls+'>'+v+'</td></tr>';
+}
+function sub(l,v){ return '<tr class="sub"><td class="lbl">'+l+'</td><td class="amt">'+v+'</td></tr>'; }
+function cell(k,v){ return '<div class="cell"><div class="tk">'+k+'</div><div class="tv">'+v+'</div></div>'; }
+function gauge(label,value,limit,unit,status,desc,opts){
+  opts=opts||{};
+  const C=339; const frac=Math.max(0,Math.min(1, value/limit)); const off=C*(1-frac);
+  const col = status==='ok'?'var(--green)':(status==='warn'?'var(--gold)':'var(--red)');
+  const pillTxt = status==='ok'?'Sustainable':(status==='warn'?'To monitor':'Critical');
+  const pillCls = status==='ok'?'ok':(status==='warn'?'warn':'bad');
+  return '<div class="gauge"><div class="ring">'+
+    '<svg width="128" height="128" viewBox="0 0 128 128">'+
+      '<circle cx="64" cy="64" r="54" fill="none" stroke="var(--line)" stroke-width="11"/>'+
+      '<circle class="ring-fg" cx="64" cy="64" r="54" fill="none" stroke="'+col+'" stroke-width="11" stroke-linecap="round" '+
+        'stroke-dasharray="'+C+'" stroke-dashoffset="'+off.toFixed(0)+'" transform="rotate(-90 64 64)"/>'+
+    '</svg>'+
+    '<div class="ringval"><div class="big" style="color:'+col+'">'+num(value,opts.dec)+unit+'</div><div class="lim">'+(opts.limitLabel||'limit')+' '+num(limit,opts.dec)+unit+'</div></div>'+
+    '</div><div class="gl">'+label+'</div><div class="gd">'+desc+'</div>'+
+    '<span class="status-pill '+pillCls+'">● '+pillTxt+'</span></div>';
+}
+
+/* ════════════════════════════════════════════════════════════
+   FETCH LIVE: legge i dati reali da Supabase (tabelle pubbliche
+   clubs / club_financials / club_deals via policy public read).
+   Lo snapshot embedded sopra garantisce il primo render istantaneo;
+   se il fetch riesce, i dati live lo sostituiscono.
+   ════════════════════════════════════════════════════════════ */
+const SB_URL = 'https://xxnmkiwnjpppfzrftvuv.supabase.co';
+const SB_KEY = 'sb_publishable_ghHpuiBhQZNVOy7OgAg6-w_MaqRJXeT';
+
+async function sb(path){
+  const r = await fetch(SB_URL+'/rest/v1/'+path, {headers:{apikey:SB_KEY, Authorization:'Bearer '+SB_KEY}});
+  if(!r.ok) throw new Error('Supabase '+r.status);
+  return r.json();
+}
+function toN(v){ return v==null||v==='' ? null : Number(v); }
+function isDark(hex){
+  if(!hex) return false; const c=hex.replace('#','');
+  if(c.length<6) return false;
+  const r=parseInt(c.substr(0,2),16), g=parseInt(c.substr(2,2),16), b=parseInt(c.substr(4,2),16);
+  return (0.299*r+0.587*g+0.114*b) < 70;
+}
+function dealLabel(t){
+  return {financing:'◆ Financing · Bond', commercial:'◆ Commercial · Sponsor',
+    ownership:'◆ Ownership', transfer:'◆ Market · Player-sale gains'}[t] || '◆ Transaction';
+}
+function fmtDate(s){
+  if(!s) return ''; const m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const d=new Date(s); if(isNaN(d.getTime())) return s;
+  return d.getDate()+' '+m[d.getMonth()]+' '+d.getFullYear();
+}
+function buildClub(cl, fin, deals){
+  const dark = isDark(cl.color_primary);
+  const accent  = dark ? (cl.color_secondary||'#E2B53C') : (cl.color_primary||'#0099E5');
+  const accent2 = dark ? '#F4F4F4' : (cl.color_secondary||'#19E0C8');
+  const f = fin || {};
+  return {
+    slug:cl.slug, name:cl.name, full:cl.full_name||cl.name,
+    short:(cl.name||'??').replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase(),
+    league:cl.league||'', owner:trTxt(cl.owner||'n/d'), stadium:trTxt(cl.stadium||''),
+    capacity:cl.capacity||0, founded:cl.founded||'', accent:accent, accent2:accent2,
+    fin:{
+      season:(f.season||'').replace('-','/'),
+      revenue_total:toN(f.revenue_total), broadcast:toN(f.revenue_broadcast),
+      commercial:toN(f.revenue_commercial), matchday:toN(f.revenue_matchday),
+      revenue_other:toN(f.revenue_other), player_trading:toN(f.player_trading_income),
+      wages:toN(f.wages), amortization:toN(f.amortization), ebitda:toN(f.ebitda),
+      ebit:toN(f.ebit), net_result:toN(f.net_result), net_debt:toN(f.net_debt),
+      equity:toN(f.equity),
+      wage_ratio:(f.squad_cost_ratio!=null?toN(f.squad_cost_ratio):(f.wages!=null&&f.revenue_total?Math.round(toN(f.wages)/toN(f.revenue_total)*1000)/10:null)),
+      source:trTxt(f.source||''), source_date:fmtDate(f.source_date), notes:trTxt(f.notes||''),
+      pnl: f.pnl || null
+    },
+    deals:(deals||[]).map(function(d){
+      return {type:d.deal_type, label:dealLabel(d.deal_type), title:trTxt(d.title), desc:trTxt(d.description), value:trTxt(d.value_text)};
+    })
+  };
+}
+function normSeason(x){ return String(x||'').replace('-','/'); }
+function leaguePick(){
+  if(!LIVE) return '';
+  return '<div class="nav-cap">League</div><div role="group" aria-label="League" style="display:flex;gap:6px;padding:0 12px 10px;flex-wrap:wrap">'+
+    LEAGUES.map(function(lg){ var on=(lg===LEAGUE);
+      return '<button type="button" class="nav-item league-btn'+(on?' active':'')+'" data-league="'+lg+'" aria-pressed="'+on+'" style="width:auto;padding:6px 10px"><span>'+lg.replace('Serie ','')+'</span></button>';
+    }).join('')+'</div>';
+}
+function seasonPick(){
+  if(SEASONS.length<2) return '';
+  return '<div class="nav-cap"><label for="season-sel">Season</label></div><div style="padding:0 12px 10px">'+
+    '<select id="season-sel" aria-label="Season of the accounts" style="width:100%;padding:8px 10px;font:inherit;font-size:15px;font-weight:600;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:#00266E;color:#fff;color-scheme:dark">'+
+    SEASONS.map(function(se){ return '<option value="'+se+'" style="background:#00266E;color:#fff"'+(se===SEASON?' selected':'')+'>'+se+(se===CURRENT_SEASON?' · current':'')+'</option>'; }).join('')+
+    '</select></div>';
+}
+function applySeason(){
+  if(!RAW) return;
+  const out = {};
+  // Il campionato di un club dipende dalla stagione: lo dice la riga del bilancio (club_financials.league), altrimenti il campionato del club.
+  function leagueOf(cl){ var r=(RAW.fins||[]).find(function(x){ return x.club_id===cl.id && normSeason(x.season)===SEASON && x.league; }); return r ? r.league : (cl.league||'Serie A'); }
+  const inLeague = RAW.clubs.filter(function(cl){ return leagueOf(cl)===LEAGUE; });
+  LEAGUE_EMPTY = inLeague.length===0;
+  if(LEAGUE_EMPTY) return;
+  inLeague.forEach(function(cl){
+    const rows = (RAW.fins||[]).filter(function(x){ return x.club_id===cl.id; });
+    const dl  = (RAW.deals||[]).filter(function(x){ return x.club_id===cl.id; });
+    const fin = rows.find(function(x){ return x.verified===true && normSeason(x.season)===SEASON; });
+    if(fin){ out[cl.slug] = buildClub(cl, fin, dl); out[cl.slug].league = LEAGUE; return; }
+    // Nessun bilancio verificato per questa stagione: il club compare con n/d, mai con numeri di un'altra stagione.
+    const nd = rows.find(function(x){ return normSeason(x.season)===SEASON; }) || {};
+    const avail = rows.filter(function(x){ return x.verified===true; }).map(function(x){ return normSeason(x.season); }).filter(function(v,i,a){ return a.indexOf(v)===i; });
+    const c = buildClub(cl, {season:SEASON, source:nd.source||'', notes:(SEASON===CURRENT_SEASON ? 'Current season: the financial statements will be in the database after the year closes and is approved' : nd.notes && !/^bilancio non ancora in banca dati$/i.test(nd.notes) ? nd.notes : ('Financial statements for '+SEASON+' not yet in the database.'+(avail.length?' Available for '+avail.join(' and ')+': choose the season in the menu on the left.':'')))}, dl);
+    c.nodata = true; c.league = LEAGUE;
+    out[cl.slug] = c;
+  });
+  CLUBS = out;
+  if(!CLUBS[cur]) cur = Object.keys(CLUBS)[0];
+}
+async function loadLive(){
+  try{
+    const [clubs, fins, deals] = await Promise.all([
+      sb('clubs?select=*&order=sort_order.asc'),
+      sb('club_financials?select=*&order=season.desc'),
+      sb('club_deals?select=*&order=sort_order.asc')
+    ]);
+    if(!Array.isArray(clubs) || !clubs.length) return;
+    RAW = {clubs:clubs, fins:fins||[], deals:deals||[]};
+    // Stagioni con almeno un bilancio verificato; di default quella con più club coperti (a parità, la più recente).
+    const cnt = {};
+    RAW.fins.forEach(function(x){ if(x.verified===true){ var k=normSeason(x.season); cnt[k]=(cnt[k]||0)+1; } });
+    const withData = Object.keys(cnt);
+    if(!withData.length) return;
+    SEASONS = ALL_SEASONS.concat(withData.filter(function(x){ return ALL_SEASONS.indexOf(x)<0; })).sort().reverse();
+    SEASON = withData.slice().sort(function(a,b){ return (cnt[b]-cnt[a]) || (a<b?1:-1); })[0];
+    applySeason();
+    LIVE = true;
+    render();
+  }catch(e){
+    console.warn('Club Intelligence: fetch live non riuscito, uso snapshot verificato.', e);
+  }
+}
+
+render();    // 1° render istantaneo dallo snapshot verificato
+loadLive();  // poi sovrascrive con i dati live da Supabase
+</script>
+<script src="/va.js"></script>
+</body>
+</html>

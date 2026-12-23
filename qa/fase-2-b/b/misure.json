@@ -35,28 +35,28 @@
      },
      "kpi": {
       "top": 597,
-      "bottom": 1152,
-      "h": 556,
+      "bottom": 1176,
+      "h": 580,
       "w": 280
      },
      "kpiValues": [
       {
-       "v": "-€24M",
+       "v": "+€152,1M",
        "size": 34,
        "fits": true
       },
       {
-       "v": "42%",
+       "v": "£621,7M",
        "size": 34,
        "fits": true
       },
       {
-       "v": "€1.221M",
+       "v": "5%",
        "size": 34,
        "fits": true
       }
      ],
-     "overflow": false,
+     "overflow": true,
      "h1s": 1
     },
     "solidHeaderBg": "rgba(243, 239, 230, 0.94)",
@@ -64,6 +64,14 @@
     "contrastFails": [],
     "contrastMin": 5.84,
     "contrastSample": [
+     {
+      "text": "EN",
+      "fg": "#CCD2E3",
+      "bg": "#002472",
+      "size": 12,
+      "ratio": 9.29,
+      "ok": true
+     },
      {
       "text": "Iscriviti gratis",
       "fg": "#00266E",
@@ -97,7 +105,7 @@
       "ok": true
      },
      {
-      "text": "Bilanci, M&A e strategie di crescita nel",
+      "text": "Bilanci, deal e metriche del calcio. Ogn",
       "fg": "#D7D3CB",
       "bg": "#002A84",
       "size": 16,
@@ -145,7 +153,15 @@
       "ok": true
      },
      {
-      "text": "#026 ·",
+      "text": "#034 ·",
+      "fg": "#CCD2E3",
+      "bg": "#001E5A",
+      "size": 12,
+      "ratio": 10.42,
+      "ok": true
+     },
+     {
+      "text": "22 dic 2026",
       "fg": "#CCD2E3",
       "bg": "#001E60",
       "size": 12,
@@ -153,15 +169,7 @@
       "ok": true
      },
      {
-      "text": "27 ott 2026",
-      "fg": "#CCD2E3",
-      "bg": "#001E60",
-      "size": 12,
-      "ratio": 10.26,
-      "ok": true
-     },
-     {
-      "text": "Il Milan spende, il Valencia apre ai soc",
+      "text": "Napoli a processo, United tra voci e deb",
       "fg": "#F3EFE6",
       "bg": "#00246C",
       "size": 20,
@@ -171,21 +179,21 @@
      {
       "text": "Il Bilancio",
       "fg": "#CCD2E3",
-      "bg": "#00246C",
+      "bg": "#002466",
       "size": 12,
-      "ratio": 9.46,
+      "ratio": 9.62,
       "ok": true
      },
      {
-      "text": "-€24M",
-      "fg": "#E9A08A",
+      "text": "+€152,1M",
+      "fg": "#E5962E",
       "bg": "#002466",
       "size": 34,
-      "ratio": 6.83,
+      "ratio": 6.05,
       "ok": true
      },
      {
-      "text": "Perdita netta 2025/26",
+      "text": "Cassa netta (PFN)",
       "fg": "#F3EFE6",
       "bg": "#002466",
       "size": 15,
@@ -193,7 +201,7 @@
       "ok": true
      },
      {
-      "text": "primo rosso dopo tre utili",
+      "text": "Al 30 giugno 2026, PN €192,4M",
       "fg": "#A9B1CC",
       "bg": "#002466",
       "size": 14,
@@ -209,7 +217,7 @@
       "ok": true
      },
      {
-      "text": "42%",
+      "text": "£621,7M",
       "fg": "#E5962E",
       "bg": "#001E60",
       "size": 34,
@@ -217,7 +225,7 @@
       "ok": true
      },
      {
-      "text": "Quota Pitchwise",
+      "text": "Debito netto FY25/26",
       "fg": "#F3EFE6",
       "bg": "#001E60",
       "size": 15,
@@ -225,7 +233,7 @@
       "ok": true
      },
      {
-      "text": "Lim resta in maggioranza",
+      "text": "perdita £43M, oneri £69,6M",
       "fg": "#A9B1CC",
       "bg": "#001E60",
       "size": 14,
@@ -241,7 +249,7 @@
       "ok": true
      },
      {
-      "text": "€1.221M",
+      "text": "5%",
       "fg": "#E5962E",
       "bg": "#001E5A",
       "size": 34,
@@ -249,7 +257,7 @@
       "ok": true
      },
      {
-      "text": "Ricavi Real 2025/26",
+      "text": "Quota al calciatore",
       "fg": "#F3EFE6",
       "bg": "#001E5A",
       "size": 15,
@@ -257,11 +265,11 @@
       "ok": true
      },
      {
-      "text": "record del club",
+      "text": "del prezzo fisso (rinuncia min. 2,5%)",
       "fg": "#A9B1CC",
-      "bg": "#001E5A",
+      "bg": "#001854",
       "size": 14,
-      "ratio": 7.39,
+      "ratio": 7.82,
       "ok": true
      },
      {
@@ -418,22 +426,22 @@
      },
      "kpiValues": [
       {
-       "v": "-€24M",
+       "v": "+€152,1M",
        "size": 34,
        "fits": true
       },
       {
-       "v": "42%",
+       "v": "£621,7M",
        "size": 34,
        "fits": true
       },
       {
-       "v": "€1.221M",
+       "v": "5%",
        "size": 34,
        "fits": true
       }
      ],
-     "overflow": false,
+     "overflow": true,
      "h1s": 1
     },
     "solidHeaderBg": "rgba(243, 239, 230, 0.94)",
@@ -441,6 +449,14 @@
     "contrastFails": [],
     "contrastMin": 5.84,
     "contrastSample": [
+     {
+      "text": "EN",
+      "fg": "#CCD2E3",
+      "bg": "#00246C",
+      "size": 12,
+      "ratio": 9.46,
+      "ok": true
+     },
      {
       "text": "Iscriviti gratis",
       "fg": "#00266E",
@@ -474,7 +490,7 @@
       "ok": true
      },
      {
-      "text": "Bilanci, M&A e strategie di crescita nel",
+      "text": "Bilanci, deal e metriche del calcio. Ogn",
       "fg": "#D7D3CB",
       "bg": "#002A84",
       "size": 16,
@@ -522,7 +538,7 @@
       "ok": true
      },
      {
-      "text": "#026 ·",
+      "text": "#034 ·",
       "fg": "#CCD2E3",
       "bg": "#001E5A",
       "size": 12,
@@ -530,7 +546,7 @@
       "ok": true
      },
      {
-      "text": "27 ott 2026",
+      "text": "22 dic 2026",
       "fg": "#CCD2E3",
       "bg": "#001E60",
       "size": 12,
@@ -538,7 +554,7 @@
       "ok": true
      },
      {
-      "text": "Il Milan spende, il Valencia apre ai soc",
+      "text": "Napoli a processo, United tra voci e deb",
       "fg": "#F3EFE6",
       "bg": "#00246C",
       "size": 20,
@@ -554,15 +570,15 @@
       "ok": true
      },
      {
-      "text": "-€24M",
-      "fg": "#E9A08A",
+      "text": "+€152,1M",
+      "fg": "#E5962E",
       "bg": "#002466",
       "size": 34,
-      "ratio": 6.83,
+      "ratio": 6.05,
       "ok": true
      },
      {
-      "text": "Perdita netta 2025/26",
+      "text": "Cassa netta (PFN)",
       "fg": "#F3EFE6",
       "bg": "#002466",
       "size": 15,
@@ -570,7 +586,7 @@
       "ok": true
      },
      {
-      "text": "primo rosso dopo tre utili",
+      "text": "Al 30 giugno 2026, PN €192,4M",
       "fg": "#A9B1CC",
       "bg": "#002466",
       "size": 14,
@@ -586,7 +602,7 @@
       "ok": true
      },
      {
-      "text": "42%",
+      "text": "£621,7M",
       "fg": "#E5962E",
       "bg": "#001E60",
       "size": 34,
@@ -594,7 +610,7 @@
       "ok": true
      },
      {
-      "text": "Quota Pitchwise",
+      "text": "Debito netto FY25/26",
       "fg": "#F3EFE6",
       "bg": "#001E60",
       "size": 15,
@@ -602,7 +618,7 @@
       "ok": true
      },
      {
-      "text": "Lim resta in maggioranza",
+      "text": "perdita £43M, oneri £69,6M",
       "fg": "#A9B1CC",
       "bg": "#001E60",
       "size": 14,
@@ -618,7 +634,7 @@
       "ok": true
      },
      {
-      "text": "€1.221M",
+      "text": "5%",
       "fg": "#E5962E",
       "bg": "#001E5A",
       "size": 34,
@@ -626,7 +642,7 @@
       "ok": true
      },
      {
-      "text": "Ricavi Real 2025/26",
+      "text": "Quota al calciatore",
       "fg": "#F3EFE6",
       "bg": "#001E5A",
       "size": 15,
@@ -634,11 +650,11 @@
       "ok": true
      },
      {
-      "text": "record del club",
+      "text": "del prezzo fisso (rinuncia min. 2,5%)",
       "fg": "#A9B1CC",
-      "bg": "#001E5A",
+      "bg": "#001854",
       "size": 14,
-      "ratio": 7.39,
+      "ratio": 7.82,
       "ok": true
      },
      {
@@ -764,48 +780,48 @@
       "w": 640
      },
      "email": {
-      "top": 346,
-      "bottom": 394,
+      "top": 320,
+      "bottom": 368,
       "h": 48,
       "w": 364
      },
      "button": {
-      "top": 346,
-      "bottom": 394,
+      "top": 320,
+      "bottom": 368,
       "h": 48,
       "w": 196
      },
      "consent": {
-      "top": 421,
-      "bottom": 441,
+      "top": 395,
+      "bottom": 415,
       "h": 20,
       "w": 20
      },
      "consentLabel": {
-      "top": 409,
-      "bottom": 453,
+      "top": 383,
+      "bottom": 427,
       "h": 44,
       "w": 576
      },
      "kpi": {
-      "top": 512,
-      "bottom": 786,
-      "h": 274,
+      "top": 485,
+      "bottom": 784,
+      "h": 298,
       "w": 576
      },
      "kpiValues": [
       {
-       "v": "-€24M",
+       "v": "+€152,1M",
        "size": 34,
        "fits": true
       },
       {
-       "v": "42%",
+       "v": "£621,7M",
        "size": 34,
        "fits": true
       },
       {
-       "v": "€1.221M",
+       "v": "5%",
        "size": 34,
        "fits": true
       }
@@ -818,6 +834,14 @@
     "contrastFails": [],
     "contrastMin": 5.84,
     "contrastSample": [
+     {
+      "text": "EN",
+      "fg": "#CCD2E3",
+      "bg": "#00246C",
+      "size": 12,
+      "ratio": 9.46,
+      "ok": true
+     },
      {
       "text": "Iscriviti gratis",
       "fg": "#00266E",
@@ -851,11 +875,11 @@
       "ok": true
      },
      {
-      "text": "Bilanci, M&A e strategie di crescita nel",
+      "text": "Bilanci, deal e metriche del calcio. Ogn",
       "fg": "#D7D3CB",
-      "bg": "#002A78",
+      "bg": "#002A7E",
       "size": 17.18,
-      "ratio": 8.78,
+      "ratio": 8.62,
       "ok": true
      },
      {
@@ -899,23 +923,23 @@
       "ok": true
      },
      {
-      "text": "#026 ·",
+      "text": "#034 ·",
       "fg": "#CCD2E3",
-      "bg": "#002466",
+      "bg": "#00246C",
       "size": 12,
-      "ratio": 9.62,
+      "ratio": 9.46,
       "ok": true
      },
      {
-      "text": "27 ott 2026",
+      "text": "22 dic 2026",
       "fg": "#CCD2E3",
-      "bg": "#002466",
+      "bg": "#00246C",
       "size": 12,
-      "ratio": 9.62,
+      "ratio": 9.46,
       "ok": true
      },
      {
-      "text": "Il Milan spende, il Valencia apre ai soc",
+      "text": "Napoli a processo, United tra voci e deb",
       "fg": "#F3EFE6",
       "bg": "#002466",
       "size": 20,
@@ -931,15 +955,15 @@
       "ok": true
      },
      {
-      "text": "-€24M",
-      "fg": "#E9A08A",
+      "text": "+€152,1M",
+      "fg": "#E5962E",
       "bg": "#001854",
       "size": 34,
-      "ratio": 7.83,
+      "ratio": 6.94,
       "ok": true
      },
      {
-      "text": "Perdita netta 2025/26",
+      "text": "Cassa netta (PFN)",
       "fg": "#F3EFE6",
       "bg": "#001854",
       "size": 15,
@@ -947,7 +971,7 @@
       "ok": true
      },
      {
-      "text": "primo rosso dopo tre utili",
+      "text": "Al 30 giugno 2026, PN €192,4M",
       "fg": "#A9B1CC",
       "bg": "#001854",
       "size": 14,
@@ -963,7 +987,7 @@
       "ok": true
      },
      {
-      "text": "42%",
+      "text": "£621,7M",
       "fg": "#E5962E",
       "bg": "#001E5A",
       "size": 34,
@@ -971,7 +995,7 @@
       "ok": true
      },
      {
-      "text": "Quota Pitchwise",
+      "text": "Debito netto FY25/26",
       "fg": "#F3EFE6",
       "bg": "#001E5A",
       "size": 15,
@@ -979,7 +1003,7 @@
       "ok": true
      },
      {
-      "text": "Lim resta in maggioranza",
+      "text": "perdita £43M, oneri £69,6M",
       "fg": "#A9B1CC",
       "bg": "#001E5A",
       "size": 14,
@@ -989,13 +1013,13 @@
      {
       "text": "La Metrica",
       "fg": "#CCD2E3",
-      "bg": "#001E60",
+      "bg": "#001E66",
       "size": 12,
-      "ratio": 10.26,
+      "ratio": 10.09,
       "ok": true
      },
      {
-      "text": "€1.221M",
+      "text": "5%",
       "fg": "#E5962E",
       "bg": "#001E60",
       "size": 34,
@@ -1003,7 +1027,7 @@
       "ok": true
      },
      {
-      "text": "Ricavi Real 2025/26",
+      "text": "Quota al calciatore",
       "fg": "#F3EFE6",
       "bg": "#001E60",
       "size": 15,
@@ -1011,7 +1035,7 @@
       "ok": true
      },
      {
-      "text": "record del club",
+      "text": "del prezzo fisso (rinuncia min. 2,5%)",
       "fg": "#A9B1CC",
       "bg": "#001E5A",
       "size": 14,
@@ -1165,24 +1189,24 @@
       "w": 468
      },
      "kpi": {
-      "top": 215,
-      "bottom": 652,
+      "top": 227,
+      "bottom": 663,
       "h": 436,
       "w": 592
      },
      "kpiValues": [
       {
-       "v": "-€24M",
+       "v": "+€152,1M",
        "size": 40,
        "fits": true
       },
       {
-       "v": "42%",
+       "v": "£621,7M",
        "size": 40,
        "fits": true
       },
       {
-       "v": "€1.221M",
+       "v": "5%",
        "size": 40,
        "fits": true
       }
@@ -1198,29 +1222,37 @@
      {
       "text": "Newsletter",
       "fg": "#CCD2E3",
+      "bg": "#001E60",
+      "size": 12,
+      "ratio": 10.26,
+      "ok": true
+     },
+     {
+      "text": "Archivio",
+      "fg": "#CCD2E3",
       "bg": "#002466",
       "size": 12,
       "ratio": 9.62,
       "ok": true
      },
      {
-      "text": "Archivio",
-      "fg": "#CCD2E3",
-      "bg": "#00246C",
-      "size": 12,
-      "ratio": 9.46,
-      "ok": true
-     },
-     {
       "text": "Club Intelligence",
       "fg": "#F3EFE6",
-      "bg": "#12367E",
+      "bg": "#123678",
       "size": 12,
-      "ratio": 9.87,
+      "ratio": 10.03,
       "ok": true
      },
      {
       "text": "Glossario",
+      "fg": "#CCD2E3",
+      "bg": "#002A78",
+      "size": 12,
+      "ratio": 8.67,
+      "ok": true
+     },
+     {
+      "text": "About",
       "fg": "#CCD2E3",
       "bg": "#002A7E",
       "size": 12,
@@ -1228,15 +1260,15 @@
       "ok": true
      },
      {
-      "text": "About",
+      "text": "Sponsorizza",
       "fg": "#CCD2E3",
-      "bg": "#002A84",
+      "bg": "#00308A",
       "size": 12,
-      "ratio": 8.35,
+      "ratio": 7.76,
       "ok": true
      },
      {
-      "text": "Sponsorizza",
+      "text": "EN",
       "fg": "#CCD2E3",
       "bg": "#003090",
       "size": 12,
@@ -1276,7 +1308,7 @@
       "ok": true
      },
      {
-      "text": "Bilanci, M&A e strategie di crescita nel",
+      "text": "Bilanci, deal e metriche del calcio. Ogn",
       "fg": "#D7D3CB",
       "bg": "#001E60",
       "size": 19,
@@ -1324,7 +1356,7 @@
       "ok": true
      },
      {
-      "text": "#026 ·",
+      "text": "#034 ·",
       "fg": "#CCD2E3",
       "bg": "#00246C",
       "size": 12,
@@ -1332,7 +1364,7 @@
       "ok": true
      },
      {
-      "text": "27 ott 2026",
+      "text": "22 dic 2026",
       "fg": "#CCD2E3",
       "bg": "#00246C",
       "size": 12,
@@ -1340,7 +1372,7 @@
       "ok": true
      },
      {
-      "text": "Il Milan spende, il Valencia apre ai soc",
+      "text": "Napoli a processo, United tra voci e deb",
       "fg": "#F3EFE6",
       "bg": "#00246C",
       "size": 22,
@@ -1356,15 +1388,15 @@
       "ok": true
      },
      {
-      "text": "-€24M",
-      "fg": "#E9A08A",
+      "text": "+€152,1M",
+      "fg": "#E5962E",
       "bg": "#001E60",
       "size": 40,
-      "ratio": 7.28,
+      "ratio": 6.45,
       "ok": true
      },
      {
-      "text": "Perdita netta 2025/26",
+      "text": "Cassa netta (PFN)",
       "fg": "#F3EFE6",
       "bg": "#002466",
       "size": 15,
@@ -1372,7 +1404,7 @@
       "ok": true
      },
      {
-      "text": "primo rosso dopo tre utili",
+      "text": "Al 30 giugno 2026, PN €192,4M",
       "fg": "#A9B1CC",
       "bg": "#001E66",
       "size": 14,
@@ -1388,7 +1420,7 @@
       "ok": true
      },
      {
-      "text": "42%",
+      "text": "£621,7M",
       "fg": "#E5962E",
       "bg": "#001E60",
       "size": 40,
@@ -1396,7 +1428,7 @@
       "ok": true
      },
      {
-      "text": "Quota Pitchwise",
+      "text": "Debito netto FY25/26",
       "fg": "#F3EFE6",
       "bg": "#001E60",
       "size": 15,
@@ -1404,7 +1436,7 @@
       "ok": true
      },
      {
-      "text": "Lim resta in maggioranza",
+      "text": "perdita £43M, oneri £69,6M",
       "fg": "#A9B1CC",
       "bg": "#001E60",
       "size": 14,
@@ -1420,7 +1452,7 @@
       "ok": true
      },
      {
-      "text": "€1.221M",
+      "text": "5%",
       "fg": "#E5962E",
       "bg": "#001E5A",
       "size": 40,
@@ -1428,15 +1460,15 @@
       "ok": true
      },
      {
-      "text": "Ricavi Real 2025/26",
+      "text": "Quota al calciatore",
       "fg": "#F3EFE6",
-      "bg": "#001E5A",
+      "bg": "#001E60",
       "size": 15,
-      "ratio": 13.72,
+      "ratio": 13.51,
       "ok": true
      },
      {
-      "text": "record del club",
+      "text": "del prezzo fisso (rinuncia min. 2,5%)",
       "fg": "#A9B1CC",
       "bg": "#001E5A",
       "size": 14,
@@ -1590,24 +1622,24 @@
       "w": 468
      },
      "kpi": {
-      "top": 215,
-      "bottom": 652,
+      "top": 227,
+      "bottom": 663,
       "h": 436,
       "w": 592
      },
      "kpiValues": [
       {
-       "v": "-€24M",
+       "v": "+€152,1M",
        "size": 40,
        "fits": true
       },
       {
-       "v": "42%",
+       "v": "£621,7M",
        "size": 40,
        "fits": true
       },
       {
-       "v": "€1.221M",
+       "v": "5%",
        "size": 40,
        "fits": true
       }
@@ -1639,13 +1671,21 @@
      {
       "text": "Club Intelligence",
       "fg": "#F3EFE6",
-      "bg": "#12367E",
+      "bg": "#123678",
       "size": 12,
-      "ratio": 9.87,
+      "ratio": 10.03,
       "ok": true
      },
      {
       "text": "Glossario",
+      "fg": "#CCD2E3",
+      "bg": "#002A78",
+      "size": 12,
+      "ratio": 8.67,
+      "ok": true
+     },
+     {
+      "text": "About",
       "fg": "#CCD2E3",
       "bg": "#002A7E",
       "size": 12,
@@ -1653,7 +1693,7 @@
       "ok": true
      },
      {
-      "text": "About",
+      "text": "Sponsorizza",
       "fg": "#CCD2E3",
       "bg": "#002A84",
       "size": 12,
@@ -1661,11 +1701,11 @@
       "ok": true
      },
      {
-      "text": "Sponsorizza",
+      "text": "EN",
       "fg": "#CCD2E3",
-      "bg": "#00308A",
+      "bg": "#003090",
       "size": 12,
-      "ratio": 7.76,
+      "ratio": 7.61,
       "ok": true
      },
      {
@@ -1695,13 +1735,13 @@
      {
       "text": "non dei goal.",
       "fg": "#E5962E",
-      "bg": "#001E5A",
+      "bg": "#001E60",
       "size": 54,
-      "ratio": 6.55,
+      "ratio": 6.45,
       "ok": true
      },
      {
-      "text": "Bilanci, M&A e strategie di crescita nel",
+      "text": "Bilanci, deal e metriche del calcio. Ogn",
       "fg": "#D7D3CB",
       "bg": "#001E60",
       "size": 19,
@@ -1749,7 +1789,7 @@
       "ok": true
      },
      {
-      "text": "#026 ·",
+      "text": "#034 ·",
       "fg": "#CCD2E3",
       "bg": "#00246C",
       "size": 12,
@@ -1757,7 +1797,7 @@
       "ok": true
      },
      {
-      "text": "27 ott 2026",
+      "text": "22 dic 2026",
       "fg": "#CCD2E3",
       "bg": "#00246C",
       "size": 12,
@@ -1765,11 +1805,11 @@
       "ok": true
      },
      {
-      "text": "Il Milan spende, il Valencia apre ai soc",
+      "text": "Napoli a processo, United tra voci e deb",
       "fg": "#F3EFE6",
-      "bg": "#00246C",
+      "bg": "#002466",
       "size": 22,
-      "ratio": 12.46,
+      "ratio": 12.67,
       "ok": true
      },
      {
@@ -1781,15 +1821,15 @@
       "ok": true
      },
      {
-      "text": "-€24M",
-      "fg": "#E9A08A",
+      "text": "+€152,1M",
+      "fg": "#E5962E",
       "bg": "#001E60",
       "size": 40,
-      "ratio": 7.28,
+      "ratio": 6.45,
       "ok": true
      },
      {
-      "text": "Perdita netta 2025/26",
+      "text": "Cassa netta (PFN)",
       "fg": "#F3EFE6",
       "bg": "#002466",
       "size": 15,
@@ -1797,7 +1837,7 @@
       "ok": true
      },
      {
-      "text": "primo rosso dopo tre utili",
+      "text": "Al 30 giugno 2026, PN €192,4M",
       "fg": "#A9B1CC",
       "bg": "#001E66",
       "size": 14,
@@ -1813,7 +1853,7 @@
       "ok": true
      },
      {
-      "text": "42%",
+      "text": "£621,7M",
       "fg": "#E5962E",
       "bg": "#001E60",
       "size": 40,
@@ -1821,7 +1861,7 @@
       "ok": true
      },
      {
-      "text": "Quota Pitchwise",
+      "text": "Debito netto FY25/26",
       "fg": "#F3EFE6",
       "bg": "#001E60",
       "size": 15,
@@ -1829,23 +1869,23 @@
       "ok": true
      },
      {
-      "text": "Lim resta in maggioranza",
+      "text": "perdita £43M, oneri £69,6M",
       "fg": "#A9B1CC",
-      "bg": "#001E60",
+      "bg": "#062466",
       "size": 14,
-      "ratio": 7.27,
+      "ratio": 6.78,
       "ok": true
      },
      {
       "text": "La Metrica",
       "fg": "#CCD2E3",
-      "bg": "#062460",
+      "bg": "#001E60",
       "size": 12,
-      "ratio": 9.72,
+      "ratio": 10.26,
       "ok": true
      },
      {
-      "text": "€1.221M",
+      "text": "5%",
       "fg": "#E5962E",
       "bg": "#001E5A",
       "size": 40,
@@ -1853,15 +1893,15 @@
       "ok": true
      },
      {
-      "text": "Ricavi Real 2025/26",
+      "text": "Quota al calciatore",
       "fg": "#F3EFE6",
-      "bg": "#001E5A",
+      "bg": "#062460",
       "size": 15,
-      "ratio": 13.72,
+      "ratio": 12.81,
       "ok": true
      },
      {
-      "text": "record del club",
+      "text": "del prezzo fisso (rinuncia min. 2,5%)",
       "fg": "#A9B1CC",
       "bg": "#001E5A",
       "size": 14,
@@ -2050,11 +2090,11 @@
   "a «Glossario» outline solid rgb(229, 150, 46)",
   "a «About» outline solid rgb(229, 150, 46)",
   "a «Sponsorizza» outline solid rgb(229, 150, 46)",
+  "a «EN» outline solid rgb(229, 150, 46)",
   "a «Iscriviti gratis» outline solid rgb(229, 150, 46)",
   "input «Email» outline solid rgb(229, 150, 46)",
   "button «Iscriviti gratis» outline solid rgb(229, 150, 46)",
   "input «» outline solid rgb(229, 150, 46)",
-  "a «Privacy Policy» outline solid rgb(229, 150, 46)",
-  "a «Leggi →» outline solid rgb(229, 150, 46)"
+  "a «Privacy Policy» outline solid rgb(229, 150, 46)"
  ]
 }

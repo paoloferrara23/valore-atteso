@@ -1,0 +1,38 @@
+{
+  "text": {
+    "Edizione #": "Edition #",
+    "In sintesi · 3 numeri": "In brief · 3 numbers",
+    "Leggi ↓": "Read ↓",
+    "Sezioni dell'edizione": "Sections of this edition",
+    "Condividi su WhatsApp": "Share on WhatsApp",
+    "WhatsApp": "WhatsApp",
+    "Condividi su LinkedIn": "Share on LinkedIn",
+    "LinkedIn": "LinkedIn",
+    "Condividi via email": "Share by email",
+    "Email": "Email",
+    "Copia il link dell'edizione": "Copy the edition link",
+    "Copia link": "Copy link",
+    "Altre edizioni": "Other editions",
+    "Newsletter": "Newsletter",
+    "Ricevila ogni martedì": "Get it every Tuesday",
+    "Analisi, non rumore. Iscriviti gratis e ricevi anche il prossimo numero, prima di una riunione.": "Analysis, not noise. Subscribe for free and get the next edition too, before your next meeting.",
+    "Una email a settimana. Niente spam, disiscrizione in un clic.": "One email a week. No spam, unsubscribe in one click.",
+    "Ti servono i bilanci completi dei club? Esplora la": "Need the full club financials? Explore",
+    "Club Intelligence →": "Club Intelligence →",
+    "Iscrizione": "Subscription",
+    "Ti sta piacendo? Ricevila ogni martedì, con il caffè.": "Enjoying it? Get it every Tuesday, with your coffee.",
+    "×": "×",
+    "Valore Atteso. Il calcio dei numeri, non dei goal.": "Valore Atteso. Football by the numbers, not the goals.",
+    "Contenuti prodotti con l'assistenza di sistemi di intelligenza artificiale, sotto supervisione e responsabilità editoriale umana. Fonti verificabili citate in ogni sezione.": "Content produced with the assistance of artificial intelligence systems, under human editorial supervision and responsibility. Verifiable sources are cited in every section.",
+    "Il Bilancio": "The Financials",
+    "Il Deal": "The Deal",
+    "La Metrica": "The Metric"
+  },
+  "raw": {
+    "<div class=\"sec-src\">Fonti: ": "<div class=\"sec-src\">Sources: ",
+    "say('Link copiato')": "say('Link copied')",
+    "say('Copia non riuscita. Copia l’indirizzo dalla barra del browser.')": "say('Copy failed. Copy the address from the browser bar.')",
+    "<div class=\"kicker\">Edizione #": "<div class=\"kicker\">Edition #"
+  },
+  "keep": []
+}

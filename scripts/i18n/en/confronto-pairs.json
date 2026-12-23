@@ -1,0 +1,32 @@
+{
+  "real-barcellona-2025-26": {
+    "tab": "Real Madrid · Barcelona",
+    "a": "Real Madrid",
+    "b": "Barcelona",
+    "metrics": { "Ricavi": "Revenue", "Risultato netto": "Net result", "Debito netto": "Net debt" },
+    "motivo": {
+      "Il valore del Barcellona è «circa»: niente differenza.": "Barcelona's figure is “about”: no difference shown.",
+      "Valore «circa» e metodi diversi (Real escluso lo stadio, Barcellona con le regole della Liga): niente differenza.": "“About” figure and different methods (Real excluding the stadium, Barcelona under La Liga rules): no difference shown."
+    }
+  },
+  "milan-inter-2024-25": {
+    "tab": "Milan · Inter 2024/25",
+    "a": "Milan",
+    "b": "Inter",
+    "metrics": { "Ricavi commerciali": "Commercial revenue", "Diritti TV": "TV rights", "Ricavi totali": "Total revenue", "Risultato netto": "Net result" },
+    "motivo": {
+      "Fonti diverse e perimetro dell’Inter non dichiarato: niente differenza.": "Different sources and Inter's reporting perimeter not stated: no difference shown."
+    }
+  },
+  "milan-inter-2025-26": {
+    "tab": "Milan · Inter 2025/26",
+    "a": "Milan",
+    "b": "Inter",
+    "metrics": { "Ricavi": "Revenue", "Risultato netto": "Net result" },
+    "motivo": {
+      "Fonti diverse e perimetro non dichiarato: niente differenza.": "Different sources and reporting perimeter not stated: no difference shown.",
+      "Il valore del Milan è «circa»: niente differenza.": "Milan's figure is “about”: no difference shown."
+    }
+  },
+  "segno": { "utile": "profit", "perdita": "loss" }
+}

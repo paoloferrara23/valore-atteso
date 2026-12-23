@@ -1,0 +1,748 @@
+{
+ "text": {
+  "Club Intelligence · Valore Atteso": "Club Intelligence | Valore Atteso",
+  "I bilanci dei club di calcio resi leggibili: ricavi, costi, player trading, posizione finanziaria netta e indicatore di liquidità FIGC, spiegati in chiaro. Uno strumento di Valore Atteso.": "Football club financial statements made readable: revenue, costs, player trading, net financial position and the FIGC liquidity indicator, explained clearly. A Valore Atteso tool.",
+  "I bilanci dei club di calcio resi leggibili: ricavi, costi, player trading, PFN e indicatore di liquidità FIGC, spiegati in chiaro.": "Football club financial statements made readable: revenue, costs, player trading, net financial position and the FIGC liquidity indicator, explained clearly.",
+  "Valore Atteso. Il calcio dei numeri, non dei goal.": "Valore Atteso. Football by the numbers, not the goals.",
+  "I bilanci dei club di calcio resi leggibili. Uno strumento di Valore Atteso.": "Football club financial statements made readable. A Valore Atteso tool.",
+  "Torna a Valore Atteso": "Back to Valore Atteso",
+  "by Valore Atteso": "by Valore Atteso",
+  "Classifica e club": "Ranking and clubs",
+  "Sezioni della scheda club": "Club page sections",
+  "Stemmi stilizzati: rielaborazioni grafiche originali, non riproduzioni dei marchi ufficiali. Marchi, denominazioni e loghi appartengono ai rispettivi club; Valore Atteso non è affiliata, sponsorizzata né approvata da alcun club o lega. Dati estratti da bilanci depositati e fonti pubbliche, a scopo esclusivamente informativo, non costituiscono consulenza finanziaria o di investimento. Analisi assistita da sistemi di IA, sotto supervisione e responsabilità editoriale umana.": "Stylised crests: original graphic reinterpretations, not reproductions of the official marks. Trademarks, names and logos belong to their respective clubs; Valore Atteso is not affiliated with, sponsored by or endorsed by any club or league. Data extracted from filed financial statements and public sources, for informational purposes only; it does not constitute financial or investment advice. Analysis assisted by AI systems, under human editorial supervision and responsibility.",
+  "Disclaimer completo →": "Full disclaimer →",
+  "Versione testuale dei bilanci:": "Text version of the financial statements:",
+  "tutti i club": "all clubs"
+ },
+ "script": [
+  [
+   "'it-IT'",
+   "'en-GB'"
+  ],
+  [
+   "[['panoramica','Panoramica'],['conto','Conto economico'],['sostenibilita','Sostenibilità'],['deal','Deal & Bond']]",
+   "[['panoramica','Overview'],['conto','Income statement'],['sostenibilita','Sustainability'],['deal','Deals & Bonds']]"
+  ],
+  [
+   "short:'Ricavi',      label:'Ricavi totali',",
+   "short:'Revenue',      label:'Total revenue',"
+  ],
+  [
+   "Il motore economico del club. Più ricavi = più spazio per competere restando nei vincoli UEFA. In vetta chi genera di più, al netto delle plusvalenze.",
+   "The club’s economic engine. More revenue = more room to compete within UEFA constraints. The top is whoever generates the most, net of player-sale gains."
+  ],
+  [
+   "short:'Risultato',   label:'Risultato netto',",
+   "short:'Result',   label:'Net result',"
+  ],
+  [
+   "Utile o perdita dell\\'esercizio. Nel calcio la perdita è la norma: conta la tendenza nel tempo e chi la copre (soci o plusvalenze). Verde = utile, rosso = perdita.",
+   "Profit or loss for the year. In football a loss is the norm: what matters is the trend over time and who covers it (shareholders or player-sale gains). Green = profit, red = loss."
+  ],
+  [
+   "short:'PFN',         label:'Posizione finanziaria netta',",
+   "short:'NFP',         label:'Net financial position',"
+  ],
+  [
+   "Quanto il club dipende dai finanziamenti. Cassa netta (verde, +€) = più liquidità che debiti; debito netto (rosso, −€) = esposizione finanziaria da servire.",
+   "How much the club depends on financing. Net cash (green, +€) = more liquidity than debt; net debt (red, −€) = financial exposure to be serviced."
+  ],
+  [
+   "short:'Wage/Rev',    label:'Costo personale / Ricavi',",
+   "short:'Wage/Rev',    label:'Personnel costs / Revenue',"
+  ],
+  [
+   "Sostenibilità del monte ingaggi. Riferimento UEFA per la Squad Cost Rule: sotto il 70% dei ricavi. Più è basso, più margine ha il club per investire e restare in regola.",
+   "Sustainability of the wage bill. UEFA reference for the Squad Cost Rule: below 70% of revenue. The lower it is, the more room the club has to invest and stay compliant."
+  ],
+  [
+   "short:'Plusvalenze', label:'Plusvalenze da cessioni',",
+   "short:'Player gains', label:'Gains on player sales',"
+  ],
+  [
+   "Ricavi dalla vendita dei cartellini. Utili ma volatili: chi ne dipende troppo ha un modello fragile, perché non si ripetono ogni anno.",
+   "Revenue from selling player registrations. Useful but volatile: whoever depends on it too much has a fragile model, because it does not repeat every year."
+  ],
+  [
+   "short:'Patrimonio',  label:'Patrimonio netto',",
+   "short:'Equity',  label:'Shareholders’ equity',"
+  ],
+  [
+   "Il cuscinetto di capitale che assorbe le perdite. Se scende o va in negativo servono ricapitalizzazioni dei soci per continuare a operare.",
+   "The capital cushion that absorbs losses. If it falls or turns negative, shareholders need to recapitalise for the club to keep operating."
+  ],
+  [
+   "'€0,0M'",
+   "'€0.0M'"
+  ],
+  [
+   "<b>◆ Perimetro del bilancio.</b> '+c.name+' è sul <b>bilancio separato</b> (la sola società), mentre altri club in classifica sono sul <b>consolidato</b> di gruppo. I numeri non sono del tutto confrontabili: le differenze di perimetro possono spostare ricavi, costi e debito.",
+   "<b>◆ Accounts perimeter.</b> '+c.name+' reports <b>separate accounts</b> (the company alone), while other clubs in the ranking report <b>group consolidated</b> accounts. The numbers are not fully comparable: differences in perimeter can shift revenue, costs and debt."
+  ],
+  [
+   " · in arrivo</div>",
+   " · coming soon</div>"
+  ],
+  [
+   "I bilanci dei club di '+LEAGUE+' non sono ancora in banca dati. Li aggiungiamo solo da documenti ufficiali dei club, club per club.",
+   "The financial statements of '+LEAGUE+' clubs are not yet in the database. We add them only from clubs’ official documents, club by club."
+  ],
+  [
+   "'Classifica</button>'",
+   "'Ranking</button>'"
+  ],
+  [
+   "' · bilanci '",
+   "' · accounts '"
+  ],
+  [
+   "' di '+ks.length+' disponibili'",
+   "' of '+ks.length+' available'"
+  ],
+  [
+   "'Dati verificati · bilanci '+SEASON:'SNAPSHOT VERIFICATO'",
+   "'Verified data · accounts '+SEASON:'VERIFIED SNAPSHOT'"
+  ],
+  [
+   "ks.length+' club · '+LEAGUE",
+   "ks.length+' clubs · '+LEAGUE"
+  ],
+  [
+   "Valore Atteso · Club Intelligence</div>'+\n    '<div class=\"thead-c\">Classifica · '",
+   "Valore Atteso · Club Intelligence</div>'+\n    '<div class=\"thead-c\">Ranking · '"
+  ],
+  [
+   "● Verificato",
+   "● Verified"
+  ],
+  [
+   "'<span>Fondata '+c.founded+'</span>'",
+   "'<span>Founded '+c.founded+'</span>'"
+  ],
+  [
+   "'\">Bilancio '+per+'</span>'",
+   "'\">'+({consolidato:'Consolidated',separato:'Separate'}[per]||per)+' accounts</span>'"
+  ],
+  [
+   "↩ Classifica",
+   "↩ Ranking"
+  ],
+  [
+   "<h3>Ricevi l\\'analisi nella tua inbox</h3>",
+   "<h3>Get the analysis in your inbox</h3>"
+  ],
+  [
+   "Ogni martedì un bilancio, un deal e una metrica del calcio, letti come un analista. Gratis, in 8 minuti.",
+   "Every Tuesday, one football financial statement, one deal and one metric, read like an analyst. Free, in 8 minutes."
+  ],
+  [
+   "placeholder=\"la tua email\"",
+   "placeholder=\"your email\""
+  ],
+  [
+   "Iscriviti gratis &rarr;",
+   "Subscribe for free &rarr;"
+  ],
+  [
+   "<span>Accetto la <a href=\"/privacy\" target=\"_blank\">Privacy Policy</a> e il trattamento dati.</span>",
+   "<span>I accept the <a href=\"/privacy\" target=\"_blank\">Privacy Policy</a> and the processing of my data.</span>"
+  ],
+  [
+   "&#10003; Controlla la tua inbox per confermare l\\'iscrizione.",
+   "&#10003; Check your inbox to confirm your subscription."
+  ],
+  [
+   "Niente spam. Cancellabile in un click. <a href=\"/privacy\" target=\"_blank\" style=\"color:inherit;text-decoration:underline\">Privacy</a>",
+   "No spam. Unsubscribe in one click. <a href=\"/privacy\" target=\"_blank\" style=\"color:inherit;text-decoration:underline\">Privacy</a>"
+  ],
+  [
+   "btn.textContent='Iscrizione…'",
+   "btn.textContent='Subscribing…'"
+  ],
+  [
+   "btn.textContent='Fatto ✓'",
+   "btn.textContent='Done ✓'"
+  ],
+  [
+   "source:'club-intelligence'",
+   "source:'club-intelligence__en'"
+  ],
+  [
+   "<h2 class=\"sec-label\">Come funziona</h2>",
+   "<h2 class=\"sec-label\">How it works</h2>"
+  ],
+  [
+   "◆ by Valore Atteso · Club Intelligence",
+   "◆ by Valore Atteso · Club Intelligence"
+  ],
+  [
+   "La <span class=\"hl\">salute finanziaria</span> del calcio, leggibile in 30 secondi.",
+   "The <span class=\"hl\">financial health</span> of football, readable in 30 seconds."
+  ],
+  [
+   "Trasformiamo i bilanci depositati, centinaia di pagine di numeri, in profili chiari e comparabili. Gli stessi dati verificati che alimentano la newsletter Valore Atteso, ora interattivi: confronta, esplora, capisci.",
+   "We turn filed financial statements, hundreds of pages of numbers, into clear, comparable profiles. The same verified data that feeds the Valore Atteso newsletter, now interactive: compare, explore, understand."
+  ],
+  [
+   "<span><b>Bilanci ufficiali</b> depositati</span>",
+   "<span><b>Official financial statements</b>, filed</span>"
+  ],
+  [
+   "<span>Ogni numero <b>tracciabile</b></span>",
+   "<span>Every number <b>traceable</b></span>"
+  ],
+  [
+   "<b>'+ks.length+' club</b> · '",
+   "<b>'+ks.length+' clubs</b> · '"
+  ],
+  [
+   "', bilanci '",
+   "', accounts '"
+  ],
+  [
+   "Esplora la classifica ↓",
+   "Explore the ranking ↓"
+  ],
+  [
+   "ogni club è cliccabile nella classifica",
+   "every club is clickable in the ranking"
+  ],
+  [
+   "Confronta due club →",
+   "Compare two clubs →"
+  ],
+  [
+   "<div class=\"insight-lab\">Lo sapevi che…</div>",
+   "<div class=\"insight-lab\">Did you know…</div>"
+  ],
+  [
+   "01 · COS’È",
+   "01 · WHAT IT IS"
+  ],
+  [
+   "Un raggio X finanziario",
+   "A financial X-ray"
+  ],
+  [
+   "Ricavi, costi, debito e plusvalenze di ogni club, riassunti in pochi indicatori leggibili.",
+   "Revenue, costs, debt and player-sale gains of every club, summarised in a few readable indicators."
+  ],
+  [
+   "02 · FONTI",
+   "02 · SOURCES"
+  ],
+  [
+   "Solo dati verificati",
+   "Verified data only"
+  ],
+  [
+   "Numeri estratti dai bilanci depositati. Niente stime: ogni voce ha una fonte tracciabile.",
+   "Numbers extracted from filed financial statements. No estimates: every item has a traceable source."
+  ],
+  [
+   "03 · COME SI USA",
+   "03 · HOW TO USE IT"
+  ],
+  [
+   "Confronta o approfondisci",
+   "Compare or dig deeper"
+  ],
+  [
+   "Ordina la classifica per qualsiasi metrica, poi apri un club per il dettaglio completo.",
+   "Sort the ranking by any metric, then open a club for the full detail."
+  ],
+  [
+   "04 · CHI",
+   "04 · WHO"
+  ],
+  [
+   "La newsletter italiana sul business del calcio. <a href=\"/\" style=\"color:var(--gold)\">Scopri →</a>",
+   "The Italian newsletter on the business of football. <a href=\"/\" style=\"color:var(--gold)\">Discover →</a>"
+  ],
+  [
+   "Classifica '+LEAGUE+' · scegli la metrica</h2>",
+   "Ranking '+LEAGUE+' · choose the metric</h2>"
+  ],
+  [
+   "aria-label=\"Metrica della classifica\"",
+   "aria-label=\"Ranking metric\""
+  ],
+  [
+   "<b style=\"color:var(--inter-cyan)\">▲ Tocca una metrica</b> per riordinare la classifica, o <b style=\"color:var(--inter-cyan)\">un club</b> per la scheda completa. Dati da bilanci depositati, estratti nel database Valore Atteso.",
+   "<b style=\"color:var(--inter-cyan)\">▲ Tap a metric</b> to re-sort the ranking, or <b style=\"color:var(--inter-cyan)\">a club</b> for the full page. Data from filed financial statements, extracted into the Valore Atteso database."
+  ],
+  [
+   "= bilancio separato (la sola società); gli altri club sono sul bilancio consolidato di gruppo. Il perimetro è diverso, quindi i confronti non sono del tutto omogenei. Dove il dato non è disponibile compare <span class=\"nd\">n/d</span> e il club resta in fondo alla classifica.",
+   "= separate accounts (the company alone); the other clubs report group consolidated accounts. The perimeter is different, so comparisons are not fully like-for-like. Where a figure is not available, <span class=\"nd\">n/d</span> appears and the club stays at the bottom of the ranking."
+  ],
+  [
+   "' · cassa netta positiva'",
+   "' · positive net cash'"
+  ],
+  [
+   "' · chiude in utile d’esercizio'",
+   "' · closes the year in profit'"
+  ],
+  [
+   "' · perdita, plusvalenze a bilanciare'",
+   "' · loss, player-sale gains to offset'"
+  ],
+  [
+   "c.name+' · ricavi'",
+   "c.name+' · revenue'"
+  ],
+  [
+   "title=\"Bilancio separato: la sola società, non il gruppo\"",
+   "title=\"Separate accounts: the company alone, not the group\""
+  ],
+  [
+   "' · meglio se basso'",
+   "' · lower is better'"
+  ],
+  [
+   "' · cassa netta in verde'",
+   "' · net cash in green'"
+  ],
+  [
+   "' · meglio se alto'",
+   "' · higher is better'"
+  ],
+  [
+   "◆ Come leggerla — ",
+   "◆ How to read it: "
+  ],
+  [
+   "' (deposito '+f.source_date+')'",
+   "' (filed '+f.source_date+')'"
+  ],
+  [
+   "<b>◆ Dati verificati.</b> Fonte: '+f.source+dt+'. '+\n    'Estratti dal database Valore Atteso, stessa logica di tracciabilità della newsletter. '+f.notes",
+   "<b>◆ Verified data.</b> Source: '+f.source+dt+'. '+\n    'Extracted from the Valore Atteso database, with the same traceability logic as the newsletter. '+f.notes"
+  ],
+  [
+   "(f.notes||'Bilancio non ancora in banca dati')",
+   "(f.notes||'Financial statements not yet in the database')"
+  ],
+  [
+   "' · Bilancio '+f.season",
+   "' · Accounts '+f.season"
+  ],
+  [
+   "heroNum('Ricavi',",
+   "heroNum('Revenue',"
+  ],
+  [
+   "heroNum('Risultato netto',",
+   "heroNum('Net result',"
+  ],
+  [
+   "heroNum('Pos. fin. netta',",
+   "heroNum('Net fin. position',"
+  ],
+  [
+   "heroNum('Wage / Revenue',",
+   "heroNum('Wage / Revenue',"
+  ],
+  [
+   "<b>◆ Nessun dato verificato.</b> '+nota+'. Nessun numero è pubblicato: il club resta in classifica, in fondo, con dati n/d, finché il bilancio ufficiale non entra nella banca dati e viene verificato.",
+   "<b>◆ No verified data.</b> '+nota+'. No number is published: the club stays in the ranking, at the bottom, with n/d data, until the official financial statements enter the database and are verified."
+  ],
+  [
+   "'<h2 class=\"sec-label\">Composizione ricavi · '",
+   "'<h2 class=\"sec-label\">Revenue breakdown · '"
+  ],
+  [
+   "<h3>Da dove arrivano i '+eur(f.revenue_total)+'</h3>",
+   "<h3>Where the '+eur(f.revenue_total)+' comes from</h3>"
+  ],
+  [
+   "Le voci dei ricavi (schema IFRS): la somma arriva al totale senza le plusvalenze, che sono esposte fuori dai ricavi.",
+   "The revenue items (IFRS layout): they add up to the total without the player-sale gains, which are shown outside revenue."
+  ],
+  [
+   "Le voci del valore della produzione.",
+   "The items of the value of production."
+  ],
+  [
+   "splitRow('Diritti TV / UEFA',",
+   "splitRow('TV / UEFA rights',"
+  ],
+  [
+   "splitRow('Commerciali / sponsor',",
+   "splitRow('Commercial / sponsors',"
+  ],
+  [
+   "splitRow('Stadio / gare',",
+   "splitRow('Stadium / matchday',"
+  ],
+  [
+   "splitRow('Gestione calciatori',",
+   "splitRow('Player trading',"
+  ],
+  [
+   "splitRow('Altri ricavi',",
+   "splitRow('Other revenue',"
+  ],
+  [
+   "<b>Totale ricavi</b>",
+   "<b>Total revenue</b>"
+  ],
+  [
+   "<div class=\"k\">Plusvalenze (fuori dai ricavi)</div>",
+   "<div class=\"k\">Player-sale gains (outside revenue)</div>"
+  ],
+  [
+   "<h3>Struttura patrimoniale</h3><span class=\"hint\">a fine esercizio</span>",
+   "<h3>Balance sheet structure</h3><span class=\"hint\">at year end</span>"
+  ],
+  [
+   "Debito, equity e leva sul trading.",
+   "Debt, equity and leverage on trading."
+  ],
+  [
+   "stat('PFN', pfn(f.net_debt), (f.net_debt!=null&&f.net_debt<0?'cassa netta (liquidità > debito)':'indebitamento finanziario netto'))",
+   "stat('NFP', pfn(f.net_debt), (f.net_debt!=null&&f.net_debt<0?'net cash (liquidity > debt)':'net financial debt'))"
+  ],
+  [
+   "stat('Patrimonio netto', (f.equity<0?'−':'+')+'€'+num(Math.abs(f.equity))+'M', f.equity<0?'negativo':'positivo')",
+   "stat('Shareholders’ equity', (f.equity<0?'−':'+')+'€'+num(Math.abs(f.equity))+'M', f.equity<0?'negative':'positive')"
+  ],
+  [
+   "stat('Plusvalenze', '€'+num(f.player_trading)+'M', 'proventi gestione calciatori')",
+   "stat('Player gains', '€'+num(f.player_trading)+'M', 'income from player trading')"
+  ],
+  [
+   "f.ebitda==null?'non riportato a bilancio':'margine operativo lordo'",
+   "f.ebitda==null?'not reported in the accounts':'gross operating margin'"
+  ],
+  [
+   "PFN (Posizione Finanziaria Netta) = debiti finanziari − disponibilità liquide − attività finanziarie liquide. <b style=\"color:var(--green)\">+€ = cassa netta</b> (più liquidità che debiti) · <b style=\"color:var(--red)\">−€ = indebitamento netto</b>.",
+   "NFP (Net Financial Position) = financial debt − cash − liquid financial assets. <b style=\"color:var(--green)\">+€ = net cash</b> (more liquidity than debt) · <b style=\"color:var(--red)\">−€ = net debt</b>."
+  ],
+  [
+   "<h2 class=\"sec-label\">Approfondisci</h2>",
+   "<h2 class=\"sec-label\">Dig deeper</h2>"
+  ],
+  [
+   "jump('conto','Conto economico','Il percorso dai ricavi al risultato netto, voce per voce.')",
+   "jump('conto','Income statement','The path from revenue to net result, line by line.')"
+  ],
+  [
+   "jump('sostenibilita','Sostenibilità','Wage/revenue, debito ed equity rispetto alle soglie.')",
+   "jump('sostenibilita','Sustainability','Wage/revenue, debt and equity against the thresholds.')"
+  ],
+  [
+   "jump('deal','Deal & Bond','Bond, sponsor, proprietà: le operazioni dell’esercizio.')",
+   "jump('deal','Deals & Bonds','Bonds, sponsors, ownership: the transactions of the year.')"
+  ],
+  [
+   "'<tr class=\"cehead\"><td class=\"lbl\">Conto economico (€M)</td>",
+   "'<tr class=\"cehead\"><td class=\"lbl\">Income statement (€M)</td>"
+  ],
+  [
+   "R('Diritti TV / audiovisivi',",
+   "R('TV / audiovisual rights',"
+  ],
+  [
+   "R('Commerciali / sponsor',",
+   "R('Commercial / sponsors',"
+  ],
+  [
+   "R('Ricavi da gare / stadio',",
+   "R('Matchday / stadium revenue',"
+  ],
+  [
+   "R('Gestione diritti calciatori',",
+   "R('Player rights trading',"
+  ],
+  [
+   "R('Altri ricavi',",
+   "R('Other revenue',"
+  ],
+  [
+   "'Ricavi (schema IFRS)':'Valore della Produzione'",
+   "'Revenue (IFRS layout)':'Value of Production'"
+  ],
+  [
+   "RI('Plusvalenze (fuori dai ricavi)',",
+   "RI('Player-sale gains (outside revenue)',"
+  ],
+  [
+   "R('Costo delle materie prime',",
+   "R('Cost of raw materials',"
+  ],
+  [
+   "R('Servizi',",
+   "R('Services',"
+  ],
+  [
+   "R('Per godimento di beni di terzi',",
+   "R('Rents and leases',"
+  ],
+  [
+   "R('Costo del personale',",
+   "R('Personnel costs',"
+  ],
+  [
+   "R('Oneri diversi di gestione',",
+   "R('Other operating charges',"
+  ],
+  [
+   "R('Accantonamenti',",
+   "R('Provisions',"
+  ],
+  [
+   "R('Ammortamenti',",
+   "R('Amortisation',"
+  ],
+  [
+   "R('Svalutazioni',",
+   "R('Write-downs',"
+  ],
+  [
+   "RP('% su Valore Produzione',",
+   "RP('% of Value of Production',"
+  ],
+  [
+   "R('Saldo gestione finanziaria',",
+   "R('Net financial result',"
+  ],
+  [
+   "R('Saldo gestione straordinaria',",
+   "R('Net extraordinary result',"
+  ],
+  [
+   "R('Imposte',",
+   "R('Taxes',"
+  ],
+  [
+   "RT('Reddito netto',",
+   "RT('Net income',"
+  ],
+  [
+   "[['Valore produzione', vp],['EBITDA', ebitda],['EBIT', ebit],['Reddito netto', net]]",
+   "[['Value of production', vp],['EBITDA', ebitda],['EBIT', ebit],['Net income', net]]"
+  ],
+  [
+   "<b>◆ Dettaglio in arrivo.</b> Per '+c.name+' abbiamo finora i dati di sintesi del bilancio. La riclassifica completa, con tutte le voci di costo e le gestioni finanziaria e straordinaria, sarà popolata al caricamento del bilancio dettagliato. Le voci mancanti sono marcate <span class=\"nd\">n/d</span>.",
+   "<b>◆ Detail coming.</b> For '+c.name+' we have only the summary figures from the financial statements so far. The full reclassified statement, with all cost items and the financial and extraordinary results, will be filled in when the detailed accounts are loaded. Missing items are marked <span class=\"nd\">n/d</span>."
+  ],
+  [
+   "'<h2 class=\"sec-label\">Conto economico riclassificato · '",
+   "'<h2 class=\"sec-label\">Reclassified income statement · '"
+  ],
+  [
+   "<h3>Cascata dei margini</h3><span class=\"hint\">% su valore produzione</span>",
+   "<h3>Margin waterfall</h3><span class=\"hint\">% of value of production</span>"
+  ],
+  [
+   "Quanto resta scendendo dal valore della produzione al risultato netto.",
+   "How much is left going from the value of production down to the net result."
+  ],
+  [
+   "'Attività correnti ÷ passività correnti.<br>Soglia FIGC ' + (liqSoglia===0.8 ? '25/26 ≥ 0,80' : '24/25 ≥ 0,70')",
+   "'Current assets ÷ current liabilities.<br>FIGC threshold ' + (liqSoglia===0.8 ? '25/26 ≥ 0.80' : '24/25 ≥ 0.70')"
+  ],
+  [
+   "let lettura = 'Costo del personale al <b style=\"color:'+(wr<=70?'var(--green)':'var(--red)')+'\">'+num(wr)+'%</b> dei ricavi'+(wr<=70?', sotto la soglia di sostenibilità.':', sopra la soglia di riferimento.');",
+   "let lettura = 'Personnel costs at <b style=\"color:'+(wr<=70?'var(--green)':'var(--red)')+'\">'+num(wr)+'%</b> of revenue'+(wr<=70?', below the sustainability threshold.':', above the reference threshold.');"
+  ],
+  [
+   "' L’esercizio chiude in <b style=\"color:var(--green)\">utile (+€'+num(f.net_result)+'M)</b>: genera autofinanziamento.'",
+   "' The year closes in <b style=\"color:var(--green)\">profit (+€'+num(f.net_result)+'M)</b>: it generates self-financing.'"
+  ],
+  [
+   "' L’esercizio chiude in <b style=\"color:var(--red)\">perdita (−€'+num(Math.abs(f.net_result))+'M)</b>'+(f.player_trading?', in larga parte coperta dalle plusvalenze (€'+num(f.player_trading)+'M).':'.')",
+   "' The year closes in <b style=\"color:var(--red)\">loss (−€'+num(Math.abs(f.net_result))+'M)</b>'+(f.player_trading?', largely covered by player-sale gains (€'+num(f.player_trading)+'M).':'.')"
+  ],
+  [
+   "' <b style=\"color:var(--green)\">Posizione finanziaria netta positiva</b> (cassa > debito): solidità elevata.'",
+   "' <b style=\"color:var(--green)\">Positive net financial position</b> (cash > debt): high solidity.'"
+  ],
+  [
+   "' Patrimonio netto ancora negativo: equilibrio da ricostruire.'",
+   "' Shareholders’ equity still negative: balance to be rebuilt.'"
+  ],
+  [
+   "'<h2 class=\"sec-label\">Sostenibilità finanziaria · '",
+   "'<h2 class=\"sec-label\">Financial sustainability · '"
+  ],
+  [
+   "<h3>Indicatori di sostenibilità</h3><span class=\"hint\">soglie indicative</span>",
+   "<h3>Sustainability indicators</h3><span class=\"hint\">indicative thresholds</span>"
+  ],
+  [
+   "Costo del lavoro (riferimento UEFA: 70%) e liquidità (Indicatore FIGC per le licenze nazionali).",
+   "Labour cost (UEFA reference: 70%) and liquidity (FIGC indicator for domestic licences)."
+  ],
+  [
+   "gauge('Costo personale / Ricavi', wr, 70, '%', wrStatus, 'Monte ingaggi su ricavi.<br>Riferimento sostenibilità ~70%')",
+   "gauge('Personnel costs / Revenue', wr, 70, '%', wrStatus, 'Wage bill over revenue.<br>Sustainability reference ~70%')"
+  ],
+  [
+   "<div class=\"lim\">soglia min '+num(liqSoglia,2)+'</div>",
+   "<div class=\"lim\">min threshold '+num(liqSoglia,2)+'</div>"
+  ],
+  [
+   "<div class=\"gl\">Indicatore di Liquidità</div>",
+   "<div class=\"gl\">Liquidity Indicator</div>"
+  ],
+  [
+   "<span class=\"nd\">in attesa dei dati di stato patrimoniale</span>",
+   "<span class=\"nd\">awaiting balance sheet data</span>"
+  ],
+  [
+   "gauge('Indicatore di Liquidità', liqRatio, liqSoglia, '', liqStatus, liqDesc, {dec:2, limitLabel:'soglia min'})",
+   "gauge('Liquidity Indicator', liqRatio, liqSoglia, '', liqStatus, liqDesc, {dec:2, limitLabel:'min threshold'})"
+  ],
+  [
+   "<h3>Lettura</h3>",
+   "<h3>Reading</h3>"
+  ],
+  [
+   "Cosa dicono i numeri.",
+   "What the numbers say."
+  ],
+  [
+   "stat('Monte ingaggi', '€'+num(f.wages)+'M', 'costo del personale')",
+   "stat('Wage bill', '€'+num(f.wages)+'M', 'personnel costs')"
+  ],
+  [
+   "stat('Patrimonio netto', (f.equity<0?'−':'+')+'€'+num(Math.abs(f.equity))+'M', f.equity<0?'negativo, da monitorare':'positivo')",
+   "stat('Shareholders’ equity', (f.equity<0?'−':'+')+'€'+num(Math.abs(f.equity))+'M', f.equity<0?'negative, to be monitored':'positive')"
+  ],
+  [
+   "stat('PFN', pfn(f.net_debt), (f.net_debt!=null&&f.net_debt<0?'cassa netta':'debito finanziario netto'))",
+   "stat('NFP', pfn(f.net_debt), (f.net_debt!=null&&f.net_debt<0?'net cash':'net financial debt'))"
+  ],
+  [
+   "stat('Risultato netto', (f.net_result>0?'+':'−')+'€'+num(Math.abs(f.net_result))+'M', f.net_result>0?'autofinanziamento':'assorbe equity')",
+   "stat('Net result', (f.net_result>0?'+':'−')+'€'+num(Math.abs(f.net_result))+'M', f.net_result>0?'self-financing':'absorbs equity')"
+  ],
+  [
+   "<b>◆ Nota metodologica.</b> Lo Squad Cost Ratio UEFA completo (costo rosa + ammortamenti cartellini + commissioni agenti ÷ ricavi, limite 70% dal 2025/26) richiede voci non sempre esposte nei bilanci caricati. Qui mostriamo il rapporto <b>costo del personale / ricavi</b>, voce verificata e comparabile. <b>Indicatore di Liquidità</b> (FIGC): attività correnti (liquidità + crediti entro 12 mesi) ÷ passività correnti (debiti entro 12 mesi), soglia minima 0,7 (2024/25) e 0,8 (2025/26). <b>PFN</b>: <b style=\"color:var(--green)\">+€ = cassa netta</b>, <b style=\"color:var(--red)\">−€ = indebitamento netto</b>.",
+   "<b>◆ Methodological note.</b> The full UEFA Squad Cost Ratio (squad cost + player amortisation + agent fees ÷ revenue, 70% limit from 2025/26) requires items that are not always shown in the financial statements loaded. Here we show the <b>personnel costs / revenue</b> ratio, a verified and comparable item. <b>Liquidity Indicator</b> (FIGC): current assets (cash + receivables within 12 months) ÷ current liabilities (debts within 12 months), minimum threshold 0.7 (2024/25) and 0.8 (2025/26). <b>NFP</b>: <b style=\"color:var(--green)\">+€ = net cash</b>, <b style=\"color:var(--red)\">−€ = net debt</b>."
+  ],
+  [
+   "Nessuna operazione registrata per questo esercizio.",
+   "No transactions recorded for this financial year."
+  ],
+  [
+   "<h2 class=\"sec-label\">Term sheet bond · Senior Secured Notes</h2>",
+   "<h2 class=\"sec-label\">Bond term sheet · Senior Secured Notes</h2>"
+  ],
+  [
+   "cell('Emittente','Inter Media and Communication')+ cell('Importo','€350M')+\n        cell('Cedola','4,52% fissa')+ cell('Scadenza','2030')+\n        cell('Emissione','Giugno 2025')+ cell('Bond rifinanziato','€415M (2022)')",
+   "cell('Issuer','Inter Media and Communication')+ cell('Amount','€350M')+\n        cell('Coupon','4.52% fixed')+ cell('Maturity','2030')+\n        cell('Issued','June 2025')+ cell('Bond refinanced','€415M (2022)')"
+  ],
+  [
+   "Il nuovo bond riduce l’importo (da €415M a €350M) e migliora il costo del debito: segnale che il mercato percepisce l’Inter come meno rischiosa dopo il subentro di Oaktree e il ritorno all’utile.",
+   "The new bond reduces the amount (from €415M to €350M) and improves the cost of debt: a sign that the market sees Inter as less risky after Oaktree’s takeover and the return to profit."
+  ],
+  [
+   "'+€'+num(Math.abs(f.net_debt))+'M · cassa netta'",
+   "'+€'+num(Math.abs(f.net_debt))+'M · net cash'"
+  ],
+  [
+   "'Liquidità superiore al debito finanziario: posizione finanziaria netta positiva, tra le strutture più solide della categoria.'",
+   "'Liquidity exceeds financial debt: positive net financial position, among the most solid structures in the category.'"
+  ],
+  [
+   "'Patrimonio netto '+(f.equity!=null&&f.equity<0?'sottile/negativo: equilibrio dipendente da aumenti di capitale e plusvalenze':'positivo')+'; sostenibilità legata a gestione operativa e player trading.'",
+   "'Shareholders’ equity '+(f.equity!=null&&f.equity<0?'thin/negative: balance dependent on capital increases and player-sale gains':'positive')+'; sustainability tied to operating management and player trading.'"
+  ],
+  [
+   "'<h2 class=\"sec-label\">Struttura finanziaria · '",
+   "'<h2 class=\"sec-label\">Financial structure · '"
+  ],
+  [
+   "cell('Proprietà', c.owner)+ cell('Posizione fin. netta', pfnTxt)+\n        cell('Patrimonio netto', eqTxt)+ cell('Stadio',",
+   "cell('Ownership', c.owner)+ cell('Net fin. position', pfnTxt)+\n        cell(\"Shareholders’ equity\", eqTxt)+ cell('Stadium',"
+  ],
+  [
+   "'<h2 class=\"sec-label\">Operazioni dell’esercizio · '",
+   "'<h2 class=\"sec-label\">Transactions of the year · '"
+  ],
+  [
+   "'Sostenibile':(status==='warn'?'Da monitorare':'Critico')",
+   "'Sustainable':(status==='warn'?'To monitor':'Critical')"
+  ],
+  [
+   "(opts.limitLabel||'limite')",
+   "(opts.limitLabel||'limit')"
+  ],
+  [
+   "{financing:'◆ Finanziamento · Bond', commercial:'◆ Commerciale · Sponsor',\n    ownership:'◆ Proprietà', transfer:'◆ Mercato · Plusvalenze'}[t] || '◆ Operazione'",
+   "{financing:'◆ Financing · Bond', commercial:'◆ Commercial · Sponsor',\n    ownership:'◆ Ownership', transfer:'◆ Market · Player-sale gains'}[t] || '◆ Transaction'"
+  ],
+  [
+   "m=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic']",
+   "m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']"
+  ],
+  [
+   "'<div class=\"nav-cap\">Campionato</div><div role=\"group\" aria-label=\"Campionato\"",
+   "'<div class=\"nav-cap\">League</div><div role=\"group\" aria-label=\"League\""
+  ],
+  [
+   "'<div class=\"nav-cap\"><label for=\"season-sel\">Stagione</label></div>",
+   "'<div class=\"nav-cap\"><label for=\"season-sel\">Season</label></div>"
+  ],
+  [
+   "aria-label=\"Stagione del bilancio\"",
+   "aria-label=\"Season of the accounts\""
+  ],
+  [
+   "(se===CURRENT_SEASON?' · in corso':'')",
+   "(se===CURRENT_SEASON?' · current':'')"
+  ],
+  [
+   "'Stagione in corso: il bilancio sarà in banca dati dopo la chiusura e l\\'approvazione dell\\'esercizio'",
+   "'Current season: the financial statements will be in the database after the year closes and is approved'"
+  ],
+  [
+   "('Bilancio '+SEASON+' non ancora in banca dati.'+(avail.length?' Disponibile per '+avail.join(' e ')+': scegli la stagione nel menu a sinistra.':''))",
+   "('Financial statements for '+SEASON+' not yet in the database.'+(avail.length?' Available for '+avail.join(' and ')+': choose the season in the menu on the left.':''))"
+  ],
+  [
+   "/^bilancio non ancora in banca dati$/i",
+   "/^bilancio non ancora in banca dati$/i"
+  ],
+  [
+   "let CLUBS = {",
+   "const DATA_TR = {\"Bilancio Consolidato FC Internazionale 2024/25\": \"Consolidated financial statements FC Internazionale 2024/25\", \"Bilancio Consolidato Juventus FC 2024/25 (verificato su documento ufficiale, Relazione Finanziaria Annuale al 30/06/2025, rev. Deloitte)\": \"Consolidated financial statements Juventus FC 2024/25 (verified against the official document, Annual Financial Report at 30/06/2025, audited by Deloitte)\", \"Bilancio Consolidato Juventus FC 2024/25\": \"Consolidated financial statements Juventus FC 2024/25\", \"Bilancio Consolidato Gruppo AS Roma al 30/06/2025\": \"Consolidated financial statements AS Roma Group at 30/06/2025\", \"Bilancio d'Esercizio SSC Napoli al 30/06/2025\": \"Separate financial statements SSC Napoli at 30/06/2025\", \"Bilancio Consolidato Gruppo AC Milan S.p.A. al 30/06/2025\": \"Consolidated financial statements AC Milan S.p.A. Group at 30/06/2025\", \"Bilancio Consolidato di Gruppo Atalanta al 30/06/2025\": \"Group consolidated financial statements Atalanta at 30/06/2025\", \"Relazione finanziaria annuale S.S. Lazio S.p.A. al 30/06/2025, Parte II bilancio consolidato di gruppo (IFRS) · perimetro: consolidato\": \"Annual financial report S.S. Lazio S.p.A. at 30/06/2025, Part II group consolidated financial statements (IFRS) · perimeter: consolidated\", \"Bilancio consolidato Gruppo Genoa CFC al 30/06/2025 (OIC) · perimetro: consolidato\": \"Consolidated financial statements Genoa CFC Group at 30/06/2025 (OIC) · perimeter: consolidated\", \"Bilancio consolidato Gruppo Parma Calcio 1913 al 31/12/2025 (OIC) · perimetro: consolidato\": \"Consolidated financial statements Parma Calcio 1913 Group at 31/12/2025 (OIC) · perimeter: consolidated\", \"Bilancio d'esercizio ACF Fiorentina S.r.l. al 30/06/2025 (OIC) · perimetro: separato\": \"Separate financial statements ACF Fiorentina S.r.l. at 30/06/2025 (OIC) · perimeter: separate\", \"Bilancio d'esercizio Torino Football Club S.p.A. al 31/12/2025 (OIC) · perimetro: separato\": \"Separate financial statements Torino Football Club S.p.A. at 31/12/2025 (OIC) · perimeter: separate\", \"Bilancio d'esercizio Bologna F.C. 1909 S.p.A. al 30/06/2025 (OIC) · perimetro: separato\": \"Separate financial statements Bologna F.C. 1909 S.p.A. at 30/06/2025 (OIC) · perimeter: separate\", \"Bilancio d'esercizio Udinese Calcio S.p.A. al 30/06/2025 (OIC) · perimetro: separato\": \"Separate financial statements Udinese Calcio S.p.A. at 30/06/2025 (OIC) · perimeter: separate\", \"Bilancio d'esercizio U.S. Sassuolo Calcio S.r.l. al 31/12/2025 (OIC) · perimetro: separato\": \"Separate financial statements U.S. Sassuolo Calcio S.r.l. at 31/12/2025 (OIC) · perimeter: separate\", \"Bilancio d'esercizio Hellas Verona Football Club S.p.A. al 30/06/2025 (OIC) · perimetro: separato\": \"Separate financial statements Hellas Verona Football Club S.p.A. at 30/06/2025 (OIC) · perimeter: separate\", \"Banca dati VA: nessun bilancio 2024/25 registrato\": \"VA database: no 2024/25 financial statements recorded\", \"Banca dati VA: solo pro-forma di gruppo al 30/06/2025 (non confrontabile, stato «da verificare»): nessun numero pubblicato\": \"VA database: only a group pro-forma at 30/06/2025 (not comparable, status “to be verified”): no number published\", \"Primo utile netto in 15 anni. Media: Serie A €91.4M + UCL €136.6M + FIFA CWC €31.4M. Bond €350M a 4.52% emesso giu 2025 (scad. 2030). Equity consolidato negativo ma in forte recupero da -99.7M.\": \"First net profit in 15 years. Media: Serie A €91.4M + UCL €136.6M + FIFA CWC €31.4M. €350M bond at 4.52% issued June 2025 (maturing 2030). Consolidated equity negative but recovering strongly from -99.7M.\", \"Primo utile netto in 15 anni. Ricavi media: Serie A €91,4M + UCL €136,6M + FIFA CWC €31,4M. Patrimonio netto consolidato negativo (−€12,3M) ma in forte recupero da −€99,7M.\": \"First net profit in 15 years. Media revenue: Serie A €91.4M + UCL €136.6M + FIFA CWC €31.4M. Consolidated equity negative (−€12.3M) but recovering strongly from −€99.7M.\", \"Assenza sponsor front jersey gran parte stagione (ricavi comm. giù da 160.5M a 115.9M). Media: Serie A €81.3M + UCL €67.5M + FIFA CWC €27M. Plusvalenze €89.7M driver principale miglioramento. Ammort. cartellini €124.9M su €153.9M totali.\": \"No front-of-shirt sponsor for much of the season (commercial revenue down from 160.5M to 115.9M). Media: Serie A €81.3M + UCL €67.5M + FIFA CWC €27M. Player-sale gains of €89.7M the main driver of the improvement. Player registration amortisation €124.9M out of €153.9M total.\", \"RICONCILIATO 2026-07-31 su bilancio ufficiale (Drive): totale 529,6M, ammort. 153,9M, EBIT -29,9M, netto -58,1M, PN 13,2M, IFN post-IFRS16 280,2M, plusvalenze 89,7M CONFERMATI. Scomposizione ricavi legacy (broadcast 177,4/comm 115,9) NON conforme al bilancio: voci ufficiali salvate in pnl.ricavi_ufficiali_2024_25.\": \"RECONCILED 2026-07-31 against the official financial statements (Drive): total 529.6M, amortisation 153.9M, EBIT -29.9M, net -58.1M, equity 13.2M, net financial debt post-IFRS16 280.2M, player-sale gains 89.7M CONFIRMED. The legacy revenue breakdown (broadcast 177.4 / commercial 115.9) does NOT match the financial statements: official items saved in pnl.ricavi_ufficiali_2024_25.\", \"Assenza sponsor di maglia per gran parte della stagione: ricavi commerciali giù da €160,5M a €115,9M. Ricavi media: Serie A €81,3M + UCL €67,5M + FIFA CWC €27M. Plusvalenze €89,7M = driver principale del miglioramento. Ammortamento cartellini €124,9M su €153,9M totali.\": \"No shirt sponsor for much of the season: commercial revenue down from €160.5M to €115.9M. Media revenue: Serie A €81.3M + UCL €67.5M + FIFA CWC €27M. Player-sale gains of €89.7M = the main driver of the improvement. Player registration amortisation €124.9M out of €153.9M total.\", \"L'esercizio 2024-25 si e chiuso con una perdita consolidata di 53,9M, in miglioramento di 27,5M rispetto alla perdita di 81,4M del 2023-24, grazie alla riduzione dei costi operativi (-69,6M). Il patrimonio netto consolidato resta negativo per 316,6M.\": \"The 2024-25 year closed with a consolidated loss of 53.9M, an improvement of 27.5M on the 81.4M loss of 2023-24, thanks to lower operating costs (-69.6M). Consolidated equity remains negative at 316.6M.\", \"Stagione senza coppe europee dopo il 10° posto 2023/24: diritti TV da €142,2M a €78,1M e ricavi da €326,2M a €290,8M, perdita −€21,4M dopo l'utile record +€63,0M dell'anno scudetto. Plusvalenze €102,6M a bilanciare. Patrimonio netto €190,2M e posizione finanziaria netta positiva: cassa €174,4M contro €37,4M di soli debiti bancari (cassa netta +€137,0M), nessun bond.\": \"A season without European competitions after finishing 10th in 2023/24: TV rights down from €142.2M to €78.1M and revenue from €326.2M to €290.8M, loss of −€21.4M after the record profit of +€63.0M in the title-winning year. Player-sale gains of €102.6M to offset. Equity €190.2M and a positive net financial position: cash €174.4M against only €37.4M of bank debt (net cash +€137.0M), no bonds.\", \"Stagione senza coppe europee dopo il 10° posto 2023/24: diritti TV da €142,2M a €78,1M e ricavi da €326,2M a €290,8M, perdita −€21,4M dopo l'utile record +€63,0M dell'anno scudetto. Plusvalenze €102,6M a bilanciare. Patrimonio netto €190,2M e cassa netta +€137,0M (liquidità €174,4M vs €37,4M debiti bancari, nessun bond).\": \"A season without European competitions after finishing 10th in 2023/24: TV rights down from €142.2M to €78.1M and revenue from €326.2M to €290.8M, loss of −€21.4M after the record profit of +€63.0M in the title-winning year. Player-sale gains of €102.6M to offset. Equity €190.2M and net cash +€137.0M (liquidity €174.4M vs €37.4M of bank debt, no bonds).\", \"Il Gruppo Milan chiude il consolidato 2024/2025 con utile di 2,9M e valore della produzione di 494,5M (+10%), trainato dalle plusvalenze di giugno 2025 (Reijnders, Kalulu, Pellegrino). Posizione finanziaria netta in peggioramento a -92,6M.\": \"The Milan Group closes its 2024/2025 consolidated accounts with a profit of 2.9M and value of production of 494.5M (+10%), driven by the June 2025 player-sale gains (Reijnders, Kalulu, Pellegrino). Net financial position worsening to -92.6M.\", \"Bilancio Consolidato di Gruppo al 30/06/2025 (stagione 2024/25), primo anno di Champions League. Ricavi da 243,7M a 320,8M (+32%), trainati dai diritti TV 129,3M (di cui 67,1M dalla Champions, 53,7M Serie A) e da plusvalenze record 100,9M. Utile netto 37,9M dopo 20,7M di imposte. EBITDA 135,7M (42,3%). Patrimonio netto 248,2M, indebitamento finanziario netto contenuto (debiti bancari 54,8M contro 43,7M di liquidità, leva 0,04x il patrimonio). Costo del lavoro 123,2M, ammortamenti e svalutazioni 76,6M. A differenza del Napoli, l'Atalanta ha una PFN a debito ma minima, e chiude in forte utile grazie al player trading.\": \"Group consolidated financial statements at 30/06/2025 (2024/25 season), first Champions League year. Revenue up from 243.7M to 320.8M (+32%), driven by TV rights of 129.3M (of which 67.1M from the Champions League, 53.7M Serie A) and record player-sale gains of 100.9M. Net profit 37.9M after 20.7M of taxes. EBITDA 135.7M (42.3%). Equity 248.2M, contained net financial debt (bank debt 54.8M against 43.7M of cash, leverage 0.04x equity). Labour cost 123.2M, amortisation and write-downs 76.6M. Unlike Napoli, Atalanta has net financial debt but minimal, and closes with a strong profit thanks to player trading.\", \"fonte in banca dati: progetto di bilancio consolidato, stato «da verificare»\": \"source in the database: draft consolidated financial statements, status “to be verified”\", \"altri ricavi: calcolati per differenza (ricavi totali meno diritti TV, commerciali, gare e plusvalenze)\": \"other revenue: calculated by difference (total revenue minus TV rights, commercial, matchday and player-sale gains)\", \"altri ricavi: calcolati per differenza (ricavi totali meno diritti TV, commerciali e gare; le plusvalenze sono fuori dai ricavi nello schema IFRS)\": \"other revenue: calculated by difference (total revenue minus TV rights, commercial and matchday; player-sale gains are outside revenue in the IFRS layout)\", \"Perimetro consolidato di gruppo (IFRS); la stessa Relazione finanziaria annuale contiene anche il bilancio separato. I ricavi del conto economico IFRS non includono le plusvalenze, esposte in una riga a parte. EBITDA e indebitamento finanziario netto sono quelli indicati dal club nella relazione sulla gestione (definizione del club; l'EBITDA è prima dei proventi da cessione contratti calciatori). Patrimonio netto negativo.\": \"Group consolidated perimeter (IFRS); the same annual financial report also contains the separate financial statements. Revenue in the IFRS income statement does not include player-sale gains, which are shown on a separate line. EBITDA and net financial debt are those stated by the club in the management report (club definition; EBITDA is before income from player contract disposals). Shareholders’ equity negative.\", \"Perimetro consolidato di gruppo (Genoa Cricket and Football Club S.p.A. e controllate). Il valore della produzione include le plusvalenze. EBITDA = MOL del gruppo (definizione del club). Indebitamento finanziario netto non disponibile. Patrimonio netto negativo.\": \"Group consolidated perimeter (Genoa Cricket and Football Club S.p.A. and subsidiaries). The value of production includes player-sale gains. EBITDA = the group’s gross operating margin (club definition). Net financial debt not available. Shareholders’ equity negative.\", \"Bilancio al 31/12/2025 (esercizio solare), usato come stagione 2024/25 per i club con esercizio solare. Perimetro consolidato di gruppo. I ricavi includono le plusvalenze da cessione diritti calciatori. Diritti audiovisivi su due semestri, entrambi in Serie A. EBITDA = definizione del club (accantonamenti esclusi dal margine). Indebitamento finanziario netto e valore netto dei diritti calciatori non disponibili.\": \"Financial statements at 31/12/2025 (calendar year), used as the 2024/25 season for clubs with a calendar financial year. Group consolidated perimeter. Revenue includes gains on player registration disposals. Audiovisual rights over two half-years, both in Serie A. EBITDA = club definition (provisions excluded from the margin). Net financial debt and net value of player registrations not available.\", \"Perimetro: bilancio separato. I ricavi includono le plusvalenze. EBITDA = definizione del club (prospetto riclassificato della relazione sulla gestione). Posizione finanziaria netta: il club indica un saldo positivo di circa 7,3 milioni (cassa netta, nessun debito finanziario), valore arrotondato nel testo.\": \"Perimeter: separate financial statements. Revenue includes player-sale gains. EBITDA = club definition (reclassified statement in the management report). Net financial position: the club states a positive balance of about 7.3 million (net cash, no financial debt), a value rounded in the text.\", \"Bilancio al 31/12/2025 (esercizio solare), usato come stagione 2024/25 per i club con esercizio solare. Perimetro: bilancio separato. I ricavi includono le plusvalenze. EBITDA = margine operativo lordo del club: gestione ordinaria −9,8 milioni più gestione calciatori +36,3 milioni.\": \"Financial statements at 31/12/2025 (calendar year), used as the 2024/25 season for clubs with a calendar financial year. Perimeter: separate financial statements. Revenue includes player-sale gains. EBITDA = the club’s gross operating margin: ordinary operations −9.8 million plus player trading +36.3 million.\", \"Perimetro: bilancio separato; il club dichiara di non redigere più il consolidato. I ricavi includono le plusvalenze. EBITDA = definizione del club, comprensivo della gestione calciatori. Posizione finanziaria netta indicata dal club nella relazione sulla gestione.\": \"Perimeter: separate financial statements; the club states that it no longer prepares consolidated accounts. Revenue includes player-sale gains. EBITDA = club definition, including player trading. Net financial position stated by the club in the management report.\", \"Perimetro: bilancio separato. EBITDA = margine operativo lordo del club: include le plusvalenze da gestione calciatori; a valori omogenei il club indica −46,0 milioni. Indebitamento finanziario netto non esposto come voce: non disponibile.\": \"Perimeter: separate financial statements. EBITDA = the club’s gross operating margin: it includes player-trading gains; on a like-for-like basis the club states −46.0 million. Net financial debt not shown as a line item: not available.\", \"Bilancio al 31/12/2025 (esercizio solare), usato come stagione 2024/25 per i club con esercizio solare. Perimetro: bilancio separato. L'esercizio copre 6 mesi in Serie B e 6 in Serie A: i diritti televisivi riflettono mezzo esercizio in B. I ricavi includono le plusvalenze. Indebitamento finanziario netto = definizione del club, include il debito verso la controllante Mapei per cash pooling.\": \"Financial statements at 31/12/2025 (calendar year), used as the 2024/25 season for clubs with a calendar financial year. Perimeter: separate financial statements. The year covers 6 months in Serie B and 6 in Serie A: TV rights reflect half a year in B. Revenue includes player-sale gains. Net financial debt = club definition, includes the debt to the parent company Mapei under cash pooling.\", \"Perimetro: bilancio separato (consolidato non redatto: partecipazioni irrilevanti). I ricavi includono le plusvalenze da cessione diritti calciatori. EBITDA e posizione finanziaria netta sono quelli indicati dal club nella relazione sulla gestione.\": \"Perimeter: separate financial statements (no consolidated accounts prepared: immaterial investments). Revenue includes gains on player registration disposals. EBITDA and net financial position are those stated by the club in the management report.\", \"bilancio non ancora in banca dati\": \"financial statements not yet in the database\", \"bilancio civilistico non disponibile; esiste solo un pro-forma di gruppo, non confrontabile\": \"statutory financial statements not available; only a group pro-forma exists, not comparable\", \"Plusvalenze record €102,6M\": \"Record player-sale gains of €102.6M\", \"Le cessioni dei diritti calciatori generano €102,6M di plusvalenze nel 2024/25: la voce ribalta la perdita operativa (EBIT −€24,7M) e contiene il rosso d'esercizio a −€21,4M dopo l'anno dello scudetto.\": \"Player registration sales generate €102.6M of gains in 2024/25: the item offsets the operating loss (EBIT −€24.7M) and limits the loss for the year to −€21.4M after the title-winning year.\", \"€102,6M\": \"€102.6M\", \"Crisi sponsor: assenza front jersey per 10 mesi\": \"Sponsor crisis: no front-of-shirt sponsor for 10 months\", \"Juve inizia la stagione 2024/25 senza sponsor principale sulla maglia dopo la fine del contratto con Jeep (12 anni, €45M/anno). DP World firma solo nella seconda metà della stagione. Impatto diretto: ricavi commerciali crollano da €160.5M a €115.9M (-27.8%).\": \"Juve starts the 2024/25 season without a main shirt sponsor after the end of the Jeep contract (12 years, €45M a year). DP World signs only in the second half of the season. Direct impact: commercial revenue falls from €160.5M to €115.9M (-27.8%).\", \"Stagione 2024/25 iniziata senza sponsor principale dopo la fine di Jeep (12 anni, €45M/anno). DP World firma solo nella seconda metà. Impatto diretto: ricavi commerciali da €160,5M a €115,9M (−27,8%).\": \"The 2024/25 season started without a main sponsor after Jeep ended (12 years, €45M a year). DP World signed only in the second half. Direct impact: commercial revenue from €160.5M to €115.9M (−27.8%).\", \"−€44,6M ricavi commerciali\": \"−€44.6M commercial revenue\", \"Oaktree Capital prende il controllo\": \"Oaktree Capital takes control\", \"A maggio 2024, Zhang Jindong non rimborsa il prestito da $395M garantito sul 99.6% delle azioni Inter. Oaktree, già creditore, acquisisce la proprietà esecutiva del club, trasformandosi da hedge fund a proprietario calcistico.\": \"In May 2024, Zhang Jindong does not repay the $395M loan secured on 99.6% of Inter’s shares. Oaktree, already a creditor, acquires enforced ownership of the club, turning from a hedge fund into a football owner.\", \"Maggio 2024: Zhang Jindong non rimborsa il prestito da $395M garantito sul 99,6% delle azioni Inter. Oaktree, già creditore, acquisisce la proprietà esecutiva, da hedge fund a proprietario calcistico.\": \"May 2024: Zhang Jindong does not repay the $395M loan secured on 99.6% of Inter’s shares. Oaktree, already a creditor, acquires enforced ownership, from hedge fund to football owner.\", \"$395M (debito originario)\": \"$395M (original debt)\", \"$395M · debito originario\": \"$395M · original debt\", \"Prestito obbligazionario MediaCo 2022\": \"MediaCo bond issue 2022\", \"Obbligazioni emesse da ASR Media and Sponsorship S.r.l. il 26 ottobre 2022, successivamente trasformate in titoli di debito ex art. 2483 c.c., sottoscritte integralmente da investitori qualificati, da rimborsare alla scadenza del 30 ottobre 2027.\": \"Bonds issued by ASR Media and Sponsorship S.r.l. on 26 October 2022, later converted into debt securities under Art. 2483 of the Italian Civil Code, fully subscribed by qualified investors, to be repaid at maturity on 30 October 2027.\", \"€175M, cedola fissa 6,04%, scadenza 30/10/2027\": \"€175M, fixed coupon 6.04%, maturity 30/10/2027\", \"Factoring diritti audiovisivi Banco BPM e Banca Sistema\": \"Audiovisual rights factoring with Banco BPM and Banca Sistema\", \"Contratti di factoring con cessione pro solvendo dei crediti relativi ai diritti audiovisivi nazionali di Serie A per le stagioni 2024/2025-2028/2029, in sostituzione di analogo finanziamento estinto a giugno 2024.\": \"Factoring contracts with recourse assignment of receivables on Serie A domestic audiovisual rights for the 2024/2025-2028/2029 seasons, replacing a similar financing repaid in June 2024.\", \"Banco BPM €23,3M + Banca Sistema €9,3M\": \"Banco BPM €23.3M + Banca Sistema €9.3M\", \"Bond €350M al 4,52%: rifinanziamento debito\": \"€350M bond at 4.52%: debt refinancing\", \"Giugno 2025: Inter emette un nuovo high-yield bond da €350M con cedola 4.52% e scadenza 2030, sostituendo il precedente bond da €415M emesso nel 2022. Tasso più basso segnala migliorata percezione di rischio da parte del mercato.\": \"June 2025: Inter issues a new €350M high-yield bond with a 4.52% coupon maturing in 2030, replacing the previous €415M bond issued in 2022. A lower rate signals an improved perception of risk by the market.\", \"Giugno 2025: Inter emette un nuovo high-yield bond da €350M con cedola 4,52% e scadenza 2030, sostituendo il precedente bond da €415M emesso nel 2022. Tasso più basso = migliorata percezione di rischio dal mercato.\": \"June 2025: Inter issues a new €350M high-yield bond with a 4.52% coupon maturing in 2030, replacing the previous €415M bond issued in 2022. Lower rate = improved perception of risk by the market.\", \"€350M, cedola 4,52%\": \"€350M, 4.52% coupon\", \"€350M · cedola 4,52%\": \"€350M · 4.52% coupon\", \"Plusvalenze €89,7M: cessioni strategiche\": \"Player-sale gains of €89.7M: strategic sales\", \"La Juventus genera €89.7M netti da cessioni di diritti calciatori nella stagione 2024/25, confermando la cessione come leva strutturale di bilancio. La voce copre quasi interamente la perdita operativa e riduce il rosso a -€58.1M vs -€199.2M anno precedente.\": \"Juventus generates €89.7M net from player registration sales in the 2024/25 season, confirming sales as a structural lever of the accounts. The item almost fully covers the operating loss and cuts the loss to -€58.1M vs -€199.2M the previous year.\", \"€89,7M netti da cessioni di diritti calciatori nel 2024/25: la cessione resta leva strutturale di bilancio. Copre quasi interamente la perdita operativa e riduce il rosso a −€58,1M vs −€199,2M dell’anno precedente.\": \"€89.7M net from player registration sales in 2024/25: sales remain a structural lever of the accounts. They almost fully cover the operating loss and cut the loss to −€58.1M vs −€199.2M the previous year.\", \"€89,7M netti\": \"€89.7M net\", \"Bond quotato su Borsa Italiana: struttura debitoria\": \"Bond listed on Borsa Italiana: debt structure\", \"Juventus FC S.p.A. è quotata su Borsa Italiana (segmento MTA) ed emette obbligazioni quotate per finanziare operazioni straordinarie. PFN al 30/06/2025: -€280.2M. Patrimonio netto consolidato: +€13.2M, al limite della soglia di sostenibilità.\": \"Juventus FC S.p.A. is listed on Borsa Italiana (MTA segment) and issues listed bonds to finance extraordinary transactions. Net financial position at 30/06/2025: -€280.2M. Consolidated equity: +€13.2M, at the limit of the sustainability threshold.\", \"Juventus FC S.p.A. è quotata su Borsa Italiana (MTA) ed emette obbligazioni quotate per operazioni straordinarie. PFN al 30/06/2025: −€280,2M. Patrimonio netto consolidato: +€13,2M, al limite della soglia di sostenibilità.\": \"Juventus FC S.p.A. is listed on Borsa Italiana (MTA) and issues listed bonds for extraordinary transactions. Net financial position at 30/06/2025: −€280.2M. Consolidated equity: +€13.2M, at the limit of the sustainability threshold.\", \"PFN −€280,2M\": \"NFP −€280.2M\", \"Cassa netta +€137,0M: zero bond\": \"Net cash +€137.0M: zero bonds\", \"Modello De Laurentiis: €174,4M di liquidità contro €37,4M di soli debiti bancari e nessun prestito obbligazionario. Posizione finanziaria netta positiva (+€137,0M di cassa netta), tra le strutture più solide della Serie A.\": \"The De Laurentiis model: €174.4M of liquidity against only €37.4M of bank debt and no bond loans. Positive net financial position (+€137.0M of net cash), among the most solid structures in Serie A.\", \"Modello De Laurentiis: €174,4M di liquidità contro €37,4M di soli debiti bancari e nessun prestito obbligazionario. Posizione finanziaria netta positiva, tra le strutture più solide della Serie A.\": \"The De Laurentiis model: €174.4M of liquidity against only €37.4M of bank debt and no bond loans. Positive net financial position, among the most solid structures in Serie A.\", \"+€137,0M cassa netta\": \"+€137.0M net cash\", \"Finanziamenti soci RRI/NEEP\": \"Shareholder loans RRI/NEEP\", \"Romulus and Remus Investments LLC, tramite NEEP, ha erogato nell'esercizio 82,3M come finanziamenti soci e convertito 145M in Riserva azionisti c/aumento di capitale. Debiti verso soci per finanziamenti pari a 234,8M al 30/06/2025.\": \"Romulus and Remus Investments LLC, through NEEP, provided 82.3M in shareholder loans during the year and converted 145M into a shareholders’ reserve for capital increase. Debts to shareholders for loans amount to 234.8M at 30/06/2025.\", \"€82,3M erogati + €145M convertiti; debito residuo €234,8M\": \"€82.3M provided + €145M converted; remaining debt €234.8M\", \"Finanziamento committed Factorit su contratto Puma\": \"Committed Factorit financing on the Puma contract\", \"Linea committed fino al 30/09/2025 per la cessione dei crediti del contratto Sponsoring and Licensing con Puma International (annualita 2024-25, 2025-26, 2026-27).\": \"Committed line until 30/09/2025 for the assignment of receivables from the Sponsoring and Licensing contract with Puma International (2024-25, 2025-26, 2026-27 instalments).\", \"€25,3M\": \"€25.3M\", \"Factoring Banca IFIS su sponsorizzazione Emirates\": \"Banca IFIS factoring on the Emirates sponsorship\", \"Contratto di factoring con cessione pro-solvendo dei crediti rivenienti dal contratto di sponsorizzazione ufficiale Emirates (residuo annualita 2024-25 e annualita 2025-26).\": \"Factoring contract with recourse assignment of receivables from the official Emirates sponsorship contract (remainder of the 2024-25 instalment and the 2025-26 instalment).\", \"€20,3M\": \"€20.3M\", \"◆ Finanziamento · Bond\": \"◆ Financing · Bond\", \"◆ Finanziamento · Struttura debito\": \"◆ Financing · Debt structure\", \"◆ Finanziamento · Struttura\": \"◆ Financing · Structure\", \"◆ Mercato · Plusvalenze\": \"◆ Market · Player-sale gains\", \"◆ Commerciale · Sponsor\": \"◆ Commercial · Sponsor\", \"◆ Proprietà\": \"◆ Ownership\", \"Exor N.V. (Famiglia Agnelli)\": \"Exor N.V. (Agnelli family)\", \"Stephen Pagliuca e famiglia Percassi\": \"Stephen Pagliuca and the Percassi family\", \"U.T. Communications S.p.A. (socio unico)\": \"U.T. Communications S.p.A. (sole shareholder)\", \"BFC 1909 LUX SPV S.A. (controllante)\": \"BFC 1909 LUX SPV S.A. (parent company)\", \"Mapei S.p.A. (socio unico)\": \"Mapei S.p.A. (sole shareholder)\", \"Stadio Diego Armando Maradona\": \"Diego Armando Maradona Stadium\", \"Stadio Luigi Ferraris\": \"Luigi Ferraris Stadium\", \"Stadio Tardini\": \"Tardini Stadium\", \"Stadio Artemio Franchi\": \"Artemio Franchi Stadium\", \"Stadio Olimpico Grande Torino\": \"Olimpico Grande Torino Stadium\", \"Stadio Dall'Ara\": \"Dall’Ara Stadium\", \"Stadio Friuli - Dacia Arena\": \"Friuli Stadium - Dacia Arena\", \"Stadio Olimpico\": \"Olimpico Stadium\"};\nfunction trTxt(s){ if(!s) return s; if(DATA_TR[s]!=null) return DATA_TR[s]; if(s.indexOf(' | ')>0) return s.split(' | ').map(function(p){ return DATA_TR[p]!=null ? DATA_TR[p] : p; }).join(' | '); return s; }\nlet CLUBS = {"
+  ],
+  [
+   "const CLUB_TABS = ",
+   "\n(function(){ Object.keys(CLUBS).forEach(function(k){ var c=CLUBS[k]; c.owner=trTxt(c.owner); c.stadium=trTxt(c.stadium); c.fin.source=trTxt(c.fin.source); c.fin.notes=trTxt(c.fin.notes); (c.deals||[]).forEach(function(d){ d.label=trTxt(d.label); d.title=trTxt(d.title); d.desc=trTxt(d.desc); d.value=trTxt(d.value); }); }); })();\nconst CLUB_TABS = "
+  ],
+  [
+   "owner:cl.owner||'n/d', stadium:cl.stadium||'',",
+   "owner:trTxt(cl.owner||'n/d'), stadium:trTxt(cl.stadium||''),"
+  ],
+  [
+   "source:f.source||'', source_date:fmtDate(f.source_date), notes:f.notes||'',",
+   "source:trTxt(f.source||''), source_date:fmtDate(f.source_date), notes:trTxt(f.notes||''),"
+  ],
+  [
+   "return {type:d.deal_type, label:dealLabel(d.deal_type), title:d.title, desc:d.description, value:d.value_text};",
+   "return {type:d.deal_type, label:dealLabel(d.deal_type), title:trTxt(d.title), desc:trTxt(d.description), value:trTxt(d.value_text)};"
+  ]
+ ],
+ "keep": [
+  "Inter",
+  "Juventus",
+  "Napoli",
+  "AS Roma",
+  "AC Milan",
+  "Atalanta",
+  "Lazio",
+  "Genoa",
+  "Parma",
+  "Fiorentina",
+  "Torino",
+  "Bologna",
+  "Udinese",
+  "Sassuolo",
+  "Hellas Verona"
+ ]
+}

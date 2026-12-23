@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { chromium } = require('playwright');
-const { fetchEditions, slug, isoDate } = require('./generate-edition-pages.js');
+const { fetchEditions, slug, enSlug, localizedEdition, isoDate } = require('./generate-edition-pages.js');
 const { blockedNames } = require('../api/_lib/email/config.js');
 const { isExcluded } = require('./edizioni-escluse.js');
 
@@ -25,15 +25,15 @@ const fontUrl = f => 'data:font/woff2;base64,' + fs.readFileSync(path.join(ROOT,
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // "27 OTT 2026", anche per le prime edizioni con la data scritta per esteso ("5 maggio 2026").
-function dateLabel(v) {
+function dateLabel(v, lang) {
   const iso = isoDate(v);
   if (!iso) return String(v || '').toUpperCase();
-  return new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+  return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'it-IT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
     .format(new Date(iso + 'T00:00:00Z')).replace(/\./g, '').toUpperCase();
 }
 
-function page(ed, logo) {
-  return `<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><style>
+function page(ed, logo, lang) {
+  return `<!DOCTYPE html><html lang="${lang === 'en' ? 'en' : 'it'}"><head><meta charset="UTF-8"><style>
 @font-face{font-family:'Playfair Display';font-weight:800;src:url(${fontUrl('playfair-display-800-latin.woff2')}) format('woff2')}
 @font-face{font-family:'IBM Plex Mono';font-weight:600;src:url(${fontUrl('ibm-plex-mono-600-latin.woff2')}) format('woff2')}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -46,7 +46,7 @@ html,body{width:1200px;height:630px;background:#0039A4;overflow:hidden}
 .t.s{font-size:56px}
 </style></head><body><div class="c">
 <img class="logo" src="${logo}" alt="">
-<div class="meta">#${esc(String(ed.num).padStart(3, '0'))} · ${esc(dateLabel(ed.date))}</div>
+<div class="meta">#${esc(String(ed.num).padStart(3, '0'))} · ${esc(dateLabel(ed.date, lang))}</div>
 <div class="t" id="t">${esc(ed.title)}</div>
 </div></body></html>`;
 }
@@ -59,28 +59,36 @@ async function main() {
   const manFile = path.join(OUT, 'manifest.json');
   const manifest = fs.existsSync(manFile) ? JSON.parse(fs.readFileSync(manFile, 'utf8')) : {};
   const logo = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(ROOT, 'brand', 'svg', 'orizzontale-crema.svg')).toString('base64');
-  const todo = editions.filter(ed => {
-    const h = crypto.createHash('sha1').update([LAYOUT, ed.num, ed.date, ed.title].join('|')).digest('hex').slice(0, 12);
-    ed._hash = h;
-    return manifest[slug(ed.num)] !== h || !fs.existsSync(path.join(OUT, slug(ed.num) + '.png'));
+  // Italiano: og/edizione-N.png. Inglese (edizioni con editions.en): og/en/edition-N.png, stesso layout con titolo e data inglesi.
+  const jobs = editions.map(ed => ({ ed, lang: 'it', key: slug(ed.num), file: path.join(OUT, slug(ed.num) + '.png') }));
+  editions.forEach(ed => {
+    const loc = localizedEdition(ed);
+    if (loc && !press.some(r => r.test(loc.title))) jobs.push({ ed: loc, lang: 'en', key: 'en/' + enSlug(ed.num), file: path.join(OUT, 'en', enSlug(ed.num) + '.png') });
+  });
+  const todo = jobs.filter(j => {
+    j.hash = crypto.createHash('sha1').update([LAYOUT, j.lang, j.ed.num, j.ed.date, j.ed.title].join('|')).digest('hex').slice(0, 12);
+    // gli hash italiani restano quelli di prima (stesse parti), così non si rigenerano le immagini esistenti
+    if (j.lang === 'it') j.hash = crypto.createHash('sha1').update([LAYOUT, j.ed.num, j.ed.date, j.ed.title].join('|')).digest('hex').slice(0, 12);
+    return manifest[j.key] !== j.hash || !fs.existsSync(j.file);
   });
   if (!todo.length) { console.log('[generate-og-images] nessuna immagine da rigenerare'); return; }
+  fs.mkdirSync(path.join(OUT, 'en'), { recursive: true });
 
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   const pg = await ctx.newPage();
-  for (const ed of todo) {
-    await pg.setContent(page(ed, logo), { waitUntil: 'load' });
+  for (const j of todo) {
+    const { ed, lang } = j;
+    await pg.setContent(page(ed, logo, lang), { waitUntil: 'load' });
     await pg.evaluate(() => document.fonts.ready);
     const fontsOk = await pg.evaluate(() => document.fonts.check("800 60px 'Playfair Display'") && document.fonts.check("600 24px 'IBM Plex Mono'"));
-    if (!fontsOk) throw new Error('font non caricati per ' + slug(ed.num));
+    if (!fontsOk) throw new Error('font non caricati per ' + j.key);
     // Titoli lunghi: 56px se a 60px servono più di 3 righe (poi l'ellissi del line-clamp).
     await pg.evaluate(() => { const t = document.getElementById('t'); if (t.scrollHeight > t.clientHeight + 1) t.classList.add('s'); });
-    const file = path.join(OUT, slug(ed.num) + '.png');
-    await pg.screenshot({ path: file, type: 'png' });
-    const size = fs.statSync(file).size;
-    if (size > MAX_BYTES) throw new Error(`${path.basename(file)}: ${size} byte, oltre ${MAX_BYTES}`);
-    manifest[slug(ed.num)] = ed._hash;
+    await pg.screenshot({ path: j.file, type: 'png' });
+    const size = fs.statSync(j.file).size;
+    if (size > MAX_BYTES) throw new Error(`${path.basename(j.file)}: ${size} byte, oltre ${MAX_BYTES}`);
+    manifest[j.key] = j.hash;
   }
   await browser.close();
   fs.writeFileSync(manFile, JSON.stringify(manifest, null, 1) + '\n');

@@ -3,9 +3,13 @@
 // Il bottone resta sempre attivo: consenso ed email si controllano al click, con messaggi
 // accanto al campo (aria-invalid + aria-describedby) e focus sul campo da correggere.
 
+// Lingua della pagina: le pagine sotto /en/ hanno <html lang="en"> e usano i testi inglesi.
+var VA_EN = (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('en') === 0;
+function vaT(it, en) { return VA_EN ? en : it; }
+
 var VA_MSG = {
-  consent: 'Per iscriverti accetta la Privacy Policy.', // da approvare
-  email: 'Inserisci un indirizzo email valido.'         // da approvare
+  consent: vaT('Per iscriverti accetta la Privacy Policy.', 'To subscribe, please accept the Privacy Policy.'), // da approvare
+  email: vaT('Inserisci un indirizzo email valido.', 'Enter a valid email address.')                          // da approvare
 };
 
 // Canale dell'iscrizione: utm dalla URL, 'direct' se assenti. Formato utm_source[:utm_medium[:utm_campaign]].
@@ -79,10 +83,10 @@ function doSignup(emailId, btnId, okId, checkId, pos) {
   var email = emailEl.value.trim();
   var old = btn.textContent;
   btn.setAttribute('aria-busy', 'true');
-  btn.textContent = 'Iscrizione...';
+  btn.textContent = vaT('Iscrizione...', 'Subscribing...');
   ok.className = 'success';
   var formPos = pos || ((emailId === 'cta-email') ? 'cta' : 'hero');
-  var source = VA_SOURCE + '__' + formPos;
+  var source = VA_SOURCE + '__' + formPos + (VA_EN ? '__en' : ''); // le pagine /en/ si riconoscono dal suffisso
   fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, source: source }) })
     .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { r: r, d: d }; }); })
     .then(function (x) {
@@ -90,26 +94,26 @@ function doSignup(emailId, btnId, okId, checkId, pos) {
       btn.removeAttribute('aria-busy');
       if (r.status === 429) {
         ok.className = 'success info';
-        ok.textContent = 'Troppi tentativi ravvicinati. Riprova tra qualche minuto: il link di conferma è in arrivo.';
+        ok.textContent = vaT('Troppi tentativi ravvicinati. Riprova tra qualche minuto: il link di conferma è in arrivo.', 'Too many attempts in a short time. Try again in a few minutes: your confirmation link is on its way.');
         ok.style.display = 'block'; btn.textContent = old; return;
       }
-      if (!r.ok || !d.ok) throw new Error(d.error || 'Errore iscrizione');
+      if (!r.ok || !d.ok) throw new Error(d.error || vaT('Errore iscrizione', 'Subscription error'));
       if (d.already) {
         ok.className = 'success';
-        ok.textContent = '✓ Sei già iscritto e confermato. Sei a posto, niente da fare.';
-        ok.style.display = 'block'; emailEl.value = ''; btn.textContent = 'Fatto ✓'; return;
+        ok.textContent = vaT('✓ Sei già iscritto e confermato. Sei a posto, niente da fare.', '✓ You are already subscribed and confirmed. Nothing more to do.');
+        ok.style.display = 'block'; emailEl.value = ''; btn.textContent = vaT('Fatto ✓', 'Done ✓'); return;
       }
       ok.className = 'success';
-      ok.textContent = '✓ Controlla la tua inbox: ti abbiamo inviato un link di conferma. Se non lo vedi, guarda in spam o promozioni.';
+      ok.textContent = vaT('✓ Controlla la tua inbox: ti abbiamo inviato un link di conferma. Se non lo vedi, guarda in spam o promozioni.', '✓ Check your inbox: we have sent you a confirmation link. If you do not see it, look in spam or promotions.');
       ok.style.display = 'block';
       emailEl.value = '';
-      btn.textContent = 'Fatto ✓';
+      btn.textContent = vaT('Fatto ✓', 'Done ✓');
     })
     .catch(function () {
       btn.removeAttribute('aria-busy');
       btn.textContent = old;
       ok.className = 'success err';
-      ok.textContent = 'Iscrizione non riuscita. Controlla l\'email e riprova, oppure scrivici a info@valoreatteso.com';
+      ok.textContent = vaT('Iscrizione non riuscita. Controlla l\'email e riprova, oppure scrivici a info@valoreatteso.com', 'Subscription failed. Check your email address and try again, or write to us at info@valoreatteso.com');
       ok.style.display = 'block';
     });
 }
@@ -136,7 +140,7 @@ function vaSub(form) {
     input.setAttribute('aria-invalid', 'true'); input.focus(); return false;
   }
   input.removeAttribute('aria-invalid');
-  var source = form.getAttribute('data-source') || 'archivio';
+  var source = (form.getAttribute('data-source') || 'archivio') + (VA_EN ? '__en' : '');
   var old = btn.textContent;
   btn.setAttribute('aria-busy', 'true'); btn.textContent = '...'; st.textContent = ''; st.className = cls;
   var done = function () { btn.removeAttribute('aria-busy'); };
@@ -144,12 +148,12 @@ function vaSub(form) {
     .then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d }; }).catch(function () { return { s: r.status, d: {} }; }); })
     .then(function (res) {
       done();
-      if (res.s === 429) { st.textContent = 'Troppi tentativi ravvicinati. Riprova tra qualche minuto.'; st.className = cls + ' err'; btn.textContent = old; return; }
-      if (res.d && res.d.already) { st.textContent = '✓ Sei già iscritto. Sei a posto.'; st.className = cls + ' ok'; input.value = ''; btn.textContent = 'Fatto ✓'; return; }
-      if (res.d && res.d.ok) { st.textContent = "✓ Controlla la tua inbox e conferma l'iscrizione (guarda anche in spam)."; st.className = cls + ' ok'; input.value = ''; btn.textContent = 'Fatto ✓'; return; }
-      st.textContent = (res.d && res.d.error) || 'Iscrizione non riuscita. Riprova.'; st.className = cls + ' err'; btn.textContent = old;
+      if (res.s === 429) { st.textContent = vaT('Troppi tentativi ravvicinati. Riprova tra qualche minuto.', 'Too many attempts in a short time. Try again in a few minutes.'); st.className = cls + ' err'; btn.textContent = old; return; }
+      if (res.d && res.d.already) { st.textContent = vaT('✓ Sei già iscritto. Sei a posto.', '✓ You are already subscribed. All set.'); st.className = cls + ' ok'; input.value = ''; btn.textContent = vaT('Fatto ✓', 'Done ✓'); return; }
+      if (res.d && res.d.ok) { st.textContent = vaT("✓ Controlla la tua inbox e conferma l'iscrizione (guarda anche in spam).", '✓ Check your inbox and confirm your subscription (also look in spam).'); st.className = cls + ' ok'; input.value = ''; btn.textContent = vaT('Fatto ✓', 'Done ✓'); return; }
+      st.textContent = (res.d && res.d.error) || vaT('Iscrizione non riuscita. Riprova.', 'Subscription failed. Please try again.'); st.className = cls + ' err'; btn.textContent = old;
     })
-    .catch(function () { done(); st.textContent = 'Errore di rete. Riprova.'; st.className = cls + ' err'; btn.textContent = old; });
+    .catch(function () { done(); st.textContent = vaT('Errore di rete. Riprova.', 'Network error. Please try again.'); st.className = cls + ' err'; btn.textContent = old; });
   return false;
 }
 
@@ -168,7 +172,7 @@ function vaFormatDate(v) {
   var iso = vaIsoDate(v);
   if (!iso) return String(v || '');
   var d = new Date(iso + 'T00:00:00Z');
-  return new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(d).replace(/\./g, '');
+  return new Intl.DateTimeFormat(VA_EN ? 'en-GB' : 'it-IT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(d).replace(/\./g, '');
 }
 // Riempie `el` con <time datetime="..."> (o il testo così com'è se la data non è leggibile).
 function vaSetDate(el, v) {
