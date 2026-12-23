@@ -85,6 +85,8 @@ function localizeHead(html, page) {
   html = html.replace(/<meta property="og:locale" content="it_IT">/, '<meta property="og:locale" content="en_GB">');
   html = html.replace(/"inLanguage":"it"/g, '"inLanguage":"en"').replace(/inLanguage: 'it'/g, "inLanguage: 'en'");
   html = html.replace(/("@id":")https:\/\/www\.valoreatteso\.com[^"]*(")/g, (a, p, q) => a); // @id resta quello della pagina
+  // dati strutturati: l'indirizzo della pagina stessa diventa quello inglese
+  html = html.split('"url":"' + itAbs + '"').join('"url":"' + enAbs + '"');
   html = setAlternates(html, page.itUrl, page.enUrl);
   return html;
 }

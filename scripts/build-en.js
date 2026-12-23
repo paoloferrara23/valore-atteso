@@ -77,7 +77,14 @@ async function run(editions) {
   const has = new Set(eb ? eb.has : []);
   const finDir = path.join(ROOT, 'en', 'financials');
   if (fs.existsSync(finDir)) fs.readdirSync(finDir).filter(f => f.endsWith('.html')).forEach(f => has.add('/en/financials/' + f.replace(/\.html$/, '')));
-  const opts = { has, blocks: eb ? eb.blocks : undefined };
+  // Dati strutturati di Club Intelligence (blocco scritto da generate-club-pages.js in italiano): versione inglese.
+  const ciLd = inner => inner
+    .replace('"name":"Club Intelligence: bilanci dei club di calcio italiani"', '"name":"Club Intelligence: financial statements of Italian football clubs"')
+    .replace(/"description":"[^"]*"/, '"description":"Interactive Valore Atteso tool with the official financial statements of Italian football clubs: revenue, costs, player trading, net debt. Text version for each club at /en/financials."')
+    .replace('"url":"https://www.valoreatteso.com/club-intelligence"', '"url":"https://www.valoreatteso.com/en/club-intelligence"')
+    .replace('"isBasedOn":"https://www.valoreatteso.com/bilanci"', '"isBasedOn":"https://www.valoreatteso.com/en/financials"')
+    .replace('"inLanguage":"it"', '"inLanguage":"en"');
+  const opts = { has, blocks: Object.assign({ 'bilanci-ld': ciLd }, eb ? eb.blocks : {}) };
   let bad = 0;
   for (const page of PAGES) {
     if (only && page.dict !== only) continue;

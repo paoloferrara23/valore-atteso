@@ -41,5 +41,11 @@
     "Private equity",
     "Club finance",
     "M&A"
-  ]
+  ],
+  "raw": {
+    "Newsletter italiana sul business del calcio e banca dati dei bilanci ufficiali dei club di calcio italiani, con documento e pagina di ogni voce.": "Italian newsletter on the business of football and database of the official financial statements of Italian football clubs, with the document and page of every item.",
+    "\"bilanci dei club di calcio\"": "\"football club financial statements\"",
+    "\"finanza del calcio\"": "\"football finance\"",
+    "\"M&A nel calcio\"": "\"M&A in football\""
+  }
 }

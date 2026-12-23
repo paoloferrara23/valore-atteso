@@ -18,5 +18,8 @@
     "Iscriviti →": "Subscribe →",
     "← Torna alla homepage": "← Back to the homepage"
   },
-  "keep": []
+  "keep": [],
+  "raw": {
+    "\"name\":\"Chi siamo, Valore Atteso\"": "\"name\":\"About us, Valore Atteso\""
+  }
 }
