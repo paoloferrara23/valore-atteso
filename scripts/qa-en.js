@@ -66,7 +66,8 @@ for (const f of files) {
   t(P('link interni verso la versione inglese'), bad.length === 0, [...new Set(bad)].slice(0, 6).join(' '));
   // testi italiani rimasti
   const ALLOW = /Garante per la protezione dei dati personali/;
-  const left = textNodes(html).concat(attrTexts(html)).map(s => s.replace(ALLOW, '')).filter(s => IT_WORDS.test(s) && s.length > 3).filter(s => !/^Italiano$/.test(s));
+  // le righe delle fonti citano titoli e testate italiane (Gazzetta dello Sport, Il Sole 24 Ore, «Bilancio d'esercizio»)
+  const left = textNodes(html).filter(s => !/^Sources: /.test(s)).concat(attrTexts(html)).map(s => s.replace(ALLOW, '')).filter(s => IT_WORDS.test(s) && s.length > 3).filter(s => !/^Italiano$/.test(s));
   t(P('nessun testo italiano rimasto'), left.length === 0, left.slice(0, 4).map(s => '«' + s.slice(0, 70) + '»').join(' '));
 }
 
