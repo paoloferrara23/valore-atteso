@@ -549,7 +549,9 @@ textarea.cr-input{height:auto;border-radius:10px;padding:10px 13px;resize:vertic
             </select>
           </div>
           <input class="cr-input" id="cr-comm-subject" placeholder="Oggetto email" style="width:100%;box-sizing:border-box">
-          <textarea class="cr-input" id="cr-comm-body" placeholder="Testo della comunicazione..." style="width:100%;box-sizing:border-box;height:160px;resize:vertical;font-family:inherit;font-size:13px;line-height:1.6"></textarea>
+ <input class="cr-input" id="cr-comm-image" placeholder="Immagine (facoltativa): https://www.valoreatteso.com/auguri/natale-2026.jpg" style="width:100%;box-sizing:border-box">
+          <input class="cr-input" id="cr-comm-alt" placeholder="Testo alternativo dell'immagine (per chi non la vede)" style="width:100%;box-sizing:border-box">
+          <textarea class="cr-input" id="cr-comm-body" placeholder="Testo della comunicazione (facoltativo se c'è un'immagine)..." style="width:100%;box-sizing:border-box;height:160px;resize:vertical;font-family:inherit;font-size:13px;line-height:1.6"></textarea>
           <div style="display:flex;gap:10px">
             <button class="cr-btn" onclick="crCommInvia()">Invia a iscritti</button>
             <button class="cr-btn light" onclick="crCommTest()">▶ Test a me</button>
@@ -1733,12 +1735,13 @@ async function crCommInvia(){
   const tipo=document.getElementById('cr-comm-tipo').value;
   const segmento=document.getElementById('cr-comm-segmento').value;
   const st=document.getElementById('cr-comm-status');
-  if(!subject||!body){st.className='cr-status err';st.style.display='block';st.textContent='Oggetto e testo obbligatori.';return;}
+  const image_url=document.getElementById('cr-comm-image').value.trim(), image_alt=document.getElementById('cr-comm-alt').value.trim();
+  if(!subject||(!body&&!image_url)){st.className='cr-status err';st.style.display='block';st.textContent='Oggetto e testo obbligatori (il testo si può omettere solo con un\'immagine).';return;}
   const label=segmento==='ultimi30'?'iscritti ultimi 30 giorni':'tutti gli iscritti';
   const _c=crAskInvia('Comunicazione a '+label+'.');if(_c===null)return;
   st.className='cr-status';st.style.display='block';st.textContent='Invio in corso...';
   try{
-    const r=await fetch('/api/send-utils',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'communication',subject,body,tipo,segmento,confirm:_c})});
+    const r=await fetch('/api/send-utils',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'communication',subject,body,tipo,segmento,image_url,image_alt,confirm:_c})});
     const d=await r.json();
     if(r.ok&&d.ok){st.className='cr-status ok';st.textContent='✓ Inviato a '+d.sent+' iscritti.'}
     else{st.className='cr-status err';st.textContent='Errore: '+(d.error||r.status)}
@@ -1750,10 +1753,11 @@ async function crCommTest(){
   const body=document.getElementById('cr-comm-body').value.trim();
   const tipo=document.getElementById('cr-comm-tipo').value;
   const st=document.getElementById('cr-comm-status');
-  if(!subject||!body){st.className='cr-status err';st.style.display='block';st.textContent='Oggetto e testo obbligatori.';return;}
+  const image_url=document.getElementById('cr-comm-image').value.trim(), image_alt=document.getElementById('cr-comm-alt').value.trim();
+  if(!subject||(!body&&!image_url)){st.className='cr-status err';st.style.display='block';st.textContent='Oggetto e testo obbligatori (il testo si può omettere solo con un\'immagine).';return;}
   st.className='cr-status';st.style.display='block';st.textContent='Invio test...';
   try{
-    const r=await fetch('/api/send-utils',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'communication',subject:'[TEST] '+subject,body,tipo,test_email:'info@valoreatteso.com'})});
+    const r=await fetch('/api/send-utils',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'communication',subject:'[TEST] '+subject,body,tipo,image_url,image_alt,test_email:'info@valoreatteso.com'})});
     const d=await r.json();
     if(r.ok&&d.ok){st.className='cr-status ok';st.textContent='✓ Test inviato a info@valoreatteso.com'}
     else{st.className='cr-status err';st.textContent='Errore: '+(d.error||r.status)}
