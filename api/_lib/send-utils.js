@@ -4,6 +4,7 @@
 // iniettati dal chiamante api/send-newsletter.js.
 const { requireAdmin, serviceKey, ipHash } = require('./admin-auth');
 const { buildImageEmail, imageUrlOk, fill } = require('./communication-html');
+const { provider, sendViaBrevo, brevoRequest } = require('./mailer');
 let supabase;
 let resend;
 const FROM = 'Valore Atteso <info@valoreatteso.com>';
@@ -147,6 +148,27 @@ function buildEditionHtml(edition) {
 </body></html>`;
 }
 
+// Invio di una comunicazione: stesso provider della newsletter (EMAIL_PROVIDER=brevo → Brevo,
+// altrimenti Resend). Il test lancia l'errore con il motivo reale del rifiuto; l'invio massivo
+// ritorna quante email sono partite davvero.
+async function deliverOne(resend, msg) {
+  if (provider() === 'brevo') {
+    const r = await brevoRequest(msg);
+    if (!r.ok) throw new Error('Brevo ' + r.status + ': ' + String(r.body).slice(0, 200));
+    return;
+  }
+  await resend.emails.send(msg);
+}
+async function deliverMany(resend, msgs) {
+  if (provider() === 'brevo') return sendViaBrevo(msgs);
+  let sent = 0;
+  for (let i = 0; i < msgs.length; i += 50) {
+    const results = await Promise.allSettled(msgs.slice(i, i + 50).map(m => resend.emails.send(m)));
+    sent += results.filter(r => r.status === 'fulfilled').length;
+  }
+  return sent;
+}
+
 // ── HANDLER PRINCIPALE ────────────────────────────────────────────────────────
 module.exports = async function handler(req, res, deps) {
   if (req.method === 'OPTIONS') return res.status(200).end();
@@ -176,7 +198,7 @@ module.exports = async function handler(req, res, deps) {
       // Modalità test: manda solo a test_email
       if (test_email && image_url) {
         const m = buildImageEmail({ subject, imageUrl: image_url, imageAlt: image_alt, body, test: true });
-        await resend.emails.send({ from: FROM, to: test_email, subject, html: fill(m.html, test_email), text: fill(m.text, test_email) });
+        await deliverOne(resend, { from: FROM, to: test_email, subject, html: fill(m.html, test_email), text: fill(m.text, test_email) });
         return res.status(200).json({ ok: true, sent: 1 });
       }
       if (test_email) {
@@ -195,7 +217,7 @@ module.exports = async function handler(req, res, deps) {
             <p style="font-family:'Courier New',monospace;font-size:8px;color:#9A9690;margin:0">TEST EMAIL — non inviata agli iscritti</p>
           </td></tr>
         </table>`;
-        await resend.emails.send({ from: FROM, to: test_email, subject, html });
+        await deliverOne(resend, { from: FROM, to: test_email, subject, html });
         return res.status(200).json({ ok: true, sent: 1 });
       }
 
@@ -237,15 +259,10 @@ module.exports = async function handler(req, res, deps) {
 
       // Con immagine: stesso messaggio per tutti, con il link di cancellazione personale di ogni iscritto.
       const imgMail = image_url ? buildImageEmail({ subject, imageUrl: image_url, imageAlt: image_alt, body }) : null;
-      let sent = 0;
-      for (let i = 0; i < subs.length; i += 50) {
-        const results = await Promise.allSettled(
-          subs.slice(i, i + 50).map(s => imgMail
-            ? resend.emails.send({ from: FROM, to: s.email, subject, html: fill(imgMail.html, s.email), text: fill(imgMail.text, s.email) })
-            : resend.emails.send({ from: FROM, to: s.email, subject, html }))
-        );
-        sent += results.filter(r => r.status === 'fulfilled').length;
-      }
+      const msgs = subs.map(s => imgMail
+        ? { from: FROM, to: s.email, subject, html: fill(imgMail.html, s.email), text: fill(imgMail.text, s.email) }
+        : { from: FROM, to: s.email, subject, html });
+      const sent = await deliverMany(resend, msgs);
       await supabase.from('agent_runs').insert({
         agent: 'send-communication',
         status: 'success',

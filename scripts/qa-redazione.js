@@ -505,6 +505,21 @@ process.argv.slice(2).forEach(file => {
     t('comunicazione: l\'INVIO REALE va a ogni iscritto confermato (uno per indirizzo)', real.code === 200 && mails.length === 2 && mails.map(x => x.to).sort().join() === 'due+tag@example.com,uno@example.com');
     t('comunicazione: l\'INVIO REALE NON contiene «TEST EMAIL» né «[TEST]» (HTML, testo semplice, oggetto)', mails.every(x => !/TEST EMAIL|\[TEST\]/i.test(x.html + x.text + x.subject)));
     t('comunicazione: l\'INVIO REALE ha mittente «Valore Atteso», privacy e cancellazione personale', mails.every(x => x.from === 'Valore Atteso <info@valoreatteso.com>' && x.html.includes('https://www.valoreatteso.com/privacy') && x.text.includes('https://www.valoreatteso.com/privacy') && !x.html.includes('{{EMAIL}}')) && mails[0].html.includes('email=') && mails[0].html !== mails[1].html);
+    // Provider Brevo (EMAIL_PROVIDER=brevo): nessuna chiamata a Resend, l'invio reale passa da Brevo.
+    const oldEnv = [process.env.EMAIL_PROVIDER, process.env.BREVO_KEY], oldFetch = global.fetch, brevoCalls = [];
+    process.env.EMAIL_PROVIDER = 'brevo'; process.env.BREVO_KEY = 'chiave-finta';
+    global.fetch = async (url, opt) => { brevoCalls.push({ url, body: JSON.parse(opt.body) }); return { ok: true, status: 201, text: async () => '{}' }; };
+    try {
+      const realB = await call(Object.assign({}, base, { confirm: 'INVIA' }));
+      t('comunicazione: con EMAIL_PROVIDER=brevo l\'invio reale passa da Brevo (2 iscritti, nessuna chiamata a Resend)', realB.code === 200 && realB.json.sent === 2 && sent.length === 0 && brevoCalls.length === 2 && brevoCalls.every(x => x.url === 'https://api.brevo.com/v3/smtp/email' && x.body.sender.email === 'info@valoreatteso.com' && x.body.sender.name === 'Valore Atteso' && !/TEST EMAIL|\[TEST\]/i.test(x.body.htmlContent + x.body.textContent + x.body.subject)));
+      brevoCalls.length = 0;
+      const testB = await call(Object.assign({}, base, { subject: '[TEST] ' + base.subject, test_email: 'info@valoreatteso.com' }));
+      t('comunicazione: con Brevo la prova a info@ contiene la riga TEST e una sola email', testB.code === 200 && brevoCalls.length === 1 && brevoCalls[0].body.htmlContent.includes('TEST EMAIL, non inviata agli iscritti.'));
+    } finally {
+      global.fetch = oldFetch;
+      if (oldEnv[0] === undefined) delete process.env.EMAIL_PROVIDER; else process.env.EMAIL_PROVIDER = oldEnv[0];
+      if (oldEnv[1] === undefined) delete process.env.BREVO_KEY; else process.env.BREVO_KEY = oldEnv[1];
+    }
     delete require.cache[adminPath];
   })());
   let threw = false; try { c.buildImageEmail({ subject: 's', imageUrl: 'https://evil.example/a.png' }); } catch (e) { threw = true; }
