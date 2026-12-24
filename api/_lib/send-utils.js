@@ -4,7 +4,7 @@
 // iniettati dal chiamante api/send-newsletter.js.
 const { requireAdmin, serviceKey, ipHash } = require('./admin-auth');
 const { buildImageEmail, imageUrlOk, fill } = require('./communication-html');
-const { provider, sendViaBrevo, brevoRequest } = require('./mailer');
+const { provider, sendViaBrevoDetailed, brevoRequest } = require('./mailer');
 let supabase;
 let resend;
 const FROM = 'Valore Atteso <info@valoreatteso.com>';
@@ -159,14 +159,40 @@ async function deliverOne(resend, msg) {
   }
   await resend.emails.send(msg);
 }
-async function deliverMany(resend, msgs) {
-  if (provider() === 'brevo') return sendViaBrevo(msgs);
-  let sent = 0;
-  for (let i = 0; i < msgs.length; i += 50) {
-    const results = await Promise.allSettled(msgs.slice(i, i + 50).map(m => resend.emails.send(m)));
-    sent += results.filter(r => r.status === 'fulfilled').length;
+// Ritorna { sent, failed, sentTo, failedTo, notAttempted, errors }. Oltre `deadline` non parte altro:
+// i destinatari rimasti (notAttempted) si recuperano rilanciando, perché chi ha già ricevuto si salta.
+async function deliverMany(resend, msgs, deadline) {
+  if (provider() === 'brevo') return sendViaBrevoDetailed(msgs, { deadline });
+  const sentTo = [], failedTo = [], byStatus = {};
+  let i = 0;
+  while (i < msgs.length) {
+    if (deadline && Date.now() > deadline) break;
+    const part = msgs.slice(i, i + 50);
+    const results = await Promise.allSettled(part.map(m => resend.emails.send(m)));
+    results.forEach((r, k) => {
+      if (r.status === 'fulfilled') { sentTo.push(part[k].to); return; }
+      failedTo.push(part[k].to);
+      const msg = String((r.reason && r.reason.message) || r.reason || '').slice(0, 200);
+      if (!byStatus[msg]) byStatus[msg] = { status: 'resend', count: 0, message: msg };
+      byStatus[msg].count++;
+    });
+    i += 50;
   }
-  return sent;
+  return { sent: sentTo.length, failed: failedTo.length, sentTo, failedTo, notAttempted: msgs.slice(i).map(m => m.to), errors: Object.values(byStatus) };
+}
+
+// Indirizzi che hanno già ricevuto QUESTA comunicazione (stesso oggetto, ultimi 14 giorni), letti
+// dai registri di invio precedenti: così un nuovo invio salta chi l'ha già ricevuta e non si
+// mandano doppioni dopo un invio andato a metà.
+async function giaInviati(supabase, subject) {
+  const out = new Set();
+  const da = new Date(Date.now() - 14 * 24 * 3600 * 1000).toISOString();
+  const { data } = await supabase.from('agent_runs').select('data').eq('agent', 'send-communication').gte('created_at', da);
+  (data || []).forEach(r => {
+    const d = r && r.data;
+    if (d && d.subject === String(subject).slice(0, 200) && Array.isArray(d.sent_emails)) d.sent_emails.forEach(e => out.add(String(e).trim().toLowerCase()));
+  });
+  return out;
 }
 
 // ── HANDLER PRINCIPALE ────────────────────────────────────────────────────────
@@ -226,14 +252,24 @@ module.exports = async function handler(req, res, deps) {
         return res.status(400).json({ error: 'Conferma mancante: scrivi INVIA per mandare la comunicazione a tutti gli iscritti.' });
       }
 
+      const t0 = Date.now();
+      const deadline = t0 + 48 * 1000; // la funzione ha 60 s: si ferma prima e lascia ripartire il resto
+
       let query = supabase.from('subscribers').select('email, created_at').eq('confirmed', true);
       if (segmento === 'ultimi30') {
         const d30 = new Date(Date.now() - 30 * 24 * 3600 * 1000).toISOString();
         query = query.gte('created_at', d30);
       }
-      const { data: subs, error } = await query;
+      const { data: allSubs, error } = await query;
       if (error) throw new Error(error.message);
-      if (!subs || !subs.length) return res.status(200).json({ ok: true, sent: 0 });
+      if (!allSubs || !allSubs.length) return res.status(200).json({ ok: true, sent: 0 });
+
+      // Salta chi ha già ricevuto questa comunicazione (registri precedenti) e gli indirizzi esclusi a mano.
+      const gia = req.body.includi_gia_inviati === true ? new Set() : await giaInviati(supabase, subject);
+      (Array.isArray(req.body.exclude_emails) ? req.body.exclude_emails : []).forEach(e => gia.add(String(e).trim().toLowerCase()));
+      const subs = allSubs.filter(s => !gia.has(String(s.email).trim().toLowerCase()));
+      const skipped = allSubs.length - subs.length;
+      if (!subs.length) return res.status(200).json({ ok: true, sent: 0, failed: 0, skipped, remaining: 0, message: 'Tutti gli iscritti hanno già ricevuto questa comunicazione.' });
 
       const oggi = new Date().toLocaleDateString('it-IT');
       const tipoLabel = { annuncio: 'Annuncio', ritardo: 'Avviso', speciale: 'Contenuto speciale', sondaggio: 'Sondaggio', altro: 'Comunicazione' }[tipo] || 'Comunicazione';
@@ -262,14 +298,17 @@ module.exports = async function handler(req, res, deps) {
       const msgs = subs.map(s => imgMail
         ? { from: FROM, to: s.email, subject, html: fill(imgMail.html, s.email), text: fill(imgMail.text, s.email) }
         : { from: FROM, to: s.email, subject, html });
-      const sent = await deliverMany(resend, msgs);
+      const out = await deliverMany(resend, msgs, deadline);
+      const remaining = out.notAttempted.length;
+      const errors = out.errors;
+      const completo = out.failed === 0 && remaining === 0;
       await supabase.from('agent_runs').insert({
         agent: 'send-communication',
-        status: 'success',
-        summary: `Comunicazione "${String(subject).slice(0, 80)}" inviata a ${sent} iscritti.`,
-        data: { subject: String(subject).slice(0, 200), segmento: segmento || 'tutti', sent, image: image_url || null, ip_hash: ipHash(req) },
-      }).then(() => {}, () => {});
-      return res.status(200).json({ ok: true, sent });
+        status: completo ? 'success' : 'partial',
+        summary: `Comunicazione "${String(subject).slice(0, 80)}": ${out.sent} inviate, ${out.failed} rifiutate, ${remaining} non tentate, ${skipped} già inviate in precedenza.`,
+        data: { subject: String(subject).slice(0, 200), segmento: segmento || 'tutti', sent: out.sent, failed: out.failed, remaining, skipped, errors, sent_emails: out.sentTo, image: image_url || null, provider: provider(), seconds: Math.round((Date.now() - t0) / 1000), ip_hash: ipHash(req) },
+      }).then(r => { if (r && r.error) console.error('[send-utils:communication] registro agent_runs non scritto:', r.error.message); }, e => console.error('[send-utils:communication] registro agent_runs non scritto:', e && e.message));
+      return res.status(200).json({ ok: true, sent: out.sent, failed: out.failed, skipped, remaining, errors });
     } catch (e) {
       console.error('[send-utils:communication]', e);
       return res.status(500).json({ error: e.message });

@@ -1743,7 +1743,17 @@ async function crCommInvia(){
   try{
     const r=await fetch('/api/send-utils',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'communication',subject,body,tipo,segmento,image_url,image_alt,confirm:_c})});
     const d=await r.json();
-    if(r.ok&&d.ok){st.className='cr-status ok';st.textContent='✓ Inviato a '+d.sent+' iscritti.'}
+    if(r.ok&&d.ok){
+      const parz=(d.failed>0||d.remaining>0);
+      let m=(parz?'⚠ Invio PARZIALE: ':'✓ ')+'inviato a '+d.sent+' iscritti';
+      if(d.skipped)m+=', '+d.skipped+' già raggiunti in precedenza (saltati)';
+      if(d.failed)m+=', '+d.failed+' rifiutati';
+      if(d.remaining)m+=', '+d.remaining+' ancora da inviare';
+      m+='.';
+      if(d.errors&&d.errors.length)m+=' Errori: '+d.errors.map(x=>x.count+'× '+x.status+(x.message?' ('+String(x.message).slice(0,80)+')':'')).join('; ');
+      if(parz)m+=" Rilancia l'invio con INVIA: chi l'ha già ricevuto viene saltato.";
+      st.className='cr-status '+(parz?'err':'ok');st.textContent=m;
+    }
     else{st.className='cr-status err';st.textContent='Errore: '+(d.error||r.status)}
   }catch(e){st.className='cr-status err';st.textContent='Errore: '+e.message}
 }

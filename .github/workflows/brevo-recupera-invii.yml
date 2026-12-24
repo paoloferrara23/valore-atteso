@@ -1,0 +1,38 @@
+name: Brevo, recupera invii già partiti
+
+# Legge da Brevo (API) a chi una comunicazione è già stata accettata e lo registra in agent_runs,
+# così il prossimo invio dalla Control Room salta quegli indirizzi. Non invia email e non stampa
+# indirizzi: solo conteggi. Con salva=false è di sola lettura.
+on:
+  workflow_dispatch:
+    inputs:
+      subject:
+        description: 'Oggetto esatto della comunicazione'
+        required: true
+        default: 'Buon Natale e buone feste da Valore Atteso'
+      date:
+        description: 'Data dell invio (AAAA-MM-GG)'
+        required: true
+        default: '2026-12-24'
+      salva:
+        description: 'Salva gli indirizzi in agent_runs (true) o solo conteggi (false)'
+        required: true
+        default: 'false'
+
+jobs:
+  recupera:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Legge i log di Brevo
+        env:
+          BREVO_KEY: ${{ secrets.BREVO_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SUBJECT: ${{ github.event.inputs.subject }}
+          DATE: ${{ github.event.inputs.date }}
+          SALVA: ${{ github.event.inputs.salva }}
+        run: node scripts/brevo-recover-sent.js "$SUBJECT" "$DATE" "$SALVA"

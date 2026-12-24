@@ -10,6 +10,9 @@
     "api/genera-opzioni.js": {
       "maxDuration": 60
     },
+    "api/send-newsletter.js": {
+      "maxDuration": 60
+    },
     "api/run-agent.js": {
       "includeFiles": "api/_admin/**"
     }

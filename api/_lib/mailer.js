@@ -44,19 +44,60 @@ async function brevoRequest(msg) {
   return { ok: r.ok, status: r.status, body };
 }
 
-// Invia una lista di messaggi [{ from, to, subject, html, text? }] via Brevo.
-// Ritorna il numero di invii riusciti. Concorrenza limitata per stare nei
-// tempi della serverless function.
-async function sendViaBrevo(messages) {
-  if (!process.env.BREVO_KEY) throw new Error('BREVO_KEY mancante: configurala su Vercel');
-  const CHUNK = 30;
-  let sent = 0;
-  for (let i = 0; i < messages.length; i += CHUNK) {
-    const chunk = messages.slice(i, i + CHUNK);
-    const results = await Promise.all(chunk.map(m => brevoRequest(m)));
-    sent += results.filter(x => x.ok).length;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// Una richiesta con nuovi tentativi (backoff 0,6 s, 1,2 s, 2,4 s) su 429, 5xx ed errori di rete.
+// Gli altri rifiuti (400, 401, 403...) non si ripetono: non cambierebbero.
+async function brevoRequestRetry(msg, tries = 4) {
+  let r;
+  for (let a = 0; a < tries; a++) {
+    r = await brevoRequest(msg);
+    if (r.ok) return r;
+    const ripetibile = r.status === 429 || r.status >= 500 || r.status === 0;
+    if (!ripetibile || a === tries - 1) return r;
+    await sleep(600 * Math.pow(2, a));
   }
-  return sent;
+  return r;
+}
+
+// Invia una lista di messaggi [{ from, to, subject, html, text? }] via Brevo, a piccoli blocchi
+// con una pausa (Brevo rifiuta le raffiche) e senza perdere nulla in silenzio.
+// Ritorna { sent, failed, sentTo, failedTo, notAttempted, errors } dove errors raggruppa i rifiuti
+// per codice HTTP con un esempio del messaggio di Brevo (mai gli indirizzi).
+// opts: chunk (default 8), pauseMs (default 400), deadline (timestamp ms: oltre, non parte altro
+// e i destinatari rimasti finiscono in notAttempted, così si può rilanciare senza doppioni).
+async function sendViaBrevoDetailed(messages, opts) {
+  if (!process.env.BREVO_KEY) throw new Error('BREVO_KEY mancante: configurala su Vercel');
+  const o = opts || {};
+  const chunk = o.chunk || 8;
+  const pauseMs = o.pauseMs === undefined ? 400 : o.pauseMs;
+  const sentTo = [], failedTo = [], byStatus = {};
+  let i = 0;
+  while (i < messages.length) {
+    if (o.deadline && Date.now() > o.deadline) break;
+    const part = messages.slice(i, i + chunk);
+    const results = await Promise.all(part.map(m => brevoRequestRetry(m)));
+    results.forEach((r, k) => {
+      const to = Array.isArray(part[k].to) ? part[k].to[0] : part[k].to;
+      if (r.ok) { sentTo.push(to); return; }
+      failedTo.push(to);
+      const key = String(r.status);
+      if (!byStatus[key]) byStatus[key] = { status: r.status, count: 0, message: String(r.body || '').slice(0, 200) };
+      byStatus[key].count++;
+    });
+    i += chunk;
+    if (i < messages.length) await sleep(pauseMs);
+  }
+  const notAttempted = messages.slice(i).map(m => (Array.isArray(m.to) ? m.to[0] : m.to));
+  const errors = Object.values(byStatus);
+  if (errors.length) console.error('[brevo] invio con rifiuti:', JSON.stringify(errors), 'inviate', sentTo.length, 'rifiutate', failedTo.length, 'non tentate', notAttempted.length);
+  return { sent: sentTo.length, failed: failedTo.length, sentTo, failedTo, notAttempted, errors };
+}
+
+// Compatibilità: ritorna solo il numero di invii riusciti (come prima), ma con blocchi piccoli,
+// retry e log degli errori.
+async function sendViaBrevo(messages) {
+  return (await sendViaBrevoDetailed(messages)).sent;
 }
 
 // Invia UN singolo messaggio via Resend (percorso di default).
@@ -90,4 +131,4 @@ async function sendEmail(msg) {
   }
 }
 
-module.exports = { provider, sendViaBrevo, brevoRequest, sendEmail, parseFrom };
+module.exports = { provider, sendViaBrevo, sendViaBrevoDetailed, brevoRequest, brevoRequestRetry, sendEmail, parseFrom };
