@@ -1,0 +1,35 @@
+name: Test comunicazione con immagine
+
+# Invio di prova di una comunicazione con immagine a info@valoreatteso.com (indirizzo fisso nello script).
+# Non tocca la lista iscritti. L'invio agli iscritti si fa dalla Control Room (Comunicazioni), con conferma INVIA.
+on:
+  workflow_dispatch:
+    inputs:
+      subject:
+        description: 'Oggetto dell email'
+        required: true
+        default: 'Buon Natale e buone feste da Valore Atteso'
+      image_url:
+        description: 'Immagine, già online sul sito (https://www.valoreatteso.com/...)'
+        required: true
+        default: 'https://www.valoreatteso.com/auguri/natale-2026.jpg'
+      image_alt:
+        description: 'Testo alternativo dell immagine'
+        required: false
+        default: 'Buon Natale e buone feste. Grazie per leggere, condividere e far crescere questo spazio insieme ogni settimana. Vi auguriamo feste serene e un anno ricco di passioni, visioni e nuovi traguardi. valoreatteso.com'
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Invio di prova a info@
+        env:
+          RESEND_KEY: ${{ secrets.RESEND_KEY }}
+          SUBJECT: ${{ github.event.inputs.subject }}
+          IMAGE_URL: ${{ github.event.inputs.image_url }}
+          IMAGE_ALT: ${{ github.event.inputs.image_alt }}
+        run: node scripts/send-comunicazione-test.js "$SUBJECT" "$IMAGE_URL" "$IMAGE_ALT"

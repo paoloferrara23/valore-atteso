@@ -468,6 +468,23 @@ process.argv.slice(2).forEach(file => {
   t('inglese: va.js sceglie i testi dalla lingua della pagina e marca la fonte «__en»', /VA_EN/.test(sv) && /__en/.test(sv) && /en-GB/.test(sv));
 }
 
+{ // comunicazione con immagine (auguri): builder, controlli sull'indirizzo e sui link
+  const c = require('../api/_lib/communication-html');
+  const ok = 'https://www.valoreatteso.com/auguri/natale-2026.jpg';
+  const m = c.buildImageEmail({ subject: 'Buon Natale e buone feste da Valore Atteso', imageUrl: ok, imageAlt: 'Buon Natale e buone feste', test: false });
+  t('comunicazione: l\'immagine è nell\'email con testo alternativo e larghezza 600', m.html.includes('<img src="' + ok + '"') && m.html.includes('alt="Buon Natale e buone feste"') && m.html.includes('width="600"'));
+  t('comunicazione: link di cancellazione personale e info@ nell\'HTML e nel testo semplice', m.html.includes('/cancella?email={{EMAIL}}') && m.text.includes('/cancella?email={{EMAIL}}') && m.html.includes('mailto:info@valoreatteso.com'));
+  t('comunicazione: {{EMAIL}} diventa l\'indirizzo codificato del destinatario', !c.fill(m.html, 'a+b@x.it').includes('{{EMAIL}}') && c.fill(m.html, 'a+b@x.it').includes('email=a%2Bb%40x.it'));
+  t('comunicazione: tutti i link e le immagini puntano al sito (niente domini di terzi)', [...m.html.matchAll(/(?:href|src)="(https?:[^"]+)"/g)].every(x => /^https:\/\/www\.valoreatteso\.com\//.test(x[1])));
+  t('comunicazione: nessun trattino lungo', !/[\u2014\u2013]/.test(m.html + m.text));
+  t('comunicazione: la dicitura TEST compare solo nella prova', !/TEST EMAIL/.test(m.html) && /TEST EMAIL/.test(c.buildImageEmail({ subject: 's', imageUrl: ok, test: true }).html));
+  t('comunicazione: immagini di terzi, percorsi con .. o formati diversi sono rifiutati', !c.imageUrlOk('https://evil.example/a.png') && !c.imageUrlOk('https://www.valoreatteso.com/../x.png') && !c.imageUrlOk('http://www.valoreatteso.com/a.png') && !c.imageUrlOk('https://www.valoreatteso.com/a.svg') && c.imageUrlOk(ok));
+  let threw = false; try { c.buildImageEmail({ subject: 's', imageUrl: 'https://evil.example/a.png' }); } catch (e) { threw = true; }
+  t('comunicazione: un indirizzo immagine non valido blocca la costruzione', threw);
+  const fsx = require('fs'), px = require('path');
+  t('comunicazione: l\'immagine degli auguri esiste e pesa meno di 200 KB', fsx.existsSync(px.join(__dirname, '..', 'auguri', 'natale-2026.jpg')) && fsx.statSync(px.join(__dirname, '..', 'auguri', 'natale-2026.jpg')).size < 200 * 1024);
+}
+
 console.log(rows.join('\n'));
 console.log(`\n${pass} ok, ${fail} falliti`);
 process.exit(fail ? 1 : 0);

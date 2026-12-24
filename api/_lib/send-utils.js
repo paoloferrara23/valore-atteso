@@ -3,6 +3,7 @@
 // pacchetti installati per le function in api/. createClient e Resend sono
 // iniettati dal chiamante api/send-newsletter.js.
 const { requireAdmin, serviceKey, ipHash } = require('./admin-auth');
+const { buildImageEmail, imageUrlOk, fill } = require('./communication-html');
 let supabase;
 let resend;
 const FROM = 'Valore Atteso <info@valoreatteso.com>';
@@ -166,11 +167,18 @@ module.exports = async function handler(req, res, deps) {
 
   // ── Azione 1: comunicazione one-shot ──────────────────────────────────────
   if (action === 'communication') {
-    const { subject, body, tipo, segmento, test_email } = req.body;
-    if (!subject || !body) return res.status(400).json({ error: 'subject e body obbligatori' });
+    const { subject, body, tipo, segmento, test_email, image_url, image_alt } = req.body;
+    // Con un'immagine (sul sito) il testo è facoltativo: l'immagine è il messaggio.
+    if (!subject || (!body && !image_url)) return res.status(400).json({ error: 'subject e body obbligatori (il testo si può omettere solo con un\'immagine)' });
+    if (image_url && !imageUrlOk(image_url)) return res.status(400).json({ error: 'image_url non valido: serve un indirizzo https://www.valoreatteso.com/... che finisce in .png, .jpg, .gif o .webp' });
 
     try {
       // Modalità test: manda solo a test_email
+      if (test_email && image_url) {
+        const m = buildImageEmail({ subject, imageUrl: image_url, imageAlt: image_alt, body, test: true });
+        await resend.emails.send({ from: FROM, to: test_email, subject, html: fill(m.html, test_email), text: fill(m.text, test_email) });
+        return res.status(200).json({ ok: true, sent: 1 });
+      }
       if (test_email) {
         const oggi = new Date().toLocaleDateString('it-IT');
         const tipoLabel = { annuncio: 'Annuncio', ritardo: 'Avviso', speciale: 'Contenuto speciale', sondaggio: 'Sondaggio', altro: 'Comunicazione' }[tipo] || 'Comunicazione';
@@ -227,10 +235,14 @@ module.exports = async function handler(req, res, deps) {
         </td></tr>
       </table>`;
 
+      // Con immagine: stesso messaggio per tutti, con il link di cancellazione personale di ogni iscritto.
+      const imgMail = image_url ? buildImageEmail({ subject, imageUrl: image_url, imageAlt: image_alt, body }) : null;
       let sent = 0;
       for (let i = 0; i < subs.length; i += 50) {
         const results = await Promise.allSettled(
-          subs.slice(i, i + 50).map(s => resend.emails.send({ from: FROM, to: s.email, subject, html }))
+          subs.slice(i, i + 50).map(s => imgMail
+            ? resend.emails.send({ from: FROM, to: s.email, subject, html: fill(imgMail.html, s.email), text: fill(imgMail.text, s.email) })
+            : resend.emails.send({ from: FROM, to: s.email, subject, html }))
         );
         sent += results.filter(r => r.status === 'fulfilled').length;
       }
@@ -238,7 +250,7 @@ module.exports = async function handler(req, res, deps) {
         agent: 'send-communication',
         status: 'success',
         summary: `Comunicazione "${String(subject).slice(0, 80)}" inviata a ${sent} iscritti.`,
-        data: { subject: String(subject).slice(0, 200), segmento: segmento || 'tutti', sent, ip_hash: ipHash(req) },
+        data: { subject: String(subject).slice(0, 200), segmento: segmento || 'tutti', sent, image: image_url || null, ip_hash: ipHash(req) },
       }).then(() => {}, () => {});
       return res.status(200).json({ ok: true, sent });
     } catch (e) {
