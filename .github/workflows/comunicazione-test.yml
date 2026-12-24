@@ -29,6 +29,7 @@ jobs:
       - name: Invio di prova a info@
         env:
           RESEND_KEY: ${{ secrets.RESEND_KEY }}
+          BREVO_KEY: ${{ secrets.BREVO_KEY }}
           SUBJECT: ${{ github.event.inputs.subject }}
           IMAGE_URL: ${{ github.event.inputs.image_url }}
           IMAGE_ALT: ${{ github.event.inputs.image_alt }}
