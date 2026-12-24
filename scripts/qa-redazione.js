@@ -492,7 +492,11 @@ process.argv.slice(2).forEach(file => {
     class FakeResend { constructor() { this.emails = { send: async m => { sent.push(m); return { id: 'x' }; } }; } }
     const subs = [{ email: 'uno@example.com' }, { email: 'due+tag@example.com' }];
     const table = { select() { return table; }, eq() { return table; }, gte() { return table; }, insert: async () => ({}), then(res) { res({ data: subs, error: null }); } };
-    const createClient = () => ({ from: () => table });
+    // registro agent_runs simulato: righe già presenti (per saltare chi ha già ricevuto) e righe scritte
+    let priorRuns = [];
+    const logged = [];
+    const runsTable = { select() { return runsTable; }, eq() { return runsTable; }, gte() { return runsTable; }, insert: async row => { logged.push(row); return {}; }, then(res) { res({ data: priorRuns, error: null }); } };
+    const createClient = () => ({ from: name => (name === 'agent_runs' ? runsTable : table) });
     const call = async body => { let out; await handler({ method: 'POST', body, headers: {} }, { status: c => ({ json: j => { out = { code: c, json: j }; }, end: () => { out = { code: c }; } }) }, { createClient, Resend: FakeResend }); return out; };
     const base = { action: 'communication', subject: 'Buon Natale e buone feste da Valore Atteso', tipo: 'annuncio', image_url: ok, image_alt: 'Buon Natale e buone feste' };
     const testRes = await call(Object.assign({}, base, { subject: '[TEST] ' + base.subject, test_email: 'info@valoreatteso.com' }));
@@ -519,6 +523,65 @@ process.argv.slice(2).forEach(file => {
       global.fetch = oldFetch;
       if (oldEnv[0] === undefined) delete process.env.EMAIL_PROVIDER; else process.env.EMAIL_PROVIDER = oldEnv[0];
       if (oldEnv[1] === undefined) delete process.env.BREVO_KEY; else process.env.BREVO_KEY = oldEnv[1];
+    }
+    // Invio parziale e rifiuti: niente viene scartato in silenzio, e un secondo invio salta chi ha già ricevuto.
+    {
+      const many = Array.from({ length: 20 }, (_, i) => ({ email: 'utente' + i + '@example.com' }));
+      subs.length = 0; many.forEach(x => subs.push(x));
+      const e0 = [process.env.EMAIL_PROVIDER, process.env.BREVO_KEY], f0 = global.fetch;
+      process.env.EMAIL_PROVIDER = 'brevo'; process.env.BREVO_KEY = 'chiave-finta';
+      let inflight = 0, maxInflight = 0, rifiuta = new Set();
+      const consegnate = [];
+      global.fetch = async (url, opt) => {
+        const b = JSON.parse(opt.body); const to = b.to[0].email;
+        inflight++; maxInflight = Math.max(maxInflight, inflight);
+        await new Promise(r => setTimeout(r, 5));
+        inflight--;
+        if (rifiuta.has(to)) return { ok: false, status: 400, text: async () => '{"message":"rifiutata di prova"}' };
+        consegnate.push(to);
+        return { ok: true, status: 201, text: async () => '{}' };
+      };
+      try {
+        rifiuta = new Set(['utente3@example.com', 'utente7@example.com']);
+        logged.length = 0; priorRuns = [];
+        const r1 = await call(Object.assign({}, base, { confirm: 'INVIA' }));
+        t('comunicazione: Brevo a blocchi piccoli (al massimo 8 richieste insieme)', maxInflight <= 8 && maxInflight >= 2);
+        t('comunicazione: i rifiuti non spariscono: la risposta riporta inviate, rifiutate ed errori', r1.code === 200 && r1.json.sent === 18 && r1.json.failed === 2 && r1.json.remaining === 0 && Array.isArray(r1.json.errors) && r1.json.errors[0] && r1.json.errors[0].status === 400 && r1.json.errors[0].count === 2);
+        t('comunicazione: il registro agent_runs ha sent/failed/errori e solo gli indirizzi consegnati', logged.length === 1 && logged[0].status === 'partial' && logged[0].data.sent === 18 && logged[0].data.failed === 2 && logged[0].data.sent_emails.length === 18 && !logged[0].data.sent_emails.includes('utente3@example.com') && !JSON.stringify(logged[0].data.errors).includes('@'));
+        // secondo giro: stessa comunicazione, chi ha già ricevuto viene saltato (solo i 2 rifiutati riprovano)
+        priorRuns = [{ data: logged[0].data }]; rifiuta = new Set(); consegnate.length = 0;
+        const r2 = await call(Object.assign({}, base, { confirm: 'INVIA' }));
+        t('comunicazione: il rilancio salta chi ha già ricevuto e invia solo ai mancanti', r2.code === 200 && r2.json.sent === 2 && r2.json.skipped === 18 && consegnate.sort().join() === 'utente3@example.com,utente7@example.com');
+        // già tutti raggiunti: nessun invio
+        priorRuns = [{ data: { subject: base.subject, sent_emails: many.map(x => x.email) } }]; consegnate.length = 0;
+        const r3 = await call(Object.assign({}, base, { confirm: 'INVIA' }));
+        t('comunicazione: se tutti hanno già ricevuto non parte nulla', r3.code === 200 && r3.json.sent === 0 && consegnate.length === 0);
+        // esclusione manuale (es. elenco ricavato dai log Brevo)
+        priorRuns = []; consegnate.length = 0;
+        const r4 = await call(Object.assign({}, base, { confirm: 'INVIA', exclude_emails: ['UTENTE0@example.com', 'utente1@example.com'] }));
+        t('comunicazione: exclude_emails salta gli indirizzi indicati (senza badare alle maiuscole)', r4.json.sent === 18 && r4.json.skipped === 2 && !consegnate.includes('utente0@example.com'));
+        // 429 una volta poi ok: il retry recupera, nessun rifiuto
+        let primo = true; consegnate.length = 0; subs.length = 0; subs.push({ email: 'solo@example.com' });
+        global.fetch = async (url, opt) => { if (primo) { primo = false; return { ok: false, status: 429, text: async () => '{"code":"too_many_requests"}' }; } consegnate.push(JSON.parse(opt.body).to[0].email); return { ok: true, status: 201, text: async () => '{}' }; };
+        const r5 = await call(Object.assign({}, base, { confirm: 'INVIA' }));
+        t('comunicazione: su 429 Brevo riprova con pausa e poi consegna', r5.json.sent === 1 && r5.json.failed === 0 && consegnate.length === 1);
+      } finally {
+        global.fetch = f0;
+        if (e0[0] === undefined) delete process.env.EMAIL_PROVIDER; else process.env.EMAIL_PROVIDER = e0[0];
+        if (e0[1] === undefined) delete process.env.BREVO_KEY; else process.env.BREVO_KEY = e0[1];
+      }
+    }
+    {
+      const { sendViaBrevoDetailed } = require('../api/_lib/mailer');
+      const k0 = process.env.BREVO_KEY, f1 = global.fetch; process.env.BREVO_KEY = 'chiave-finta';
+      let chiamate = 0; global.fetch = async () => { chiamate++; return { ok: true, status: 201, text: async () => '{}' }; };
+      try {
+        const msgs = Array.from({ length: 30 }, (_, i) => ({ from: 'Valore Atteso <info@valoreatteso.com>', to: 'x' + i + '@example.com', subject: 's', html: 'h' }));
+        const o = await sendViaBrevoDetailed(msgs, { chunk: 8, pauseMs: 0, deadline: Date.now() - 1 });
+        t('mailer: oltre il tempo limite non parte altro e i destinatari rimasti sono riportati', o.sent === 0 && o.notAttempted.length === 30 && chiamate === 0);
+        const o2 = await sendViaBrevoDetailed(msgs, { chunk: 8, pauseMs: 0 });
+        t('mailer: 30 messaggi a blocchi da 8, tutti consegnati e nessuno perso', o2.sent === 30 && o2.failed === 0 && o2.notAttempted.length === 0 && chiamate === 30);
+      } finally { global.fetch = f1; if (k0 === undefined) delete process.env.BREVO_KEY; else process.env.BREVO_KEY = k0; }
     }
     delete require.cache[adminPath];
   })());
