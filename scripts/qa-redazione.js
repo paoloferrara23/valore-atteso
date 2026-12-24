@@ -15,6 +15,7 @@ const guard = require('../api/_lib/redazione-guard');
 
 let pass = 0, fail = 0;
 const rows = [];
+const pending = [];
 function t(name, ok, detail) {
   (ok ? pass++ : fail++);
   rows.push(`${ok ? '  ok ' : ' FAIL'}  ${name}${!ok && detail ? '\n        ' + detail : ''}`);
@@ -479,12 +480,41 @@ process.argv.slice(2).forEach(file => {
   t('comunicazione: nessun trattino lungo', !/[\u2014\u2013]/.test(m.html + m.text));
   t('comunicazione: la dicitura TEST compare solo nella prova', !/TEST EMAIL/.test(m.html) && /TEST EMAIL/.test(c.buildImageEmail({ subject: 's', imageUrl: ok, test: true }).html));
   t('comunicazione: immagini di terzi, percorsi con .. o formati diversi sono rifiutati', !c.imageUrlOk('https://evil.example/a.png') && !c.imageUrlOk('https://www.valoreatteso.com/../x.png') && !c.imageUrlOk('http://www.valoreatteso.com/a.png') && !c.imageUrlOk('https://www.valoreatteso.com/a.svg') && c.imageUrlOk(ok));
+  t('comunicazione: il footer ha il link all\'informativa privacy (HTML e testo semplice)', m.html.includes('<a href="https://www.valoreatteso.com/privacy"') && m.text.includes('https://www.valoreatteso.com/privacy'));
+  // Percorso reale dell'handler (Control Room → Comunicazioni), con Supabase e Resend simulati: nessun invio vero.
+  pending.push((async () => {
+    const path = require('path'), Module = require('module');
+    const adminPath = require.resolve('../api/_lib/admin-auth');
+    require.cache[adminPath] = { id: adminPath, filename: adminPath, loaded: true, exports: { requireAdmin: () => true, serviceKey: () => 'x', ipHash: () => 'h' } };
+    delete require.cache[require.resolve('../api/_lib/send-utils')];
+    const handler = require('../api/_lib/send-utils');
+    const sent = [];
+    class FakeResend { constructor() { this.emails = { send: async m => { sent.push(m); return { id: 'x' }; } }; } }
+    const subs = [{ email: 'uno@example.com' }, { email: 'due+tag@example.com' }];
+    const table = { select() { return table; }, eq() { return table; }, gte() { return table; }, insert: async () => ({}), then(res) { res({ data: subs, error: null }); } };
+    const createClient = () => ({ from: () => table });
+    const call = async body => { let out; await handler({ method: 'POST', body, headers: {} }, { status: c => ({ json: j => { out = { code: c, json: j }; }, end: () => { out = { code: c }; } }) }, { createClient, Resend: FakeResend }); return out; };
+    const base = { action: 'communication', subject: 'Buon Natale e buone feste da Valore Atteso', tipo: 'annuncio', image_url: ok, image_alt: 'Buon Natale e buone feste' };
+    const testRes = await call(Object.assign({}, base, { subject: '[TEST] ' + base.subject, test_email: 'info@valoreatteso.com' }));
+    const testMail = sent.splice(0);
+    t('comunicazione: la PROVA a info@ contiene la riga «TEST EMAIL, non inviata agli iscritti.»', testRes.code === 200 && testMail.length === 1 && testMail[0].to === 'info@valoreatteso.com' && testMail[0].html.includes('TEST EMAIL, non inviata agli iscritti.') && testMail[0].text.includes('TEST EMAIL, non inviata agli iscritti.'));
+    const noConfirm = await call(base);
+    t('comunicazione: senza la conferma INVIA non parte nulla', noConfirm.code === 400 && sent.length === 0);
+    const real = await call(Object.assign({}, base, { confirm: 'INVIA' }));
+    const mails = sent.splice(0);
+    t('comunicazione: l\'INVIO REALE va a ogni iscritto confermato (uno per indirizzo)', real.code === 200 && mails.length === 2 && mails.map(x => x.to).sort().join() === 'due+tag@example.com,uno@example.com');
+    t('comunicazione: l\'INVIO REALE NON contiene «TEST EMAIL» né «[TEST]» (HTML, testo semplice, oggetto)', mails.every(x => !/TEST EMAIL|\[TEST\]/i.test(x.html + x.text + x.subject)));
+    t('comunicazione: l\'INVIO REALE ha mittente «Valore Atteso», privacy e cancellazione personale', mails.every(x => x.from === 'Valore Atteso <info@valoreatteso.com>' && x.html.includes('https://www.valoreatteso.com/privacy') && x.text.includes('https://www.valoreatteso.com/privacy') && !x.html.includes('{{EMAIL}}')) && mails[0].html.includes('email=') && mails[0].html !== mails[1].html);
+    delete require.cache[adminPath];
+  })());
   let threw = false; try { c.buildImageEmail({ subject: 's', imageUrl: 'https://evil.example/a.png' }); } catch (e) { threw = true; }
   t('comunicazione: un indirizzo immagine non valido blocca la costruzione', threw);
   const fsx = require('fs'), px = require('path');
   t('comunicazione: l\'immagine degli auguri esiste e pesa meno di 200 KB', fsx.existsSync(px.join(__dirname, '..', 'auguri', 'natale-2026.jpg')) && fsx.statSync(px.join(__dirname, '..', 'auguri', 'natale-2026.jpg')).size < 200 * 1024);
 }
 
-console.log(rows.join('\n'));
-console.log(`\n${pass} ok, ${fail} falliti`);
-process.exit(fail ? 1 : 0);
+Promise.all(pending).then(() => {
+  console.log(rows.join('\n'));
+  console.log(`\n${pass} ok, ${fail} falliti`);
+  process.exit(fail ? 1 : 0);
+}).catch(e => { console.error(e); process.exit(1); });

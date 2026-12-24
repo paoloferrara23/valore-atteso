@@ -28,11 +28,12 @@ function buildImageEmail(opts) {
 ${text}
 <tr><td style="padding:22px 28px 26px;font-family:'Courier New',monospace;font-size:11px;line-height:1.8;color:#6B665E;text-align:center;">
 ${test ? 'TEST EMAIL, non inviata agli iscritti.<br>' : ''}Hai ricevuto questa email perché sei iscritto a Valore Atteso.<br>
-Per cancellarti <a href="${SITE}/cancella?email={{EMAIL}}" style="color:#4F545F;">clicca qui</a>. Scrivici a <a href="mailto:info@valoreatteso.com" style="color:#4F545F;">info@valoreatteso.com</a>.
+Per cancellarti <a href="${SITE}/cancella?email={{EMAIL}}" style="color:#4F545F;">clicca qui</a>. Scrivici a <a href="mailto:info@valoreatteso.com" style="color:#4F545F;">info@valoreatteso.com</a>.<br>
+<a href="${SITE}/privacy" style="color:#4F545F;">Informativa privacy</a>
 </td></tr>
 </table></td></tr></table>
 </body></html>`;
-  const plain = `${alt}\n\n${body ? body + '\n\n' : ''}${SITE}\n\n${test ? 'TEST EMAIL, non inviata agli iscritti.\n' : ''}Hai ricevuto questa email perché sei iscritto a Valore Atteso.\nPer cancellarti: ${SITE}/cancella?email={{EMAIL}}\n`;
+  const plain = `${alt}\n\n${body ? body + '\n\n' : ''}${SITE}\n\n${test ? 'TEST EMAIL, non inviata agli iscritti.\n' : ''}Hai ricevuto questa email perché sei iscritto a Valore Atteso.\nPer cancellarti: ${SITE}/cancella?email={{EMAIL}}\nInformativa privacy: ${SITE}/privacy\n`;
   return { html, text: plain };
 }
 
