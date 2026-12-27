@@ -121,6 +121,10 @@ const ROWS = [
 
 const ORG = { '@type': 'Organization', name: 'Valore Atteso', url: SITE + '/', email: 'info@valoreatteso.com', logo: SITE + '/icon-512x512.png' };
 
+// Campi richiesti da Google per i Dataset annidati (hasPart) negli indici. Volutamente SENZA "license":
+// i dati non sono concessi in riuso libero.
+const datasetDesc = () => T('Dataset di Valore Atteso sulla finanza dei club di Serie A: ricavi, costi, debiti, mercato e sostenibilità economica, aggiornato con le edizioni della newsletter.', 'Valore Atteso dataset on the finances of Serie A clubs: revenue, costs, debt, transfer market and economic sustainability, updated with the newsletter editions.');
+const DATASET_CREATOR = { '@type': 'Organization', name: 'Valore Atteso', url: 'https://valoreatteso.com' };
 function head({ title, description, canonical }) {
   return `<!DOCTYPE html>
 <html lang="${EN ? 'en' : 'it'}">
@@ -380,7 +384,7 @@ ${sorted.map(r => `<tr><td><a href="${EN ? '/en/financials/' : '/bilanci/'}${esc
     temporalCoverage: [...new Set(rows.map(r => r.f.season))].join(', '),
     variableMeasured: ROWS.map(r => (EN ? ROWS_EN[r[0]] : r[1])),
     usageInfo: SITE + '/mcp#condizioni',
-    hasPart: rows.map(r => ({ '@type': 'Dataset', name: T('Bilancio ', 'Financial statements ') + (r.club.full_name || r.club.name), url: SITE + (EN ? '/en/financials/' : '/bilanci/') + r.club.slug })),
+    hasPart: rows.map(r => ({ '@type': 'Dataset', name: T('Bilancio ', 'Financial statements ') + (r.club.full_name || r.club.name), description: datasetDesc(), creator: DATASET_CREATOR, url: SITE + (EN ? '/en/financials/' : '/bilanci/') + r.club.slug })),
     distribution: [{ '@type': 'DataDownload', name: 'Server MCP (Streamable HTTP)', contentUrl: SITE + '/api/mcp', encodingFormat: 'application/json' }],
   };
   return head({ title, description, canonical: url }) + jsonLd(dataset) + '\n</head>\n<body>\n' + HEADER + `
