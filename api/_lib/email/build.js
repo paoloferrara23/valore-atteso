@@ -19,6 +19,7 @@ const unescapeAttr = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"');
 
 // Controllo di un URL verso valoreatteso.com: ritorna l'elenco dei problemi.
 // Ammessi solo www.valoreatteso.com (con UTM), mailto: e wa.me; ogni altro dominio è vietato.
+// Unica pagina oltre a home, archivio ed edizioni: /iscriviti, solo come link di inoltro (vedi sotto).
 function checkUrl(url, edition, where) {
   if (url === unsubscribeUrl() || url === privacyUrl()) return []; // link di servizio senza UTM
   let u;
@@ -29,6 +30,12 @@ function checkUrl(url, edition, where) {
   if (host !== 'www.valoreatteso.com') return [`${where}: link esterno non ammesso (${url})`];
   if (/\.html$/.test(u.pathname)) out.push(`${where}: URL con .html (${url})`);
   if (u.hash) out.push(`${where}: ancora non ammessa ${u.hash} (${url})`);
+  // Inoltro a un collega: /iscriviti con utm_campaign=inoltro_NNN (NNN = numero dell'edizione), senza utm_content.
+  if (u.pathname === '/iscriviti') {
+    if (q.get('utm_source') !== 'newsletter' || q.get('utm_medium') !== 'email') out.push(`${where}: UTM newsletter/email mancanti (${url})`);
+    if (q.get('utm_campaign') !== `inoltro_${edition}`) out.push(`${where}: utm_campaign diverso da inoltro_${edition} (${url})`);
+    return out;
+  }
   if (!/^\/($|archivio$|edizione-\d+$)/.test(u.pathname)) out.push(`${where}: pagina non prevista ${u.pathname}`);
   if (q.get('utm_medium') === 'share') {
     if (!['whatsapp', 'email'].includes(q.get('utm_source'))) out.push(`${where}: share con utm_source non valido (${url})`);
