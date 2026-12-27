@@ -205,6 +205,26 @@ t('edizioni precedenti alla #027 non toccate', editorialChecks({ ...clone(base),
   t('testate nel campo interno `sources` NON sono bloccate', !has(intern, 'ed_testata_nel_testo'));
 }
 
+// ── 5b. Link di inoltro a un collega: /iscriviti con utm_campaign=inoltro_NNN ──
+{
+  const { checkUrl } = require('../api/_lib/email/build');
+  const ed = String(base.num).padStart(3, '0');
+  const I = 'https://www.valoreatteso.com/iscriviti?';
+  const forward = `${I}utm_source=newsletter&utm_medium=email&utm_campaign=inoltro_${ed}`;
+  t('link inoltro: /iscriviti con utm_campaign=inoltro_NNN e senza utm_content è accettato', checkUrl(forward, ed, 'T').length === 0);
+  t('link inoltro: il numero dell\'edizione deve coincidere', checkUrl(forward, '099', 'T').length > 0);
+  t('link inoltro: sorgente o medium diversi sono respinti', checkUrl(`${I}utm_source=instagram&utm_medium=email&utm_campaign=inoltro_${ed}`, ed, 'T').length > 0 && checkUrl(`${I}utm_source=newsletter&utm_medium=social&utm_campaign=inoltro_${ed}`, ed, 'T').length > 0);
+  t('link inoltro: /iscriviti senza UTM o con la campagna va-NNN è respinto', checkUrl('https://www.valoreatteso.com/iscriviti', ed, 'T').length > 0 && checkUrl(`${I}utm_source=newsletter&utm_medium=email&utm_campaign=va-${ed}&utm_content=footer_logo`, ed, 'T').length > 0);
+  t('link inoltro: ancora, dominio senza www e altre pagine restano respinti', checkUrl(forward + '#x', ed, 'T').length > 0 && checkUrl(forward.replace('www.', ''), ed, 'T').length > 0 && checkUrl(forward.replace('/iscriviti', '/altra'), ed, 'T').length > 0);
+  t('link inoltro: la campagna inoltro_NNN non vale per le altre pagine', checkUrl(`https://www.valoreatteso.com/archivio?utm_source=newsletter&utm_medium=email&utm_campaign=inoltro_${ed}`, ed, 'T').length > 0);
+  t('link inoltro: le regole degli altri link non cambiano (archivio con va-NNN e utm_content in lista)', checkUrl(`https://www.valoreatteso.com/archivio?utm_source=newsletter&utm_medium=email&utm_campaign=va-${ed}&utm_content=footer_archivio`, ed, 'T').length === 0 && checkUrl(`https://www.valoreatteso.com/archivio?utm_source=newsletter&utm_medium=email&utm_campaign=va-${ed}&utm_content=altro`, ed, 'T').length > 0);
+  const row = clone(base); row.published = false;
+  const last = row.sections[row.sections.length - 1];
+  last.body = (Array.isArray(last.body) ? last.body.join('\n\n') : String(last.body)) + `\n\nInoltra questa edizione a un collega: può iscriversi qui ${forward}`;
+  const out = build(contractFromRow(row, { editionPage: false }), { mode: 'test' });
+  t('link inoltro: una bozza con il link di inoltro nel testo supera il controllo dei link', !out.report.errors.some(e => /URL|link|utm|iscriviti|pagina/i.test(e.field + ' ' + e.rule)), out.report.errors.map(e => e.rule).join(' | '));
+}
+
 // ── 6. Anteprima email: footer, titolare, link ───────────────────────────────
 {
   const row = clone(base); row.published = false;
