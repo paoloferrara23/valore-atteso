@@ -246,6 +246,24 @@ t('edizioni precedenti alla #027 non toccate', editorialChecks({ ...clone(base),
   t('glossario: la versione inglese ha le stesse voci e le ancore (straight-loan, turnover)', ldEn.hasDefinedTerm.length === ld.hasDefinedTerm.length && /<div class="term" id="straight-loan"/.test(en) && /<div class="term" id="turnover"/.test(en));
 }
 
+// ── 5d. IndexNow: file chiave, mappa pagine → indirizzi, ignora le sole date ──
+{
+  const fsi = require('fs'), pi = require('path');
+  const ix = require('./indexnow');
+  const root = pi.join(__dirname, '..');
+  const keyFiles = fsi.readdirSync(root).filter(f => /^[0-9a-f]{32}\.txt$/.test(f));
+  t('indexnow: nella radice c\'è un solo file <chiave>.txt con dentro solo la chiave (32 esadecimali, nessun a capo)', keyFiles.length === 1 && fsi.readFileSync(pi.join(root, keyFiles[0]), 'utf8') === keyFiles[0].slice(0, -4));
+  t('indexnow: la chiave trovata dallo script coincide col file', keyFiles.length === 1 && ix.findKey() === keyFiles[0].slice(0, -4));
+  const ign = fsi.readFileSync(pi.join(root, '.vercelignore'), 'utf8');
+  t('indexnow: il file chiave non è escluso dal deploy', !/\.txt|^\*/m.test(ign));
+  t('indexnow: edizioni e bilanci diventano gli indirizzi pubblici (senza .html, senza zeri iniziali)', JSON.stringify(ix.urlsFromFiles(['edizione-031.html', 'en/edition-27.html', 'bilanci.html', 'bilanci/inter.html', 'en/financials.html', 'en/financials/as-roma.html'])) === JSON.stringify(['/edizione-31', '/en/edition-27', '/bilanci', '/bilanci/inter', '/en/financials', '/en/financials/as-roma']));
+  t('indexnow: file che non sono pagine da segnalare vengono ignorati', ix.urlsFromFiles(['index.html', 'sitemap.xml', 'og/edizione-27.png', 'archivio.html', 'scripts/indexnow.js']).length === 0);
+  const dateOnly = '--- a/x\n+++ b/x\n@@ -1 +1 @@\n-"dateModified":"2026-12-26"\n+"dateModified":"2026-12-27"\n';
+  const real = dateOnly + '@@ -9 +9 @@\n-<td>€100M</td>\n+<td>€120M</td>\n';
+  t('indexnow: un cambio della sola data non fa segnalare la pagina, uno vero sì', !ix.significantChange(dateOnly) && ix.significantChange(real));
+  t('indexnow: accetta solo indirizzi di www.valoreatteso.com', ix.toUrl('/bilanci') === 'https://www.valoreatteso.com/bilanci' && (() => { try { ix.toUrl('https://example.com/x'); return false; } catch (e) { return true; } })());
+}
+
 // ── 6. Anteprima email: footer, titolare, link ───────────────────────────────
 {
   const row = clone(base); row.published = false;

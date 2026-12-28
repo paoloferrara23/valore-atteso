@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  statuses: read
 
 # Un solo run alla volta: evita push in conflitto tra cron e avvio manuale.
 concurrency:
@@ -90,8 +91,10 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: node scripts/generate-edition-pages.js
       - name: Commit se ci sono cambiamenti
+        id: commit
         if: steps.check.outputs.run == 'true'
         run: |
+          BEFORE=$(git rev-parse HEAD)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add edizione-*.html sitemap.xml index.html iscriviti.html archivio.html confronto.html llms.txt club-intelligence.html glossario.html
@@ -105,4 +108,15 @@ jobs:
           else
             git commit -m "chore: rigenera pagine edizioni + sitemap [skip ci]"
             git push
+            echo "before=$BEFORE" >> "$GITHUB_OUTPUT"
+            echo "after=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           fi
+      # IndexNow: segnala a Bing e agli altri motori le edizioni e i bilanci nuovi o cambiati (non la sola data).
+      # Aspetta che Vercel abbia pubblicato il commit. Non blocca nulla: se fallisce restano le pagine pubblicate.
+      # (Un push fatto con GITHUB_TOKEN non fa partire il workflow "indexnow": per questo il passo sta qui.)
+      - name: IndexNow
+        if: steps.commit.outputs.after != ''
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/indexnow.js --changed "${{ steps.commit.outputs.before }}..${{ steps.commit.outputs.after }}" --wait-commit "${{ steps.commit.outputs.after }}"
