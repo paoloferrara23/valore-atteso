@@ -225,6 +225,27 @@ t('edizioni precedenti alla #027 non toccate', editorialChecks({ ...clone(base),
   t('link inoltro: una bozza con il link di inoltro nel testo supera il controllo dei link', !out.report.errors.some(e => /URL|link|utm|iscriviti|pagina/i.test(e.field + ' ' + e.rule)), out.report.errors.map(e => e.rule).join(' | '));
 }
 
+// ── 5c. Glossario: voci nuove, ancore stabili, JSON-LD, title e meta description ──
+{
+  const fsg = require('fs'), pg = require('path');
+  const { readTerms, termId } = require('./generate-glossario-static');
+  const it = fsg.readFileSync(pg.join(__dirname, '..', 'glossario.html'), 'utf8');
+  const en = fsg.readFileSync(pg.join(__dirname, '..', 'en', 'glossary.html'), 'utf8');
+  const ldOf = h => JSON.parse(h.match(/<!-- va:glossario-ld:start -->\s*<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const terms = readTerms(it), ld = ldOf(it), ldEn = ldOf(en);
+  const ps = ld.hasDefinedTerm.find(x => x.name === 'Prestito secco'), tu = ld.hasDefinedTerm.find(x => x.name === 'Turnover (calcio)');
+  t('glossario: "Prestito secco" e "Turnover (calcio)" sono nelle voci e in hasDefinedTerm', !!ps && !!tu && ld.hasDefinedTerm.length === terms.length);
+  t('glossario: le definizioni nel JSON-LD sono quelle approvate', !!ps && ps.description.startsWith('Cessione temporanea di un calciatore a un altro club (di solito per una stagione) senza diritto né obbligo di riscatto') && ps.description.endsWith('la quota di ingaggio a proprio carico.') && !!tu && tu.description.startsWith('Nel calcio indica due concetti distinti.') && tu.description.endsWith('il fatturato complessivo del club.'));
+  const ids = terms.map(termId);
+  const staticIds = [...it.matchAll(/<div class="term" id="([^"]+)"/g)].map(m => m[1]);
+  t('glossario: ogni voce ha un id stabile e unico (prestito-secco, turnover), uguale nell\'HTML statico', new Set(ids).size === ids.length && ids.includes('prestito-secco') && ids.includes('turnover') && staticIds.join() === ids.join());
+  t('glossario: gli id delle voci non coincidono con altri id della pagina', !ids.some(i => new RegExp('\\sid="' + i + '"').test(it.replace(/<div class="term" id="[^"]+"/g, ''))));
+  t('glossario: ogni DefinedTerm ha l\'indirizzo con ancora', ld.hasDefinedTerm.every((x, i) => x.url === 'https://www.valoreatteso.com/glossario#' + ids[i]));
+  t('glossario: title e meta description aggiornati, H1 invariato', /<title>Glossario finanza del calcio: bilanci, plusvalenze e mercato \| Valore Atteso<\/title>/.test(it) && it.includes('<meta name="description" content="I termini della finanza e del business del calcio spiegati in chiaro: ammortamento, plusvalenza, prestito secco, turnover, EBITDA, FFP e player trading.">') && /<h1>Il vocabolario del<br><em>business del calcio\.<\/em><\/h1>/.test(it));
+  t('glossario: il link contestuale a #turnover non entra nelle definizioni del JSON-LD', it.includes('<a href="#turnover">turnover</a>') && !/<a /.test(JSON.stringify(ld)));
+  t('glossario: la versione inglese ha le stesse voci e le ancore (straight-loan, turnover)', ldEn.hasDefinedTerm.length === ld.hasDefinedTerm.length && /<div class="term" id="straight-loan"/.test(en) && /<div class="term" id="turnover"/.test(en));
+}
+
 // ── 6. Anteprima email: footer, titolare, link ───────────────────────────────
 {
   const row = clone(base); row.published = false;

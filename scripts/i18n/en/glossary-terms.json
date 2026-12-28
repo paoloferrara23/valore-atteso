@@ -6,7 +6,7 @@
   },
   {
    "name": "Asset Management (football)",
-   "body": "Strategic management of the player portfolio as if players were financial assets. The most advanced clubs apply valuation, turnover and monetisation models similar to those of a PE fund."
+   "body": "Strategic management of the player portfolio as if players were financial assets. The most advanced clubs apply valuation, <a href=\"#turnover\">turnover</a> and monetisation models similar to those of a PE fund."
   },
   {
    "name": "Break-even (FFP)",
@@ -101,6 +101,11 @@
    "body": "Positive difference between a player's sale price and his net book value (historical cost minus accumulated amortisation). It is income in the income statement but does not generate immediate cash if paid in instalments."
   },
   {
+   "name": "Straight loan",
+   "id": "straight-loan",
+   "body": "Temporary transfer of a player to another club (usually for one season) with neither a right nor an obligation to buy at the end of the period. On the balance sheet the lending club keeps the registration among its fixed assets and continues to record the amortisation, while the borrowing club records only any loan fee and its share of the player's wages."
+  },
+  {
    "name": "Private Equity in football",
    "body": "Entry of investment funds (PE) into the capital of football clubs. Characterised by a 5-10 year horizon, a focus on revenue growth and an exit through sale or IPO. It has transformed the industry's valuations over the past decade."
   },
@@ -135,6 +140,10 @@
   {
    "name": "Transfer Fee",
    "body": "Amount paid by a club to acquire the registration of a player under contract. It does not include wages. It is split into fixed fee, conditional bonuses and instalment payments. The player's book value is amortised over the length of the contract."
+  },
+  {
+   "name": "Turnover (football)",
+   "body": "In football the word covers two distinct ideas. On the pitch it is the rotation of starters chosen by the coach to manage fatigue and injuries across league and cup fixtures. In the business of football it means either the turnover of the squad through signings and sales (player turnover) or, in accounts written in English, the club's total revenue."
   },
   {
    "name": "UEFA Coefficient",
