@@ -1,0 +1,64 @@
+name: IndexNow
+
+# Segnala ai motori di ricerca (Bing, Yandex...) le pagine nuove o cambiate: edizioni (/edizione-N, /en/edition-N)
+# e bilanci (/bilanci, /bilanci/<club> e le versioni /en/). Non blocca nulla e non cambia il sito.
+# - push su main (merge di PR) che tocca quelle pagine: segnala quelle cambiate, ignorando le sole date;
+# - lancio manuale con un elenco di indirizzi (per esempio il primo invio, o una pagina da rifare).
+# Le pagine rigenerate ogni mattina dal workflow "Edition Pages" le segnala quel workflow, perché un push fatto
+# con GITHUB_TOKEN non fa partire questo.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'edizione-*.html'
+      - 'en/edition-*.html'
+      - 'bilanci.html'
+      - 'bilanci/*.html'
+      - 'en/financials.html'
+      - 'en/financials/*.html'
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'Indirizzi separati da virgola (percorsi tipo /edizione-31 o URL completi di www.valoreatteso.com)'
+        required: true
+        default: '/edizione-27,/edizione-31,/edizione-32,/edizione-33,/edizione-34,/bilanci,/bilanci/inter,/glossario'
+      dry:
+        description: 'true = solo prova, non invia'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: read
+  statuses: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Invio manuale
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          URLS: ${{ github.event.inputs.urls }}
+          DRY: ${{ github.event.inputs.dry }}
+        run: |
+          if [ "$DRY" = "true" ]; then node scripts/indexnow.js --urls "$URLS" --dry; else node scripts/indexnow.js --urls "$URLS"; fi
+      - name: Pagine cambiate dal push
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE="$AFTER~1"; fi
+          node scripts/indexnow.js --changed "$BEFORE..$AFTER" --wait-commit "$AFTER"
