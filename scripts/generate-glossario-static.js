@@ -25,6 +25,10 @@ function readTerms(src) {
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const text = s => String(s || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 
+// Ancora stabile di ogni voce (id HTML): `id` esplicito, altrimenti il nome senza parentesi e accenti.
+// Stessa regola di termId() nel JavaScript di glossario.html: prestito-secco, turnover, player-trading...
+const termId = t => t.id || String(t.name).replace(/\(.*?\)/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
 function replaceBlock(src, start, end, content) {
   const a = src.indexOf(start), b = src.indexOf(end);
   if (a < 0 || b < a) throw new Error('marcatori assenti: ' + start);
@@ -39,14 +43,14 @@ function renderStatic(terms, lang, tagLabels) {
   const label = t => esc((tagLabels && tagLabels[t.tag]) || t.tag);
   const html = Object.keys(byLetter).sort().map(L =>
     `<div class="letter-section" id="letter-${esc(L)}"><div class="letter-anchor">${esc(L)}</div>` +
-    byLetter[L].map(t => `<div class="term"><div class="term-left"><div class="term-name">${t.name}</div><span class="term-tag ${esc(t.tag)}">${label(t)}</span></div><div class="term-body">${t.body}</div></div>`).join('') +
+    byLetter[L].map(t => `<div class="term" id="${esc(termId(t))}"><div class="term-left"><div class="term-name">${t.name}</div><span class="term-tag ${esc(t.tag)}">${label(t)}</span></div><div class="term-body">${t.body}</div></div>`).join('') +
     '</div>').join('\n');
   const url = SITE + (en ? '/en/glossary' : '/glossario');
   const ld = {
     '@context': 'https://schema.org', '@type': 'DefinedTermSet',
     name: en ? 'Valore Atteso glossary: finance and the business of football' : 'Glossario di Valore Atteso: finanza e business del calcio', url, inLanguage: en ? 'en' : 'it',
     publisher: { '@type': 'Organization', name: 'Valore Atteso', url: SITE + '/' },
-    hasDefinedTerm: terms.map(t => ({ '@type': 'DefinedTerm', name: text(t.name), description: text(t.body), inDefinedTermSet: url })),
+    hasDefinedTerm: terms.map(t => ({ '@type': 'DefinedTerm', name: text(t.name), description: text(t.body), url: url + '#' + termId(t), inDefinedTermSet: url })),
   };
   return { html, ld: '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>' };
 }
@@ -62,4 +66,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { readTerms, renderStatic };
+module.exports = { readTerms, renderStatic, termId };
